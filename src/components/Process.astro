@@ -1,0 +1,98 @@
+---
+import type { Lang } from '../data/translations';
+import { translations } from '../data/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-header">
+      <h2>{t.process.title}</h2>
+      <p>{t.process.subtitle}</p>
+    </div>
+
+    <div class="process__steps">
+      {t.process.steps.map((step, index) => (
+        <div class="process__step">
+          <div class="process__number" aria-hidden="true">{index + 1}</div>
+          <div class="process__content">
+            <h3 class="process__title">{step.title}</h3>
+            <p class="process__description">{step.description}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .process__steps {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .process__step {
+    display: flex;
+    gap: var(--space-lg);
+    padding: var(--space-lg) 0;
+    position: relative;
+  }
+
+  .process__step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 1.25rem;
+    top: calc(var(--space-lg) + 2.5rem);
+    bottom: 0;
+    width: 2px;
+    background: var(--color-border);
+  }
+
+  .process__number {
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
+    border-radius: 50%;
+    font-weight: var(--font-weight-bold);
+    position: relative;
+    z-index: 1;
+  }
+
+  .process__title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-xs);
+  }
+
+  .process__description {
+    color: var(--color-text-muted);
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 768px) {
+    .process__step {
+      gap: var(--space-md);
+    }
+
+    .process__number {
+      width: 2rem;
+      height: 2rem;
+      font-size: var(--font-size-sm);
+    }
+
+    .process__step:not(:last-child)::after {
+      left: 1rem;
+      top: calc(var(--space-lg) + 2rem);
+    }
+  }
+</style>

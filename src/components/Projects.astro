@@ -1,0 +1,97 @@
+---
+import Icon from './Icons.astro';
+import type { Lang } from '../data/translations';
+import { translations } from '../data/translations';
+import { projects } from '../data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section class="projects section--alt" id="projects">
+  <div class="container">
+    <div class="section-header">
+      <h2>{t.projects.title}</h2>
+      <p>{t.projects.subtitle}</p>
+    </div>
+
+    <div class="projects__grid">
+      {projects.map((project) => {
+        const content = project[lang];
+        return (
+          <article class="project-card card">
+            <h3 class="project-card__title">{content.title}</h3>
+            <p class="project-card__description">{content.description}</p>
+            
+            <div class="project-card__tags">
+              {content.tags.map((tag) => (
+                <span class="project-card__tag">{tag}</span>
+              ))}
+            </div>
+            
+            {project.demoUrl && (
+              <a 
+                href={project.demoUrl} 
+                class="btn btn--secondary project-card__link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {lang === 'en' ? 'Try live demo' : 'Preizkusite demo'}
+                <Icon name="external" />
+              </a>
+            )}
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .projects__grid {
+    display: grid;
+    gap: var(--space-xl);
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .project-card__title {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-md);
+  }
+
+  .project-card__description {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    line-height: var(--line-height-loose);
+  }
+
+  .project-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .project-card__tag {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-sm);
+    background: var(--color-bg-alt);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+  }
+
+  .project-card__link {
+    width: fit-content;
+  }
+
+  .project-card__link .icon {
+    width: 1em;
+    height: 1em;
+  }
+</style>

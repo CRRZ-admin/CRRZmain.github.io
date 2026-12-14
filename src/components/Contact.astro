@@ -1,0 +1,175 @@
+---
+import Icon from './Icons.astro';
+import type { Lang } from '../data/translations';
+import { translations } from '../data/translations';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+
+const FORMSPREE_ID = import.meta.env.PUBLIC_FORMSPREE_ID || '';
+const hasFormspree = FORMSPREE_ID && FORMSPREE_ID !== 'PLACEHOLDER';
+---
+
+<section class="contact section--alt" id="contact">
+  <div class="container container--narrow">
+    <div class="section-header">
+      <h2>{t.contact.title}</h2>
+      <p>{t.contact.subtitle}</p>
+    </div>
+
+    <div class="contact__content">
+      <div class="contact__info">
+        <a href="mailto:info@crrz.org" class="contact__link">
+          <Icon name="mail" />
+          <span>info@crrz.org</span>
+        </a>
+        <a 
+          href="https://www.linkedin.com/company/crrz" 
+          class="contact__link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="linkedin" />
+          <span>{t.contact.linkedin}</span>
+        </a>
+      </div>
+
+      {hasFormspree ? (
+        <form 
+          action={`https://formspree.io/f/${FORMSPREE_ID}`}
+          method="POST"
+          class="contact__form"
+        >
+          <input type="text" name="_gotcha" style="display:none" />
+          
+          <div class="form-group">
+            <label for="name" class="form-label">{t.contact.formName}</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              class="form-input" 
+              required 
+              autocomplete="name"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">{t.contact.formEmail}</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="form-input" 
+              required 
+              autocomplete="email"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">{t.contact.formMessage}</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              class="form-textarea" 
+              required
+            ></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn--primary">
+            {t.contact.formSubmit}
+          </button>
+        </form>
+      ) : (
+        <div class="contact__fallback">
+          <p>{t.contact.formFallback}</p>
+          <a href="mailto:info@crrz.org" class="btn btn--primary">
+            <Icon name="mail" />
+            info@crrz.org
+          </a>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact__content {
+    display: grid;
+    gap: var(--space-2xl);
+  }
+
+  .contact__info {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
+  }
+
+  .contact__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
+  }
+
+  .contact__link:hover {
+    color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+
+  .contact__link .icon {
+    color: var(--color-primary);
+  }
+
+  .contact__form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--color-bg);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .contact__form .btn {
+    width: 100%;
+  }
+
+  .contact__fallback {
+    text-align: center;
+    padding: var(--space-xl);
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .contact__fallback p {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+  }
+
+  @media (max-width: 768px) {
+    .contact__info {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .contact__link {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+    }
+  }
+</style>

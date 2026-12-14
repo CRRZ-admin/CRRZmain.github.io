@@ -1,0 +1,147 @@
+---
+import Icon from './Icons.astro';
+import type { Lang } from '../data/translations';
+import { translations } from '../data/translations';
+import { services } from '../data/services';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+---
+
+<section class="services section--alt" id="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>{t.services.title}</h2>
+      <p>{t.services.subtitle}</p>
+    </div>
+
+    <div class="services__grid">
+      {services.map((service) => {
+        const content = service[lang];
+        return (
+          <article class="service-card card">
+            <div class="service-card__icon">
+              <Icon name={service.icon} class="icon--lg" />
+            </div>
+            <h3 class="service-card__title">{content.title}</h3>
+            <p class="service-card__problem">{content.problem}</p>
+            
+            <div class="service-card__details">
+              <h4>{lang === 'en' ? 'What you get' : 'Kaj dobite'}</h4>
+              <ul class="service-card__list">
+                {content.deliverables.map((item) => (
+                  <li>
+                    <Icon name="check" class="service-card__check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+              
+              <h4>{lang === 'en' ? 'Process' : 'Proces'}</h4>
+              <p class="service-card__process">{content.process}</p>
+              
+              <h4>{lang === 'en' ? 'Timeline' : 'Časovnica'}</h4>
+              <p class={`service-card__timeline ${content.timeline.includes('TODO') ? 'service-card__timeline--placeholder' : ''}`}>
+                {content.timeline}
+              </p>
+              
+              <h4>{lang === 'en' ? 'What we need from you' : 'Kaj potrebujemo od vas'}</h4>
+              <ul class="service-card__list">
+                {content.requirements.map((item) => (
+                  <li>
+                    <Icon name="arrow" class="service-card__check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+
+  @media (max-width: 1024px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .service-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-card__icon {
+    color: var(--color-primary);
+    margin-bottom: var(--space-md);
+  }
+
+  .service-card__title {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .service-card__problem {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    font-style: italic;
+  }
+
+  .service-card__details h4 {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  .service-card__details h4:first-child {
+    margin-top: 0;
+  }
+
+  .service-card__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .service-card__list li {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xs);
+    align-items: flex-start;
+  }
+
+  .service-card__check {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin-top: 0.3em;
+    color: var(--color-primary);
+  }
+
+  .service-card__process,
+  .service-card__timeline {
+    margin-bottom: 0;
+    font-size: var(--font-size-sm);
+  }
+
+  .service-card__timeline--placeholder {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>
