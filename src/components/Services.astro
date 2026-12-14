@@ -10,6 +10,17 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = translations[lang];
+
+const scopeHints: Record<string, { en: string; sl: string }> = {
+  discovery: { en: 'Assessment & planning', sl: 'Ocena in načrtovanje' },
+  analysis: { en: 'Reports & dashboards', sl: 'Poročila in nadzorne plošče' },
+  'ml-poc': { en: 'Proof of concept', sl: 'Dokaz koncepta' },
+  pipeline: { en: 'Automation', sl: 'Avtomatizacija' },
+  optimization: { en: 'Process improvement', sl: 'Izboljšave procesov' },
+  deployment: { en: 'Cloud & production', sl: 'Oblak in produkcija' },
+  support: { en: 'Maintenance', sl: 'Vzdrževanje' },
+  trading: { en: 'Quantitative tooling', sl: 'Kvantitativna orodja' },
+};
 ---
 
 <section class="services section--alt" id="services">
@@ -22,44 +33,58 @@ const t = translations[lang];
     <div class="services__grid">
       {services.map((service) => {
         const content = service[lang];
+        const hint = scopeHints[service.id]?.[lang] || '';
         return (
-          <article class="service-card card">
-            <div class="service-card__icon">
-              <Icon name={service.icon} class="icon--lg" />
-            </div>
-            <h3 class="service-card__title">{content.title}</h3>
-            <p class="service-card__problem">{content.problem}</p>
+          <details class="service-card card" id={`service-${service.id}`}>
+            <summary class="service-card__summary">
+              <div class="service-card__header">
+                <div class="service-card__icon">
+                  <Icon name={service.icon} class="icon--lg" />
+                </div>
+                <div class="service-card__intro">
+                  <h3 class="service-card__title">{content.title}</h3>
+                  <p class="service-card__hint">{hint}</p>
+                </div>
+                <span class="service-card__toggle" aria-hidden="true">
+                  <Icon name="arrow" class="service-card__toggle-icon" />
+                </span>
+              </div>
+            </summary>
             
-            <div class="service-card__details">
-              <h4>{lang === 'en' ? 'What you get' : 'Kaj dobite'}</h4>
-              <ul class="service-card__list">
-                {content.deliverables.map((item) => (
-                  <li>
-                    <Icon name="check" class="service-card__check" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+            <div class="service-card__content">
+              <p class="service-card__problem">{content.problem}</p>
               
-              <h4>{lang === 'en' ? 'Process' : 'Proces'}</h4>
-              <p class="service-card__process">{content.process}</p>
-              
-              <h4>{lang === 'en' ? 'Timeline' : 'Časovnica'}</h4>
-              <p class={`service-card__timeline ${content.timeline.includes('TODO') ? 'service-card__timeline--placeholder' : ''}`}>
-                {content.timeline}
-              </p>
-              
-              <h4>{lang === 'en' ? 'What we need from you' : 'Kaj potrebujemo od vas'}</h4>
-              <ul class="service-card__list">
-                {content.requirements.map((item) => (
-                  <li>
-                    <Icon name="arrow" class="service-card__check" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
+              <div class="service-card__details">
+                <h4>{lang === 'en' ? 'What you get' : 'Kaj dobite'}</h4>
+                <ul class="service-card__list">
+                  {content.deliverables.map((item) => (
+                    <li>
+                      <Icon name="check" class="service-card__check" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                
+                <h4>{lang === 'en' ? 'Process' : 'Proces'}</h4>
+                <p class="service-card__process">{content.process}</p>
+                
+                <h4>{lang === 'en' ? 'Timeline' : 'Časovnica'}</h4>
+                <p class={`service-card__timeline ${content.timeline.includes('TODO') ? 'service-card__timeline--placeholder' : ''}`}>
+                  {content.timeline}
+                </p>
+                
+                <h4>{lang === 'en' ? 'What we need from you' : 'Kaj potrebujemo od vas'}</h4>
+                <ul class="service-card__list">
+                  {content.requirements.map((item) => (
+                    <li>
+                      <Icon name="arrow" class="service-card__check" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </article>
+          </details>
         );
       })}
     </div>
@@ -70,7 +95,7 @@ const t = translations[lang];
   .services__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-xl);
+    gap: var(--space-lg);
   }
 
   @media (max-width: 1024px) {
@@ -80,18 +105,82 @@ const t = translations[lang];
   }
 
   .service-card {
+    display: block;
+  }
+
+  .service-card__summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0;
+  }
+
+  .service-card__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .service-card__summary::marker {
+    display: none;
+    content: '';
+  }
+
+  .service-card__header {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: var(--space-md);
   }
 
   .service-card__icon {
     color: var(--color-primary);
-    margin-bottom: var(--space-md);
+    flex-shrink: 0;
+  }
+
+  .service-card__intro {
+    flex: 1;
+    min-width: 0;
   }
 
   .service-card__title {
-    font-size: var(--font-size-xl);
-    margin-bottom: var(--space-sm);
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-xs);
+    line-height: var(--line-height-tight);
+  }
+
+  .service-card__hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    margin: 0;
+  }
+
+  .service-card__toggle {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-text-muted);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+
+  .service-card__toggle-icon {
+    width: 1.25em;
+    height: 1.25em;
+    transform: rotate(90deg);
+    transition: transform var(--transition-fast);
+  }
+
+  .service-card[open] .service-card__toggle-icon {
+    transform: rotate(-90deg);
+  }
+
+  .service-card__summary:hover .service-card__toggle {
+    color: var(--color-primary);
+  }
+
+  .service-card__content {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-lg);
   }
 
   .service-card__problem {
@@ -145,3 +234,19 @@ const t = translations[lang];
     font-style: italic;
   }
 </style>
+
+<script>
+  function openServiceFromHash() {
+    const hash = window.location.hash;
+    if (hash && hash.startsWith('#service-')) {
+      const details = document.querySelector(hash) as HTMLDetailsElement;
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  openServiceFromHash();
+  window.addEventListener('hashchange', openServiceFromHash);
+</script>
