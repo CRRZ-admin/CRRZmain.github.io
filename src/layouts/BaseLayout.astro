@@ -20,7 +20,7 @@ const canonicalUrl = new URL(lang === 'en' ? '/' : '/sl/', Astro.site);
 const alternateUrl = new URL(lang === 'en' ? '/sl/' : '/', Astro.site);
 const ogImageUrl = new URL('/og-image.png', Astro.site);
 
-const GOATCOUNTER_CODE = import.meta.env.PUBLIC_GOATCOUNTER_CODE || '';
+const GOATCOUNTER_CODE = import.meta.env.PUBLIC_GOATCOUNTER_CODE || 'crrz';
 const hasGoatCounter = GOATCOUNTER_CODE && GOATCOUNTER_CODE !== 'PLACEHOLDER';
 
 const jsonLd = {
@@ -81,7 +81,7 @@ const jsonLd = {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0077b6" />
+  <meta name="theme-color" content="#c2410c" />
   
   <!-- JSON-LD -->
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -33,7 +33,7 @@ export const services: Service[] = [
         'Short written summary',
       ],
       process: 'Kickoff call → access to data/samples → review → findings walkthrough.',
-      timeline: 'TODO: timeline placeholder (typically 1–2 weeks)',
+      timeline: '1–2 weeks',
       requirements: [
         'Sample data or read access',
         'Description of the business question',
@@ -50,7 +50,7 @@ export const services: Service[] = [
         'Kratek pisni povzetek',
       ],
       process: 'Uvodni klic → dostop do podatkov/vzorcev → pregled → predstavitev ugotovitev.',
-      timeline: 'TODO: časovnica placeholder (običajno 1–2 tedna)',
+      timeline: '1–2 tedna',
       requirements: [
         'Vzorčni podatki ali dostop za branje',
         'Opis poslovnega vprašanja',
@@ -71,7 +71,7 @@ export const services: Service[] = [
         'Interpretation and recommendations',
       ],
       process: 'Define questions → prepare data → analyze → review draft → final report/dashboard.',
-      timeline: 'TODO: timeline placeholder (typically 2–4 weeks)',
+      timeline: '2–4 weeks',
       requirements: [
         'Data exports or access',
         'The questions to answer',
@@ -88,7 +88,7 @@ export const services: Service[] = [
         'Interpretacija in priporočila',
       ],
       process: 'Opredelitev vprašanj → priprava podatkov → analiza → pregled osnutka → končno poročilo/nadzorna plošča.',
-      timeline: 'TODO: časovnica placeholder (običajno 2–4 tedne)',
+      timeline: '2–4 tedne',
       requirements: [
         'Izvoz podatkov ali dostop',
         'Vprašanja, na katera je treba odgovoriti',
@@ -109,7 +109,7 @@ export const services: Service[] = [
         'PoC results, limitations and recommendation on whether to proceed',
       ],
       process: 'Define target and success metric → data preparation → modeling → evaluation → results review.',
-      timeline: 'TODO: timeline placeholder (typically 3–6 weeks)',
+      timeline: '3–6 weeks',
       requirements: [
         'Historical data with the target outcome',
         'Domain context',
@@ -126,7 +126,7 @@ export const services: Service[] = [
         'Rezultati PoC, omejitve in priporočilo o nadaljevanju',
       ],
       process: 'Opredelitev cilja in metrike uspeha → priprava podatkov → modeliranje → evalvacija → pregled rezultatov.',
-      timeline: 'TODO: časovnica placeholder (običajno 3–6 tednov)',
+      timeline: '3–6 tednov',
       requirements: [
         'Zgodovinski podatki s ciljnim izidom',
         'Domenski kontekst',
@@ -147,7 +147,7 @@ export const services: Service[] = [
         'Documentation',
       ],
       process: 'Map current manual process → design pipeline → implement → test on real data → handover.',
-      timeline: 'TODO: timeline placeholder (typically 2–6 weeks)',
+      timeline: '2–5 weeks',
       requirements: [
         'Description of the current process',
         'Access to sources/systems',
@@ -164,7 +164,7 @@ export const services: Service[] = [
         'Dokumentacija',
       ],
       process: 'Preslikava trenutnega ročnega procesa → oblikovanje cevovoda → izvedba → testiranje na realnih podatkih → predaja.',
-      timeline: 'TODO: časovnica placeholder (običajno 2–6 tednov)',
+      timeline: '2–5 tednov',
       requirements: [
         'Opis trenutnega procesa',
         'Dostop do virov/sistemov',
@@ -185,7 +185,7 @@ export const services: Service[] = [
         'Before/after comparison on agreed metrics',
       ],
       process: 'Interviews and workflow mapping → bottleneck analysis → improvement plan → implement quick wins → measure → handover.',
-      timeline: 'TODO: timeline placeholder (typically 2–4 weeks)',
+      timeline: '2–4 weeks',
       requirements: [
         'Access to the people doing the work',
         'Descriptions or recordings of current workflows',
@@ -202,7 +202,7 @@ export const services: Service[] = [
         'Primerjava pred/po glede na dogovorjene metrike',
       ],
       process: 'Intervjuji in preslikava delovnega toka → analiza ozkih grl → načrt izboljšav → izvedba hitrih zmag → merjenje → predaja.',
-      timeline: 'TODO: časovnica placeholder (običajno 2–4 tedne)',
+      timeline: '2–4 tedne',
       requirements: [
         'Dostop do ljudi, ki opravljajo delo',
         'Opisi ali posnetki trenutnih delovnih tokov',
@@ -223,7 +223,7 @@ export const services: Service[] = [
         'Deployment documentation',
       ],
       process: 'Review existing solution → choose architecture → deploy → test → handover.',
-      timeline: 'TODO: timeline placeholder (typically 2–4 weeks)',
+      timeline: '2–4 weeks',
       requirements: [
         'Cloud account/access (AWS, Google Cloud) or decision on provider',
         'Existing code/model',
@@ -240,7 +240,7 @@ export const services: Service[] = [
         'Dokumentacija postavitve',
       ],
       process: 'Pregled obstoječe rešitve → izbira arhitekture → postavitev → testiranje → predaja.',
-      timeline: 'TODO: časovnica placeholder (običajno 2–4 tedne)',
+      timeline: '2–4 tedne',
       requirements: [
         'Oblačni račun/dostop (AWS, Google Cloud) ali odločitev o ponudniku',
         'Obstoječa koda/model',
@@ -260,8 +260,8 @@ export const services: Service[] = [
         'Periodic review of results / retraining when needed',
         'Small improvements',
       ],
-      process: 'Agreed scope → regular check-ins → monthly or periodic summary.',
-      timeline: 'Ongoing',
+      process: 'Agreed scope → regular check-ins → monthly summary.',
+      timeline: 'Monthly retainer',
       requirements: [
         'Access to the deployed systems',
         'A contact person',
@@ -276,8 +276,8 @@ export const services: Service[] = [
         'Periodični pregled rezultatov / ponovno učenje po potrebi',
         'Manjše izboljšave',
       ],
-      process: 'Dogovorjen obseg → redni pregledi → mesečni ali periodični povzetek.',
-      timeline: 'Stalno',
+      process: 'Dogovorjen obseg → redni pregledi → mesečni povzetek.',
+      timeline: 'Mesečni retainer',
       requirements: [
         'Dostop do postavljenih sistemov',
         'Kontaktna oseba',
@@ -294,12 +294,12 @@ export const services: Service[] = [
         'Market and broker data pipelines (historical + live), cleaned and stored',
         'Backtesting and research tooling for strategy ideas',
         'Analytics and monitoring dashboards for strategies and positions',
-        'Broker/API integration and automation (e.g. Interactive Brokers), on request',
+        'Broker API integration and automation, on request',
       ],
       process: 'Define instruments, data sources and the research question → data pipeline → backtesting/analysis tooling → review → optional automation and monitoring.',
-      timeline: 'TODO: timeline placeholder (typically 2–6 weeks)',
+      timeline: '3–6 weeks',
       requirements: [
-        'Data sources/broker accounts',
+        'Data sources / broker accounts',
         'Strategy or research goals',
         'Constraints (markets, frequency, risk rules)',
       ],
@@ -311,12 +311,12 @@ export const services: Service[] = [
         'Cevovodi tržnih in posredniških podatkov (zgodovinski + živi), očiščeni in shranjeni',
         'Orodja za povratno testiranje in raziskave strategijskih idej',
         'Analitične in nadzorne plošče za strategije in pozicije',
-        'Integracija posrednika/API in avtomatizacija (npr. Interactive Brokers), na zahtevo',
+        'Integracija posredniškega API-ja in avtomatizacija, na zahtevo',
       ],
       process: 'Opredelitev instrumentov, virov podatkov in raziskovalnega vprašanja → podatkovni cevovod → orodja za povratno testiranje/analizo → pregled → opcijska avtomatizacija in spremljanje.',
-      timeline: 'TODO: časovnica placeholder (običajno 2–6 tednov)',
+      timeline: '3–6 tednov',
       requirements: [
-        'Viri podatkov/posredniški računi',
+        'Viri podatkov / posredniški računi',
         'Strategija ali raziskovalni cilji',
         'Omejitve (trgi, frekvenca, pravila tveganja)',
       ],

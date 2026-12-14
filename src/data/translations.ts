@@ -7,7 +7,7 @@ export const translations = {
     
     meta: {
       title: 'CRRZ d.o.o. – Machine Learning & Data Solutions',
-      description: 'CRRZ builds machine learning models, data analysis and automated data processes, from first assessment to deployment in the cloud.',
+      description: 'From messy data and manual work to systems that run themselves. ML models, data pipelines and automation that reach production.',
     },
 
     nav: {
@@ -19,24 +19,24 @@ export const translations = {
     },
 
     hero: {
-      headline: 'Machine learning and data solutions that get to production.',
-      subline: 'CRRZ builds machine learning models, data analysis and automated data processes, from first assessment to deployment in the cloud.',
+      headline: 'From messy data and manual work to systems that run themselves.',
+      subline: 'Stop losing time to repetitive tasks and unreliable data. Get ML models, automated pipelines and data systems that actually reach production.',
       ctaPrimary: 'Discuss your project',
       ctaSecondary: 'See services',
     },
 
     services: {
       title: 'Services',
-      subtitle: 'Solution packages for data, ML and automation projects',
+      subtitle: 'Outcomes you can expect from working with us',
     },
 
     process: {
       title: 'How we work',
-      subtitle: 'Our approach to every engagement',
+      subtitle: 'What to expect when you reach out',
       steps: [
         {
           title: 'Intro call',
-          description: 'We discuss your situation, goals and constraints.',
+          description: 'You share your situation, goals and constraints. No commitment.',
         },
         {
           title: 'Scope & proposal',
@@ -44,33 +44,33 @@ export const translations = {
         },
         {
           title: 'Build with check-ins',
-          description: 'Regular updates keep you informed as we build.',
+          description: 'You stay informed as we build, with regular updates.',
         },
         {
           title: 'Handover & documentation',
-          description: 'Everything is documented and handed over to your team.',
+          description: 'You get everything documented and handed over to your team.',
         },
         {
           title: 'Optional support',
-          description: 'Ongoing monitoring and maintenance if needed.',
+          description: 'You keep the system running smoothly with ongoing maintenance.',
         },
       ],
     },
 
     projects: {
       title: 'Projects',
-      subtitle: 'Selected case studies',
+      subtitle: 'Real results from recent work',
     },
 
     about: {
       title: 'About',
-      paragraph1: 'CRRZ is a compact freelance engineering firm specializing in machine learning, data science, process automation, and data analysis. We transform raw data into actionable insights through advanced analytics and intelligent systems.',
-      paragraph2: 'Our expertise enables us to develop systems that learn, adapt, and optimize processes. With a focus on process automation, we streamline operations and increase efficiency, empowering businesses to make data-driven decisions. You talk directly to the engineers doing the work.',
+      paragraph1: 'CRRZ is a compact freelance engineering firm. We help companies turn raw data into working systems: ML models that predict and classify, pipelines that run on schedule, and automation that removes manual work.',
+      paragraph2: 'You talk directly to the engineers doing the work. No layers, no handoffs, no surprises.',
     },
 
     contact: {
       title: 'Contact',
-      subtitle: 'Get in touch to discuss your project',
+      subtitle: 'Ready to get your data working for you?',
       email: 'Email',
       formName: 'Your name',
       formEmail: 'Your email',
@@ -94,7 +94,7 @@ export const translations = {
 
     meta: {
       title: 'CRRZ d.o.o. – Strojno učenje in podatkovne rešitve',
-      description: 'CRRZ gradi modele strojnega učenja, analizo podatkov in avtomatizirane podatkovne procese, od prve ocene do postavitve v oblaku.',
+      description: 'Od neurejenih podatkov in ročnega dela do sistemov, ki delujejo sami. ML modeli, podatkovni cevovodi in avtomatizacija, ki pridejo v produkcijo.',
     },
 
     nav: {
@@ -106,24 +106,24 @@ export const translations = {
     },
 
     hero: {
-      headline: 'Strojno učenje in podatkovne rešitve, ki pridejo v produkcijo.',
-      subline: 'CRRZ gradi modele strojnega učenja, analizo podatkov in avtomatizirane podatkovne procese, od prve ocene do postavitve v oblaku.',
+      headline: 'Od neurejenih podatkov in ročnega dela do sistemov, ki delujejo sami.',
+      subline: 'Nehajte izgubljati čas z repetitivnimi nalogami in nezanesljivimi podatki. Dobite ML modele, avtomatizirane cevovode in podatkovne sisteme, ki dejansko pridejo v produkcijo.',
       ctaPrimary: 'Pogovorimo se o vašem projektu',
       ctaSecondary: 'Poglejte storitve',
     },
 
     services: {
       title: 'Storitve',
-      subtitle: 'Rešitve za podatkovne, ML in avtomatizacijske projekte',
+      subtitle: 'Rezultati, ki jih lahko pričakujete od sodelovanja z nami',
     },
 
     process: {
       title: 'Kako delamo',
-      subtitle: 'Naš pristop k vsakemu projektu',
+      subtitle: 'Kaj lahko pričakujete, ko se obrnete na nas',
       steps: [
         {
           title: 'Uvodni pogovor',
-          description: 'Pogovorimo se o vaši situaciji, ciljih in omejitvah.',
+          description: 'Delite svojo situacijo, cilje in omejitve. Brez obveznosti.',
         },
         {
           title: 'Obseg in predlog',
@@ -131,33 +131,33 @@ export const translations = {
         },
         {
           title: 'Gradnja s preverjanjem',
-          description: 'Redno vas obveščamo o napredku pri gradnji.',
+          description: 'Ostanete obveščeni med gradnjo, z rednimi posodobitvami.',
         },
         {
           title: 'Predaja in dokumentacija',
-          description: 'Vse je dokumentirano in predano vaši ekipi.',
+          description: 'Dobite vse dokumentirano in predano vaši ekipi.',
         },
         {
           title: 'Opcijska podpora',
-          description: 'Stalno spremljanje in vzdrževanje po potrebi.',
+          description: 'Ohranite sistem v gladkem delovanju s stalnim vzdrževanjem.',
         },
       ],
     },
 
     projects: {
       title: 'Projekti',
-      subtitle: 'Izbrane študije primerov',
+      subtitle: 'Pravi rezultati iz nedavnega dela',
     },
 
     about: {
       title: 'O nas',
-      paragraph1: 'CRRZ je ekipa ambicioznih programerjev, specializiranih za strojno učenje, podatkovno znanost, avtomatizacijo procesov in analizo podatkov. Surove podatke pretvarjamo v uporabne vpoglede z napredno analitiko in inteligentnimi sistemi.',
-      paragraph2: 'Naša strokovna znanja nam omogočajo razvoj sistemov, ki se učijo, prilagajajo in optimizirajo procese. S poudarkom na avtomatizaciji procesov poenostavljamo delovanje in povečujemo učinkovitost. Govorite neposredno z inženirji, ki delajo na projektu.',
+      paragraph1: 'CRRZ je kompaktno samostojno inženirsko podjetje. Podjetjem pomagamo spremeniti surove podatke v delujoče sisteme: ML modele, ki napovedujejo in klasificirajo, cevovode, ki se izvajajo po urniku, in avtomatizacijo, ki odpravlja ročno delo.',
+      paragraph2: 'Govorite neposredno z inženirji, ki delajo na projektu. Brez posrednikov, brez predaj, brez presenečenj.',
     },
 
     contact: {
       title: 'Kontakt',
-      subtitle: 'Stopite v stik za pogovor o vašem projektu',
+      subtitle: 'Ste pripravljeni, da vaši podatki začnejo delati za vas?',
       email: 'E-pošta',
       formName: 'Vaše ime',
       formEmail: 'Vaš e-naslov',
