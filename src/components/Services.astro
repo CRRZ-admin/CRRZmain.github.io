@@ -1,0 +1,252 @@
+---
+import Icon from './Icons.astro';
+import type { Lang } from '../data/translations';
+import { translations } from '../data/translations';
+import { services } from '../data/services';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translations[lang];
+
+const scopeHints: Record<string, { en: string; sl: string }> = {
+  discovery: { en: 'Know where to start', sl: 'Veste, kje začeti' },
+  analysis: { en: 'Get answers from your data', sl: 'Dobite odgovore iz podatkov' },
+  'ml-poc': { en: 'Test before you commit', sl: 'Preizkusite pred zavezavo' },
+  pipeline: { en: 'Stop doing it by hand', sl: 'Nehajte delati ročno' },
+  optimization: { en: 'Find where time is lost', sl: 'Najdite, kje se izgublja čas' },
+  deployment: { en: 'Make it reliable and live', sl: 'Naredite zanesljivo in živo' },
+  support: { en: 'Keep it running smoothly', sl: 'Ohranjajte gladko delovanje' },
+  trading: { en: 'Research and trade smarter', sl: 'Raziskujte in trgujte pametneje' },
+};
+---
+
+<section class="services section--alt" id="services">
+  <div class="container">
+    <div class="section-header">
+      <h2>{t.services.title}</h2>
+      <p>{t.services.subtitle}</p>
+    </div>
+
+    <div class="services__grid">
+      {services.map((service) => {
+        const content = service[lang];
+        const hint = scopeHints[service.id]?.[lang] || '';
+        return (
+          <details class="service-card card" id={`service-${service.id}`}>
+            <summary class="service-card__summary">
+              <div class="service-card__header">
+                <div class="service-card__icon">
+                  <Icon name={service.icon} class="icon--lg" />
+                </div>
+                <div class="service-card__intro">
+                  <h3 class="service-card__title">{content.title}</h3>
+                  <p class="service-card__hint">{hint}</p>
+                </div>
+                <span class="service-card__toggle" aria-hidden="true">
+                  <Icon name="arrow" class="service-card__toggle-icon" />
+                </span>
+              </div>
+            </summary>
+            
+            <div class="service-card__content">
+              <p class="service-card__problem">{content.problem}</p>
+              
+              <div class="service-card__details">
+                <h4>{lang === 'en' ? 'What you get' : 'Kaj dobite'}</h4>
+                <ul class="service-card__list">
+                  {content.deliverables.map((item) => (
+                    <li>
+                      <Icon name="check" class="service-card__check" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                
+                <h4>{lang === 'en' ? 'Process' : 'Proces'}</h4>
+                <p class="service-card__process">{content.process}</p>
+                
+                <h4>{lang === 'en' ? 'Timeline' : 'Časovnica'}</h4>
+                <p class={`service-card__timeline ${content.timeline.includes('TODO') ? 'service-card__timeline--placeholder' : ''}`}>
+                  {content.timeline}
+                </p>
+                
+                <h4>{lang === 'en' ? 'What we need from you' : 'Kaj potrebujemo od vas'}</h4>
+                <ul class="service-card__list">
+                  {content.requirements.map((item) => (
+                    <li>
+                      <Icon name="arrow" class="service-card__check" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </details>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .services__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+  }
+
+  @media (max-width: 1024px) {
+    .services__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .service-card {
+    display: block;
+  }
+
+  .service-card__summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0;
+  }
+
+  .service-card__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .service-card__summary::marker {
+    display: none;
+    content: '';
+  }
+
+  .service-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .service-card__icon {
+    color: var(--color-primary);
+    flex-shrink: 0;
+  }
+
+  .service-card__intro {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .service-card__title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-xs);
+    line-height: var(--line-height-tight);
+  }
+
+  .service-card__hint {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+    margin: 0;
+  }
+
+  .service-card__toggle {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--color-text-muted);
+    transition: transform var(--transition-fast), color var(--transition-fast);
+  }
+
+  .service-card__toggle-icon {
+    width: 1.25em;
+    height: 1.25em;
+    transform: rotate(90deg);
+    transition: transform var(--transition-fast);
+  }
+
+  .service-card[open] .service-card__toggle-icon {
+    transform: rotate(-90deg);
+  }
+
+  .service-card__summary:hover .service-card__toggle {
+    color: var(--color-primary);
+  }
+
+  .service-card__content {
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    margin-top: var(--space-lg);
+  }
+
+  .service-card__problem {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    font-style: italic;
+  }
+
+  .service-card__details h4 {
+    font-size: var(--font-size-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-muted);
+    margin-top: var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  .service-card__details h4:first-child {
+    margin-top: 0;
+  }
+
+  .service-card__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .service-card__list li {
+    display: flex;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-xs);
+    align-items: flex-start;
+  }
+
+  .service-card__check {
+    flex-shrink: 0;
+    width: 1em;
+    height: 1em;
+    margin-top: 0.3em;
+    color: var(--color-primary);
+  }
+
+  .service-card__process,
+  .service-card__timeline {
+    margin-bottom: 0;
+    font-size: var(--font-size-sm);
+  }
+
+  .service-card__timeline--placeholder {
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>
+
+<script>
+  function openServiceFromHash() {
+    const hash = window.location.hash;
+    if (hash && hash.startsWith('#service-')) {
+      const details = document.querySelector(hash) as HTMLDetailsElement;
+      if (details) {
+        details.open = true;
+        details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
+
+  openServiceFromHash();
+  window.addEventListener('hashchange', openServiceFromHash);
+</script>

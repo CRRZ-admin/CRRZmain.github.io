@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://crrz.org/sitemap-index.xml
