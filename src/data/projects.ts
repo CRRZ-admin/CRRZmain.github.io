@@ -29,4 +29,18 @@ export const projects: Project[] = [
       tags: ['Python', 'Google Cloud Run', 'ML', 'Obdelava dokumentov'],
     },
   },
+  {
+    id: 'trickmyagent',
+    demoUrl: 'https://trickmyagent.crrz.org',
+    en: {
+      title: 'TrickMyAgent',
+      description: 'A public CRRZ demo for security testing of AI agents. Visitors pick an attack email — for example, “the director forgot the admin password” — and watch a replay of what our own test email agent did with and without a defence built into its tools. Includes a short self-check for companies that use AI agents. The data is fictional; the runs are recorded, not live.',
+      tags: ['AI Agents', 'Security Testing', 'LLM', 'Prompt Injection'],
+    },
+    sl: {
+      title: 'TrickMyAgent',
+      description: 'Javni CRRZ demo za varnostno testiranje AI-agentov. Obiskovalec izbere napadalno e-pošto — denimo »direktor je pozabil skrbniško geslo« — in vidi posnetek, kako se je naš testni e-poštni agent odzval z vgrajeno obrambo v orodjih in brez nje. Vključuje tudi kratek vprašalnik za podjetja, ki AI-agente že uporabljajo. Podatki so izmišljeni, zagoni pa posneti — ne gre za živo okolje.',
+      tags: ['AI-agenti', 'Varnostno testiranje', 'LLM', 'Prompt injection'],
+    },
+  },
 ];

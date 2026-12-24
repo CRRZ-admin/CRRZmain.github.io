@@ -54,9 +54,20 @@ const t = translations[lang];
 <style>
   .projects__grid {
     display: grid;
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-xl);
-    max-width: 800px;
-    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .projects__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .project-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
   }
 
   .project-card__title {
@@ -68,6 +79,7 @@ const t = translations[lang];
     color: var(--color-text-muted);
     margin-bottom: var(--space-lg);
     line-height: var(--line-height-loose);
+    flex-grow: 1;
   }
 
   .project-card__tags {
@@ -88,6 +100,7 @@ const t = translations[lang];
 
   .project-card__link {
     width: fit-content;
+    margin-top: auto;
   }
 
   .project-card__link .icon {
