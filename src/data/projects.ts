@@ -17,7 +17,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'order-capture',
-    demoUrl: 'https://order-capture-demo-523265570025.europe-west1.run.app',
+    demoUrl: 'https://orders.crrz.org',
     en: {
       title: 'Automated Order Capture',
       description: 'An intelligent system that extracts order data from emails and documents, eliminating manual data entry. Customers send orders in any format; the system automatically identifies article numbers, quantities, and prices, and prepares them for import. Deployed on Google Cloud Run.',
