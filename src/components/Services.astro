@@ -11,6 +11,12 @@ interface Props {
 const { lang } = Astro.props;
 const t = translations[lang];
 
+const eyebrow = {
+  en: '04 · Capabilities',
+  sl: '04 · Zmogljivosti',
+  de: '04 · Leistungen',
+}[lang];
+
 const scopeHints: Record<string, Record<Lang, string>> = {
   discovery: { en: 'Know where to start', sl: 'Veste, kje začeti', de: 'Wissen, wo Sie anfangen' },
   analysis: { en: 'Get answers from your data', sl: 'Dobite odgovore iz podatkov', de: 'Antworten aus Ihren Daten erhalten' },
@@ -23,9 +29,10 @@ const scopeHints: Record<string, Record<Lang, string>> = {
 };
 ---
 
-<section class="services section--alt" id="services">
+<section class="services" id="services">
   <div class="container">
     <div class="section-header">
+      <p class="section-eyebrow">{eyebrow}</p>
       <h2>{t.services.title}</h2>
       <p>{t.services.subtitle}</p>
     </div>
@@ -50,10 +57,10 @@ const scopeHints: Record<string, Record<Lang, string>> = {
                 </span>
               </div>
             </summary>
-            
+
             <div class="service-card__content">
               <p class="service-card__problem">{content.problem}</p>
-              
+
               <div class="service-card__details">
                 <h4>{{ en: 'What you get', sl: 'Kaj dobite', de: 'Was Sie erhalten' }[lang]}</h4>
                 <ul class="service-card__list">
@@ -64,24 +71,26 @@ const scopeHints: Record<string, Record<Lang, string>> = {
                     </li>
                   ))}
                 </ul>
-                
+
                 <h4>{{ en: 'Process', sl: 'Proces', de: 'Ablauf' }[lang]}</h4>
                 <p class="service-card__process">{content.process}</p>
-                
-                <h4>{{ en: 'Timeline', sl: 'Časovnica', de: 'Zeitrahmen' }[lang]}</h4>
-                <p class={`service-card__timeline ${content.timeline.includes('TODO') ? 'service-card__timeline--placeholder' : ''}`}>
-                  {content.timeline}
-                </p>
-                
-                <h4>{{ en: 'What we need from you', sl: 'Kaj potrebujemo od vas', de: 'Was wir von Ihnen brauchen' }[lang]}</h4>
-                <ul class="service-card__list">
-                  {content.requirements.map((item) => (
-                    <li>
-                      <Icon name="arrow" class="service-card__check" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+
+                <h4>{{ en: 'Typical timeline', sl: 'Okvirni čas', de: 'Typischer Zeitrahmen' }[lang]}</h4>
+                <p class="service-card__timeline">{content.timeline}</p>
+
+                {content.examples && content.examples.length > 0 && (
+                  <>
+                    <h4>{{ en: 'Example engagements', sl: 'Primeri projektov', de: 'Projektbeispiele' }[lang]}</h4>
+                    <ul class="service-card__list">
+                      {content.examples.map((item) => (
+                        <li>
+                          <Icon name="arrow" class="service-card__check" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
             </div>
           </details>
@@ -96,7 +105,7 @@ const scopeHints: Record<string, Record<Lang, string>> = {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-lg);
-    /* Keep each card at its own height so opening one does not stretch its neighbour. */
+    /* Keep each card at its own height so opening one pushes rows below without stretching its neighbour. */
     align-items: start;
   }
 
@@ -108,6 +117,12 @@ const scopeHints: Record<string, Record<Lang, string>> = {
 
   .service-card {
     display: block;
+    padding: 1.35rem 1.5rem;
+  }
+
+  .service-card[open] {
+    border-color: var(--color-primary-border);
+    box-shadow: var(--shadow-md);
   }
 
   .service-card__summary {
@@ -132,7 +147,15 @@ const scopeHints: Record<string, Record<Lang, string>> = {
   }
 
   .service-card__icon {
-    color: var(--color-primary);
+    width: 2.85rem;
+    height: 2.85rem;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    color: var(--color-primary-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
     flex-shrink: 0;
   }
 
@@ -143,7 +166,7 @@ const scopeHints: Record<string, Record<Lang, string>> = {
 
   .service-card__title {
     font-size: var(--font-size-lg);
-    margin-bottom: var(--space-xs);
+    margin-bottom: 0.2rem;
     line-height: var(--line-height-tight);
   }
 
@@ -160,13 +183,15 @@ const scopeHints: Record<string, Record<Lang, string>> = {
     justify-content: center;
     width: 2rem;
     height: 2rem;
+    border-radius: 50%;
+    background: var(--color-bg-alt);
     color: var(--color-text-muted);
-    transition: transform var(--transition-fast), color var(--transition-fast);
+    transition: background-color var(--transition-fast), color var(--transition-fast);
   }
 
   .service-card__toggle-icon {
-    width: 1.25em;
-    height: 1.25em;
+    width: 1.1em;
+    height: 1.1em;
     transform: rotate(90deg);
     transition: transform var(--transition-fast);
   }
@@ -176,7 +201,8 @@ const scopeHints: Record<string, Record<Lang, string>> = {
   }
 
   .service-card__summary:hover .service-card__toggle {
-    color: var(--color-primary);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
   }
 
   .service-card__content {
@@ -192,9 +218,10 @@ const scopeHints: Record<string, Record<Lang, string>> = {
   }
 
   .service-card__details h4 {
-    font-size: var(--font-size-sm);
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     color: var(--color-text-muted);
     margin-top: var(--space-lg);
     margin-bottom: var(--space-sm);
@@ -213,15 +240,16 @@ const scopeHints: Record<string, Record<Lang, string>> = {
   .service-card__list li {
     display: flex;
     gap: var(--space-sm);
-    margin-bottom: var(--space-xs);
+    margin-bottom: 0.4rem;
     align-items: flex-start;
+    font-size: var(--font-size-sm);
   }
 
   .service-card__check {
     flex-shrink: 0;
     width: 1em;
     height: 1em;
-    margin-top: 0.3em;
+    margin-top: 0.25em;
     color: var(--color-primary);
   }
 
@@ -229,11 +257,7 @@ const scopeHints: Record<string, Record<Lang, string>> = {
   .service-card__timeline {
     margin-bottom: 0;
     font-size: var(--font-size-sm);
-  }
-
-  .service-card__timeline--placeholder {
-    color: var(--color-text-muted);
-    font-style: italic;
+    color: var(--color-text);
   }
 </style>
 

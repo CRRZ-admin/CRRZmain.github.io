@@ -7,17 +7,19 @@ import { LANGS, homePath, servicesIndexPath, ui, langNames } from '../data/offer
   <section class="notfound">
     <div class="container container--narrow">
       <p class="notfound__code">404</p>
-      {LANGS.map((l) => (
-        <div class="notfound__block" lang={l}>
-          <h1>{ui[l].notFoundTitle}</h1>
-          <p>{ui[l].notFoundText}</p>
-          <p>
-            <a href={homePath(l)}>{ui[l].backHome}</a>
-            {' · '}
-            <a href={servicesIndexPath(l)}>{ui[l].services} ({langNames[l]})</a>
-          </p>
-        </div>
-      ))}
+      <div class="notfound__grid">
+        {LANGS.map((l) => (
+          <div class="card notfound__block" lang={l}>
+            <span class="badge">{langNames[l]}</span>
+            <h1>{ui[l].notFoundTitle}</h1>
+            <p class="text-muted">{ui[l].notFoundText}</p>
+            <div class="notfound__links">
+              <a href={homePath(l)} class="btn btn--primary btn--sm">{ui[l].backHome}</a>
+              <a href={servicesIndexPath(l)} class="btn btn--secondary btn--sm">{ui[l].services}</a>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -29,18 +31,27 @@ import { LANGS, homePath, servicesIndexPath, ui, langNames } from '../data/offer
   }
 
   .notfound__code {
-    font-size: var(--font-size-4xl);
+    font-family: var(--font-mono);
+    font-size: clamp(2.5rem, 6vw, 4rem);
     font-weight: var(--font-weight-bold);
     color: var(--color-primary);
     margin-bottom: var(--space-lg);
   }
 
-  .notfound__block {
-    padding: var(--space-lg) 0;
-    border-top: 1px solid var(--color-border);
+  .notfound__grid {
+    display: grid;
+    gap: var(--space-lg);
   }
 
   .notfound__block h1 {
     font-size: var(--font-size-2xl);
+    margin: 0.75rem 0 0.5rem;
+  }
+
+  .notfound__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: var(--space-md);
   }
 </style>

@@ -5,63 +5,200 @@ import { offerings, ui, servicePath, servicesIndexPath } from '../data/offerings
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = ui[lang];
+
+const copy = {
+  en: {
+    eyebrow: '01 · What we solve',
+    problems: [
+      { label: 'Manual bottlenecks', text: 'Teams still copy order lines, invoices and reports between emails, PDFs and spreadsheets.' },
+      { label: 'Unchecked AI agents', text: 'Assistants connected to email, CRM or code can be tricked by crafted input into leaking data.' },
+      { label: 'Inherited code risk', text: 'Fast-built prototypes and external handovers often hide auth gaps, leaked secrets or fragile deploys.' },
+    ],
+    tags: {
+      'ai-agent-security': 'Security testing',
+      'order-automation': 'Workflow automation',
+      'codebase-audit': 'Risk & code review',
+    } as Record<string, string>,
+    allLabel: 'Browse all focused solutions',
+  },
+  sl: {
+    eyebrow: '01 · Kaj rešujemo',
+    problems: [
+      { label: 'Ročna ozka grla', text: 'Ekipe še vedno ročno prepisujejo naročila, PDF-je in poročila med e-pošto in tabelami.' },
+      { label: 'Nepreverjeni AI-agenti', text: 'Asistenti, povezani z e-pošto, CRM-jem ali kodo, lahko ob prirejenem vnosu razkrijejo podatke.' },
+      { label: 'Skrita tveganja v kodi', text: 'Hitro zgrajeni prototipi in predana koda pogosto skrivajo varnostne luknje in krhke postavitve.' },
+    ],
+    tags: {
+      'ai-agent-security': 'Varnostno testiranje',
+      'order-automation': 'Avtomatizacija procesov',
+      'codebase-audit': 'Pregled kode in tveganj',
+    } as Record<string, string>,
+    allLabel: 'Vse usmerjene rešitve',
+  },
+  de: {
+    eyebrow: '01 · Was wir lösen',
+    problems: [
+      { label: 'Manuelle Engpässe', text: 'Teams übertragen Bestellungen, PDFs und Berichte noch immer von Hand zwischen E-Mails und Tabellen.' },
+      { label: 'Ungeprüfte KI-Agenten', text: 'Assistenten mit Zugriff auf E-Mail, CRM oder Code lassen sich durch präparierte Eingaben manipulieren.' },
+      { label: 'Versteckte Code-Risiken', text: 'Schnell gebaute Prototypen und übernommene Repositories bergen oft Auth-Lücken und fragile Deploys.' },
+    ],
+    tags: {
+      'ai-agent-security': 'Sicherheitstests',
+      'order-automation': 'Workflow-Automatisierung',
+      'codebase-audit': 'Risiko- & Code-Review',
+    } as Record<string, string>,
+    allLabel: 'Alle fokussierten Lösungen ansehen',
+  },
+}[lang];
 ---
 
 <section class="solutions" id="solutions">
   <div class="container">
     <div class="section-header">
+      <p class="section-eyebrow">{copy.eyebrow}</p>
       <h2>{u.solutionsTitle}</h2>
       <p>{u.solutionsSubtitle}</p>
     </div>
+
+    <div class="problems-strip">
+      {copy.problems.map((p, idx) => (
+        <div class="problem-item">
+          <span class="problem-item__num">0{idx + 1}</span>
+          <div>
+            <h3>{p.label}</h3>
+            <p>{p.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
     <div class="solutions__grid">
       {offerings.map((o) => (
         <article class="card solutions__card">
+          <div class="solutions__card-head">
+            <span class="badge badge--orange">{copy.tags[o.slug] || u.services}</span>
+          </div>
           <h3><a href={servicePath(lang, o.slug)}>{o.text[lang].name}</a></h3>
-          <p>{o.text[lang].tagline}</p>
+          <p class="solutions__tagline">{o.text[lang].tagline}</p>
+          <p class="solutions__intro">{o.text[lang].intro}</p>
           <a href={servicePath(lang, o.slug)} class="solutions__more">{u.learnMore} →</a>
         </article>
       ))}
     </div>
-    <p class="solutions__all"><a href={servicesIndexPath(lang)}>{u.services} →</a></p>
+
+    <div class="solutions__footer">
+      <a href={servicesIndexPath(lang)} class="btn btn--secondary">{copy.allLabel} →</a>
+    </div>
   </div>
 </section>
 
 <style>
+  .problems-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-2xl);
+    padding: 1.5rem;
+    background: var(--color-bg-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+
+  .problem-item {
+    display: flex;
+    gap: 0.875rem;
+    align-items: flex-start;
+  }
+
+  .problem-item__num {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    border-radius: var(--radius-sm);
+    padding: 0.25rem 0.45rem;
+    flex-shrink: 0;
+  }
+
+  .problem-item h3 {
+    font-size: var(--font-size-base);
+    margin-bottom: 0.3rem;
+  }
+
+  .problem-item p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.55;
+  }
+
   .solutions__grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-lg);
-    align-items: start;
-  }
-
-  @media (max-width: 900px) {
-    .solutions__grid {
-      grid-template-columns: 1fr;
-    }
+    align-items: stretch;
   }
 
   .solutions__card {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    position: relative;
+    border-top: 3px solid var(--color-primary);
+  }
+
+  .solutions__card:hover {
+    transform: translateY(-2px);
+  }
+
+  .solutions__card-head {
+    margin-bottom: var(--space-md);
   }
 
   .solutions__card h3 {
     font-size: var(--font-size-xl);
-    margin-bottom: var(--space-sm);
+    margin-bottom: 0.5rem;
   }
 
-  .solutions__card p {
+  .solutions__card h3 a {
+    color: var(--color-text);
+  }
+
+  .solutions__card h3 a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: none;
+  }
+
+  .solutions__tagline {
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    margin-bottom: 0.65rem;
+  }
+
+  .solutions__intro {
     color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
     flex-grow: 1;
+    margin-bottom: var(--space-lg);
   }
 
   .solutions__more {
     font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    color: var(--color-primary-dark);
   }
 
-  .solutions__all {
-    margin-top: var(--space-lg);
+  .solutions__footer {
+    margin-top: var(--space-xl);
     text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .problems-strip,
+    .solutions__grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

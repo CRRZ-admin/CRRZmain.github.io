@@ -8,33 +8,190 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = translations[lang];
+
+const copy = {
+  en: {
+    eyebrow: '05 · About CRRZ',
+    companyMeta: [
+      { k: 'Entity', v: 'CRRZ d.o.o.' },
+      { k: 'Base', v: 'Slovenia · EU' },
+      { k: 'Languages', v: 'English · Slovenian · German' },
+      { k: 'Focus', v: 'ML, automation & AI agent security' },
+    ],
+    principlesTitle: 'How we approach engineering',
+    principles: [
+      { title: 'Working systems over slide decks', text: 'Every engagement aims at deployed code, reproducible tests or a clear technical report your team can act on immediately.' },
+      { title: 'Evidence over marketing claims', text: 'We test with concrete inputs and show before/after behaviour rather than promising magic AI outcomes.' },
+      { title: 'Clean handover, no lock-in', text: 'You keep the repository, documentation and runbooks so your team can maintain or extend the system.' },
+    ],
+  },
+  sl: {
+    eyebrow: '05 · O podjetju CRRZ',
+    companyMeta: [
+      { k: 'Podjetje', v: 'CRRZ d.o.o.' },
+      { k: 'Sedež', v: 'Slovenija · EU' },
+      { k: 'Jeziki', v: 'Slovenščina · Angleščina · Nemščina' },
+      { k: 'Fokus', v: 'ML, avtomatizacija in varnost AI-agentov' },
+    ],
+    principlesTitle: 'Naš inženirski pristop',
+    principles: [
+      { title: 'Delujoči sistemi namesto prosojnic', text: 'Cilj vsakega sodelovanja je postavljena koda, ponovljivi testi ali jasno tehnično poročilo, ki ga ekipa takoj uporabi.' },
+      { title: 'Dokazi namesto velikih obljub', text: 'Testiramo na konkretnih primerih in pokažemo obnašanje prej in potem, brez pretiravanja.' },
+      { title: 'Čista predaja brez vezave', text: 'Obdržite repozitorij, dokumentacijo in navodila, da lahko sistem vzdržujete in nadgrajujete sami.' },
+    ],
+  },
+  de: {
+    eyebrow: '05 · Über CRRZ',
+    companyMeta: [
+      { k: 'Unternehmen', v: 'CRRZ d.o.o.' },
+      { k: 'Standort', v: 'Slowenien · EU' },
+      { k: 'Sprachen', v: 'Deutsch · Englisch · Slowenisch' },
+      { k: 'Fokus', v: 'ML, Automatisierung & KI-Agenten-Sicherheit' },
+    ],
+    principlesTitle: 'Unser technischer Ansatz',
+    principles: [
+      { title: 'Laufende Systeme statt Folien', text: 'Jedes Projekt zielt auf produktiven Code, reproduzierbare Tests oder einen klaren Bericht, den Ihr Team direkt umsetzen kann.' },
+      { title: 'Nachweise statt Versprechen', text: 'Wir testen mit konkreten Eingaben und zeigen das Vorher-Nachher-Verhalten ohne KI-Hype.' },
+      { title: 'Saubere Übergabe ohne Lock-in', text: 'Sie erhalten Repository, Dokumentation und Runbooks, damit Ihr Team das System selbst weiterführen kann.' },
+    ],
+  },
+}[lang];
 ---
 
-<section class="about" id="about">
-  <div class="container container--narrow">
-    <div class="section-header">
+<section class="about section--warm" id="about">
+  <div class="container about__grid">
+    <div class="about__story">
+      <p class="section-eyebrow">{copy.eyebrow}</p>
       <h2>{t.about.title}</h2>
+      <p class="about__lead">{t.about.paragraph1}</p>
+      <p class="about__body">{t.about.paragraph2}</p>
+
+      <dl class="about__meta">
+        {copy.companyMeta.map((m) => (
+          <div>
+            <dt>{m.k}</dt>
+            <dd>{m.v}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
 
-    <div class="about__content">
-      <p>{t.about.paragraph1}</p>
-      <p>{t.about.paragraph2}</p>
+    <div class="about__principles card">
+      <h3 class="about__principles-title">{copy.principlesTitle}</h3>
+      <ul class="about__list">
+        {copy.principles.map((p, idx) => (
+          <li>
+            <span class="about__idx">0{idx + 1}</span>
+            <div>
+              <h4>{p.title}</h4>
+              <p>{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
     </div>
   </div>
 </section>
 
 <style>
-  .about__content {
-    text-align: center;
+  .about__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
   }
 
-  .about__content p {
+  .about__story h2 {
+    margin-bottom: 1rem;
+  }
+
+  .about__lead {
     font-size: var(--font-size-lg);
-    line-height: var(--line-height-loose);
-    color: var(--color-text-muted);
+    color: var(--color-text);
+    line-height: 1.7;
   }
 
-  .about__content p:last-child {
-    margin-bottom: 0;
+  .about__body {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-xl);
+  }
+
+  .about__meta {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #ebd7c4;
+  }
+
+  .about__meta dt {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .about__meta dd {
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+  }
+
+  .about__principles-title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-lg);
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .about__list {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .about__list li {
+    display: flex;
+    gap: 0.9rem;
+    align-items: flex-start;
+  }
+
+  .about__idx {
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-secondary-dark);
+    background: var(--color-secondary-soft);
+    border: 1px solid var(--color-secondary-border);
+    padding: 0.25rem 0.45rem;
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+  }
+
+  .about__list h4 {
+    font-size: var(--font-size-base);
+    margin-bottom: 0.25rem;
+  }
+
+  .about__list p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .about__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .about__meta {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

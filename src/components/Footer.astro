@@ -1,7 +1,8 @@
 ---
 import type { Lang } from '../data/translations';
 import { translations } from '../data/translations';
-import { LANGS, homePath, langNames, ui, offerings, servicePath, servicesIndexPath } from '../data/offerings';
+import { LANGS, LINKEDIN, homePath, langNames, ui, offerings, servicePath, servicesIndexPath } from '../data/offerings';
+import { toolPath, toolContent } from '../data/tools';
 
 interface Props {
   lang: Lang;
@@ -13,18 +14,53 @@ const t = translations[lang];
 const u = ui[lang];
 const altPaths = Astro.props.altPaths ?? (Object.fromEntries(LANGS.map((l) => [l, homePath(l)])) as Record<Lang, string>);
 const year = new Date().getFullYear();
+
+const copy = {
+  en: {
+    tagline: 'Production ML, automated workflows, and AI agent security testing from Slovenia for teams across the EU.',
+    demosHeading: 'Live demos & tools',
+    langHeading: 'Languages & docs',
+    orderDemo: 'Order Capture demo',
+    agentDemo: 'Agent Security demo',
+    machineReadable: 'Machine-readable',
+  },
+  sl: {
+    tagline: 'Produkcijski ML, avtomatizacija procesov in varnostno testiranje AI-agentov iz Slovenije za ekipe po EU.',
+    demosHeading: 'Živi demi in orodja',
+    langHeading: 'Jeziki in dokumentacija',
+    orderDemo: 'Demo zajema naročil',
+    agentDemo: 'Demo Agent Security',
+    machineReadable: 'Strojno berljivo',
+  },
+  de: {
+    tagline: 'Produktives ML, automatisierte Workflows und KI-Agenten-Sicherheitstests aus Slowenien für Teams in der EU.',
+    demosHeading: 'Live-Demos & Tools',
+    langHeading: 'Sprachen & Docs',
+    orderDemo: 'Order-Capture-Demo',
+    agentDemo: 'Agent-Security-Demo',
+    machineReadable: 'Maschinenlesbar',
+  },
+}[lang];
 ---
 
 <footer class="footer">
   <div class="container">
-    <div class="footer__content">
-      <div class="footer__main">
-        <a href={homePath(lang)} class="footer__logo">CRRZ d.o.o.</a>
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href={homePath(lang)} class="footer__logo">
+          <img src="/images/logo.jpg" alt="" width="32" height="32" class="footer__logo-img" loading="lazy" />
+          <span>CRRZ d.o.o.</span>
+        </a>
+        <p class="footer__tagline">{copy.tagline}</p>
         <p class="footer__privacy">{t.footer.privacy}</p>
-        <p class="footer__contact"><a href="mailto:info@crrz.org">info@crrz.org</a></p>
+        <div class="footer__direct">
+          <a href="mailto:info@crrz.org">info@crrz.org</a>
+          <span aria-hidden="true">·</span>
+          <a href={LINKEDIN} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
       </div>
 
-      <nav class="footer__services" aria-label={u.services}>
+      <nav class="footer__col" aria-label={u.services}>
         <a href={servicesIndexPath(lang)} class="footer__heading">{u.services}</a>
         <ul>
           {offerings.map((o) => (
@@ -32,130 +68,216 @@ const year = new Date().getFullYear();
           ))}
         </ul>
       </nav>
-      
-      <div class="footer__links">
-        {LANGS.filter((l) => l !== lang).map((l) => (
-          <a 
-            href={altPaths[l]} 
-            class="footer__lang"
-            lang={l}
-            hreflang={l}
-            aria-label={`${u.switchTo} ${langNames[l]}`}
-          >
-            {langNames[l]}
-          </a>
-        ))}
+
+      <nav class="footer__col" aria-label={copy.demosHeading}>
+        <span class="footer__heading">{copy.demosHeading}</span>
+        <ul>
+          <li><a href="https://agentsecurity.crrz.org" target="_blank" rel="noopener noreferrer">{copy.agentDemo} ↗</a></li>
+          <li><a href="https://orders.crrz.org" target="_blank" rel="noopener noreferrer">{copy.orderDemo} ↗</a></li>
+          <li><a href={toolPath(lang, 'shadow-ai')}>{toolContent['shadow-ai'][lang].name}</a></li>
+          <li><a href={toolPath(lang, 'agent-config-scan')}>{toolContent['agent-config-scan'][lang].name}</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer__col">
+        <span class="footer__heading">{copy.langHeading}</span>
+        <div class="footer__langs">
+          {LANGS.filter((l) => l !== lang).map((l) => (
+            <a
+              href={altPaths[l]}
+              class="footer__lang"
+              lang={l}
+              hreflang={l}
+              aria-label={`${u.switchTo} ${langNames[l]}`}
+            >
+              {langNames[l]}
+            </a>
+          ))}
+        </div>
+        <div class="footer__meta">
+          <span class="footer__meta-label">{copy.machineReadable}:</span>
+          <a href="/llms.txt">llms.txt</a>
+          <span aria-hidden="true">·</span>
+          <a href="/services.json">services.json</a>
+        </div>
       </div>
     </div>
-    
+
     <div class="footer__bottom">
       <p>{t.footer.copyright.replace('{year}', String(year))}</p>
+      <p class="footer__loc">Slovenia · EU</p>
     </div>
   </div>
 </footer>
+
 <style>
   .footer {
     background: var(--color-bg-dark);
-    color: var(--color-text-on-primary);
+    color: var(--color-text-on-dark);
+    border-top: 3px solid var(--color-primary);
     padding: var(--space-3xl) 0 var(--space-xl);
   }
 
-  .footer__content {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: var(--space-xl);
-    padding-bottom: var(--space-xl);
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: var(--space-2xl);
+    padding-bottom: var(--space-2xl);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
 
   .footer__logo {
-    color: var(--color-text-on-primary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: #ffffff;
+    font-family: var(--font-display);
     font-weight: var(--font-weight-bold);
     font-size: var(--font-size-lg);
     text-decoration: none;
-    display: block;
     margin-bottom: var(--space-md);
   }
 
   .footer__logo:hover {
     color: var(--color-primary-light);
+    text-decoration: none;
+  }
+
+  .footer__logo-img {
+    border-radius: 0.25rem;
+  }
+
+  .footer__tagline {
+    color: #e2e8f0;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+    max-width: 340px;
+    margin-bottom: var(--space-sm);
   }
 
   .footer__privacy {
-    color: rgba(255, 255, 255, 0.7);
+    color: #94a3b8;
+    font-size: var(--font-size-xs);
+    max-width: 340px;
+    margin-bottom: var(--space-md);
+  }
+
+  .footer__direct {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     font-size: var(--font-size-sm);
-    max-width: 400px;
-    margin-bottom: 0;
+  }
+
+  .footer__direct a {
+    color: var(--color-primary-light);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .footer__heading {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #94a3b8;
+    margin-bottom: var(--space-md);
+    text-decoration: none;
+  }
+
+  a.footer__heading:hover {
+    color: #ffffff;
+    text-decoration: none;
+  }
+
+  .footer__col ul {
+    list-style: none;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .footer__col li a {
+    color: #e2e8f0;
+    font-size: var(--font-size-sm);
+    text-decoration: none;
+  }
+
+  .footer__col li a:hover {
+    color: var(--color-primary-light);
+    text-decoration: underline;
+  }
+
+  .footer__langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: var(--space-lg);
   }
 
   .footer__lang {
-    color: rgba(255, 255, 255, 0.8);
-    padding: var(--space-xs) var(--space-md);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #f1f5f9;
+    padding: 0.35rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.22);
     border-radius: var(--radius-sm);
-    font-size: var(--font-size-sm);
+    font-size: var(--font-size-xs);
+    font-family: var(--font-mono);
+    text-decoration: none;
   }
 
   .footer__lang:hover {
     background: rgba(255, 255, 255, 0.1);
-    color: var(--color-text-on-primary);
+    border-color: rgba(255, 255, 255, 0.45);
+    color: #ffffff;
     text-decoration: none;
   }
 
+  .footer__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--font-size-xs);
+    color: #94a3b8;
+    font-family: var(--font-mono);
+  }
+
+  .footer__meta a {
+    color: #cbd5e1;
+  }
+
   .footer__bottom {
-    padding-top: var(--space-xl);
-    text-align: center;
-    color: rgba(255, 255, 255, 0.6);
-    font-size: var(--font-size-sm);
+    padding-top: var(--space-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-md);
+    color: #94a3b8;
+    font-size: var(--font-size-xs);
   }
 
   .footer__bottom p {
-    margin-bottom: 0;
+    margin: 0;
   }
 
-  @media (max-width: 768px) {
-    .footer__content {
+  .footer__loc {
+    font-family: var(--font-mono);
+  }
+
+  @media (max-width: 960px) {
+    .footer__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .footer__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .footer__bottom {
       flex-direction: column;
-      text-align: center;
+      align-items: flex-start;
     }
-
-    .footer__privacy {
-      max-width: none;
-    }
-
-    .footer__links {
-      width: 100%;
-    }
-  }
-
-  .footer__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-  }
-
-  .footer__services ul {
-    list-style: none;
-    margin: var(--space-sm) 0 0;
-    padding: 0;
-  }
-
-  .footer__services li {
-    margin-bottom: var(--space-xs);
-  }
-
-  .footer__services a,
-  .footer__contact a {
-    color: rgba(255, 255, 255, 0.8);
-  }
-
-  .footer__heading {
-    font-weight: var(--font-weight-bold);
-  }
-
-  .footer__services a:hover,
-  .footer__contact a:hover {
-    color: var(--color-primary-light);
   }
 </style>

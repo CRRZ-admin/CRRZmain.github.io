@@ -15,9 +15,9 @@ const url=SITE+path;
 const alternates=Object.fromEntries(LANGS.map(l=>[l,toolPath(l,tool)]));
 const other:ToolId=tool==='shadow-ai'?'agent-config-scan':'shadow-ai';
 const labels={
- en:{home:'Home',faq:'Frequently asked questions',related:'Related services',agent:'AI agent security testing',audit:'Codebase risk and security audit',sample:'Sample report',noscript:'This interactive tool requires JavaScript. You can contact us at info@crrz.org.'},
- sl:{home:'Domov',faq:'Pogosta vprašanja',related:'Povezane storitve',agent:'Varnostno testiranje AI-agentov',audit:'Revizija tveganj in varnosti kode',sample:'Vzorčno poročilo',noscript:'To interaktivno orodje potrebuje JavaScript. Pišete nam lahko na info@crrz.org.'},
- de:{home:'Startseite',faq:'Häufig gestellte Fragen',related:'Verwandte Leistungen',agent:'Sicherheitstests für KI-Agenten',audit:'Audit von Risiken und Sicherheit des Codes',sample:'Musterbericht',noscript:'Dieses interaktive Tool benötigt JavaScript. Sie können uns unter info@crrz.org kontaktieren.'}
+ en:{home:'Home',faq:'Frequently asked questions',related:'Related services',agent:'AI agent security testing',audit:'Codebase risk and security audit',sample:'Sample report',noscript:'This interactive tool requires JavaScript. You can contact us at info@crrz.org.',badge:tool==='shadow-ai'?'Anonymous · EU cloud · Free':'Runs in your browser · Nothing uploaded · Free'},
+ sl:{home:'Domov',faq:'Pogosta vprašanja',related:'Povezane storitve',agent:'Varnostno testiranje AI-agentov',audit:'Revizija tveganj in varnosti kode',sample:'Vzorčno poročilo',noscript:'To interaktivno orodje potrebuje JavaScript. Pišete nam lahko na info@crrz.org.',badge:tool==='shadow-ai'?'Anonimno · Oblak v EU · Brezplačno':'Teče v brskalniku · Brez nalaganja · Brezplačno'},
+ de:{home:'Startseite',faq:'Häufig gestellte Fragen',related:'Verwandte Leistungen',agent:'Sicherheitstests für KI-Agenten',audit:'Audit von Risiken und Sicherheit des Codes',sample:'Musterbericht',noscript:'Dieses interaktive Tool benötigt JavaScript. Sie können uns unter info@crrz.org kontaktieren.',badge:tool==='shadow-ai'?'Anonym · EU-Cloud · Kostenlos':'Läuft im Browser · Kein Upload · Kostenlos'}
 }[lang];
 
 const jsonLd=[
@@ -47,7 +47,10 @@ const jsonLd=[
  <div class="tool">
   <header class="tool-hero">
    <div class="container wrap">
-    <a class="tool-kicker" href={homePath(lang)}>CRRZ</a><span class="muted"> / {t.name}</span>
+    <div class="tool-hero__top">
+     <a class="tool-kicker" href={homePath(lang)}>CRRZ</a><span class="muted"> / {t.name}</span>
+     <span class="badge badge--teal">{labels.badge}</span>
+    </div>
     <h1>{t.h1}</h1>
     <p class="lead">{t.lead}</p>
     <div class="actions"><a class="btn btn--primary" href="#tool">{t.primary}</a></div>
@@ -68,15 +71,17 @@ const jsonLd=[
    ))}
    <section class="tool-section">
     <h2>{labels.faq}</h2>
-    {t.faq.map(f=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    <div class="tool-faq">
+     {t.faq.map(f=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </div>
    </section>
    <ToolContact lang={lang} tool={tool}/>
    <section class="tool-section">
     <h2>{labels.related}</h2>
-    <ul>
-     <li><a href={servicePath(lang,'ai-agent-security')}>{labels.agent}</a></li>
-     {tool==='agent-config-scan'&&<li><a href={servicePath(lang,'codebase-audit')}>{labels.audit}</a></li>}
-     <li><a href={toolPath(lang,other)}>{toolContent[other][lang].name}</a></li>
+    <ul class="tool-related">
+     <li><a href={servicePath(lang,'ai-agent-security')}>{labels.agent} →</a></li>
+     {tool==='agent-config-scan'&&<li><a href={servicePath(lang,'codebase-audit')}>{labels.audit} →</a></li>}
+     <li><a href={toolPath(lang,other)}>{toolContent[other][lang].name} →</a></li>
     </ul>
    </section>
   </div>
