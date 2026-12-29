@@ -109,6 +109,12 @@ const structuredData = {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   
   <title>{pageTitle}</title>
+  {currentPath === homePath(lang) && (
+    <>
+      <link rel="preload" as="image" type="image/webp" href="/images/hero-network-desktop.b288846183.webp" media="(min-width: 769px)" fetchpriority="low" />
+      <link rel="preload" as="image" type="image/webp" href="/images/hero-network-mobile.5d17cf6f9b.webp" media="(max-width: 768px)" fetchpriority="low" />
+    </>
+  )}
   <meta name="description" content={pageDescription} />
   <meta name="author" content="CRRZ d.o.o." />
   {noindex ? (

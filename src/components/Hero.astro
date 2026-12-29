@@ -27,7 +27,13 @@ const t = translations[lang];
   .hero {
     padding-top: calc(var(--header-height) + var(--space-4xl));
     padding-bottom: var(--space-4xl);
-    background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-bg-alt) 100%);
+    background-color: var(--color-bg-alt);
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0) 72%),
+      url('/images/hero-network-desktop.b288846183.webp');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
     min-height: 70vh;
     display: flex;
     align-items: center;
@@ -50,6 +56,23 @@ const t = translations[lang];
     max-width: 600px;
   }
 
+  .hero__actions .btn--secondary {
+    background-color: #ffffff;
+  }
+
+  .hero__actions .btn--secondary:hover {
+    background-color: var(--color-primary);
+  }
+
+  @media (min-width: 769px) and (max-width: 1199px) {
+    .hero {
+      background-image:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.72) 65%, rgba(255, 255, 255, 0.45) 100%),
+        url('/images/hero-network-desktop.b288846183.webp');
+      background-position: center;
+    }
+  }
+
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
@@ -61,6 +84,10 @@ const t = translations[lang];
       min-height: auto;
       padding-top: calc(var(--header-height) + var(--space-2xl));
       padding-bottom: var(--space-2xl);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
+        url('/images/hero-network-mobile.5d17cf6f9b.webp');
+      background-position: center;
     }
 
     .hero__headline {

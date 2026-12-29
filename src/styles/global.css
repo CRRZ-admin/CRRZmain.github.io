@@ -377,3 +377,22 @@ section {
 .section--dark a:hover {
   color: var(--color-primary);
 }
+
+/* Keep links and secondary buttons readable over decorative page headers */
+.offering__hero a:not(.btn),
+.tool-hero a:not(.btn),
+.services-index .breadcrumb a {
+  color: var(--color-primary-dark);
+}
+
+.offering__hero .btn--secondary,
+.tool-hero .btn--secondary {
+  background-color: #ffffff;
+  color: var(--color-primary-dark);
+}
+
+.offering__hero .btn--secondary:hover,
+.tool-hero .btn--secondary:hover {
+  background-color: var(--color-primary);
+  color: var(--color-text-on-primary);
+}
