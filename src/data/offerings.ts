@@ -1,3 +1,4 @@
+import { toolContent, toolPath, type ToolId } from './tools';
 import type { Lang } from './translations';
 
 export const LANGS: Lang[] = ['en', 'sl', 'de'];
@@ -574,6 +575,12 @@ export function offeringMarkdown(o: Offering, lang: Lang): string {
   lines.push(`## ${u.process}`, '', ...t.process.map((s, i) => `${i + 1}. **${s.title}**: ${s.description}`), '');
   if (o.demoUrl && t.demo) {
     lines.push(`## ${u.demo}`, '', `${o.demoUrl}`, '', t.demo.note, '');
+  }
+  const relatedTools: ToolId[] = o.slug === 'ai-agent-security' ? ['shadow-ai', 'agent-config-scan'] : o.slug === 'codebase-audit' ? ['agent-config-scan'] : [];
+  if (relatedTools.length) {
+    lines.push('## ' + { en: 'Free tools', sl: 'Brezplačna orodja', de: 'Kostenlose Tools' }[lang], '');
+    for (const id of relatedTools) lines.push('- [' + toolContent[id][lang].name + '](' + SITE + toolPath(lang, id) + ')');
+    lines.push('');
   }
   lines.push(`## ${u.faq}`, '');
   for (const f of t.faq) lines.push(`### ${f.q}`, '', f.a, '');

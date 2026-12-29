@@ -1,0 +1,53 @@
+---
+import type { ToolLang, ToolId } from '../data/tools';
+interface Props {lang:ToolLang; tool:ToolId;}
+const {lang,tool}=Astro.props;
+const all={
+en:{title:'Contact us',intro:'If you would like a review for your team, send us a few details. Do not include passwords or confidential files.',email:'Email',name:'Name (optional)',company:'Company (optional)',message:'Message (optional)',consent:'I agree that CRRZ d.o.o. may use these details to respond to my enquiry.',privacy:'Details are stored in Google Cloud in Belgium (europe-west1) and are scheduled for deletion after 180 days. You can request earlier deletion at info@crrz.org.',send:'Send enquiry',sending:'Sending…',ok:'Thank you. Your enquiry has been received.',error:'The enquiry could not be sent. Please try again or email info@crrz.org.',rate:'Too many requests. Please try again later or email info@crrz.org.',or:'Or email us directly:',website:'Website'},
+sl:{title:'Kontakt',intro:'Če želite pregled za svojo ekipo, nam pošljite nekaj podatkov. Ne vključujte gesel ali zaupnih datotek.',email:'E-pošta',name:'Ime (neobvezno)',company:'Podjetje (neobvezno)',message:'Sporočilo (neobvezno)',consent:'Soglašam, da CRRZ d.o.o. te podatke uporabi za odgovor na moje povpraševanje.',privacy:'Podatki so shranjeni v Google Cloud v Belgiji (europe-west1) in so predvideni za izbris po 180 dneh. Prejšnji izbris lahko zahtevate na info@crrz.org.',send:'Pošlji povpraševanje',sending:'Pošiljanje …',ok:'Hvala. Vaše povpraševanje smo prejeli.',error:'Povpraševanja ni bilo mogoče poslati. Poskusite znova ali pišite na info@crrz.org.',rate:'Preveč zahtev. Poskusite znova pozneje ali pišite na info@crrz.org.',or:'Lahko nam pišete tudi neposredno:',website:'Spletna stran'},
+de:{title:'Kontakt',intro:'Wenn Sie eine Prüfung für Ihr Team wünschen, senden Sie uns einige Angaben. Fügen Sie keine Passwörter oder vertraulichen Dateien hinzu.',email:'E-Mail',name:'Name (optional)',company:'Unternehmen (optional)',message:'Nachricht (optional)',consent:'Ich bin damit einverstanden, dass CRRZ d.o.o. diese Angaben verwendet, um meine Anfrage zu beantworten.',privacy:'Die Angaben werden in der Google Cloud in Belgien (europe-west1) gespeichert und sind nach 180 Tagen zur Löschung vorgesehen. Eine frühere Löschung können Sie unter info@crrz.org verlangen.',send:'Anfrage senden',sending:'Wird gesendet …',ok:'Vielen Dank. Ihre Anfrage ist eingegangen.',error:'Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an info@crrz.org.',rate:'Zu viele Anfragen. Bitte versuchen Sie es später erneut oder schreiben Sie an info@crrz.org.',or:'Oder schreiben Sie uns direkt:',website:'Website'}
+};
+const t=all[lang];
+---
+<section class="tool-section" id="contact">
+ <h2>{t.title}</h2>
+ <p>{t.intro}</p>
+ <form id="tool-contact" class="panel" data-lang={lang} data-tool={tool} data-sending={t.sending} data-ok={t.ok} data-error={t.error} data-rate={t.rate}>
+  <label class="field">{t.email}<input type="email" name="email" required maxlength="254" autocomplete="email" /></label>
+  <label class="field">{t.name}<input type="text" name="name" maxlength="120" autocomplete="name" /></label>
+  <label class="field">{t.company}<input type="text" name="company" maxlength="160" autocomplete="organization" /></label>
+  <label class="field">{t.message}<textarea name="message" maxlength="3000"></textarea></label>
+  <div class="hp" aria-hidden="true"><label>{t.website}<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+  <label class="check"><input type="checkbox" name="consent" required /><span>{t.consent}</span></label>
+  <p class="muted small" style="margin-top:.75rem">{t.privacy}</p>
+  <button class="btn btn--primary" type="submit">{t.send}</button>
+  <p id="tool-contact-status" role="status" aria-live="polite" style="margin:.75rem 0 0"></p>
+ </form>
+ <p>{t.or} <a href={'mailto:info@crrz.org?subject='+encodeURIComponent(tool==='shadow-ai'?'Shadow AI Check':'Agent Config Scan')}>info@crrz.org</a></p>
+</section>
+
+<script>
+import { API_URL } from '../data/tools';
+const form=document.getElementById('tool-contact') as HTMLFormElement|null;
+form?.addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('tool-contact-status')!;
+ const btn=form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+ const f=new FormData(form);
+ btn.disabled=true;status.className='';status.textContent=form.dataset.sending||'';
+ try{
+  const res=await fetch(API_URL+'/api/leads',{
+   method:'POST',credentials:'omit',referrerPolicy:'no-referrer',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({
+    email:String(f.get('email')||''),name:String(f.get('name')||''),company:String(f.get('company')||''),
+    message:String(f.get('message')||''),website:String(f.get('website')||''),
+    consent:f.get('consent')==='on',service:form.dataset.tool,lang:form.dataset.lang
+   })
+  });
+  if(!res.ok){status.className='error';status.textContent=(res.status===429?form.dataset.rate:form.dataset.error)||'';return;}
+  form.reset();status.textContent=form.dataset.ok||'';
+ }catch{status.className='error';status.textContent=form.dataset.error||'';}
+ finally{btn.disabled=false;}
+});
+</script>

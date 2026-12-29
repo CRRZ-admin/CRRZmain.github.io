@@ -1,0 +1,42 @@
+---
+import type { ToolLang } from '../data/tools';
+import { shadowText } from '../tools/shadowText';
+interface Props {lang:ToolLang;}
+const {lang}=Astro.props;
+const li={en:0,sl:1,de:2}[lang];
+const t=Object.fromEntries(Object.entries(shadowText).map(([k,v])=>[k,v[li]]));
+---
+<div id="shadow" data-lang={lang}>
+ <div class="tabs" role="tablist" aria-label={t.survey} id="shadow-tabs">
+  <button type="button" role="tab" id="tab-demo" aria-selected="true" aria-controls="shadow-demo">{t.tabDemo}</button>
+  <button type="button" role="tab" id="tab-sample" aria-selected="false" aria-controls="shadow-sample">{t.tabSample}</button>
+  <button type="button" role="tab" id="tab-team" aria-selected="false" aria-controls="shadow-team">{t.tabTeam}</button>
+ </div>
+
+ <div id="shadow-demo" role="tabpanel" class="panel">
+  <h3>{t.demoTitle}</h3>
+  <p class="notice">{t.demoNotice}</p>
+  <form id="demo-form"></form>
+ </div>
+
+ <div id="shadow-sample" role="tabpanel" class="panel" hidden>
+  <h3>{t.sampleTitle}</h3>
+  <p class="notice">{t.sampleNotice}</p>
+  <div id="sample-report"></div>
+ </div>
+
+ <div id="shadow-team" role="tabpanel" class="panel" hidden>
+  <div id="team-create">
+   <h3>{t.createTitle}</h3>
+   <p>{t.createInfo}</p>
+   <form id="create-form">
+    <label class="check"><input type="checkbox" id="create-confirm" required /><span>{t.createConfirm}</span></label>
+    <div class="actions"><button class="btn btn--primary" type="submit">{t.create}</button></div>
+   </form>
+  </div>
+  <div id="team-content" hidden></div>
+ </div>
+ <p id="shadow-message" role="status" aria-live="polite"></p>
+</div>
+
+<script src="../tools/shadowClient.ts"></script>

@@ -1,0 +1,314 @@
+---
+import type { ToolLang } from '../data/tools';
+interface Props { lang: ToolLang; }
+const { lang } = Astro.props;
+const all = {
+en:{
+ privacy:'Your files are analysed only in this browser. Nothing is uploaded or saved.',
+ drop:'Drop configuration files or a project folder here',
+ files:'Choose files', folder:'Choose folder',
+ paste:'Or paste the contents of a file', filename:'File name', content:'File contents', analyze:'Analyse pasted content',
+ risky:'Try a risky example', clean:'Try a clean example', clear:'Clear',
+ results:'Results', download:'Download report (JSON)', example:'Example content (fictional and harmless)',
+ high:'High', medium:'Medium', low:'Low', line:'Line',
+ none:'No issues found by these rules. This does not prove that the files are safe.',
+ scanned:'Files checked', found:'Findings', skipped:'Skipped files (unsupported, too large or over the limit)',
+ tooMany:'Showing the first 200 findings per file at most.',
+ empty:'Add a file or paste some content first.',
+ limit:'Limits: 1 MB per file, 100 files per check. Reports contain file paths and finding types, not file contents.',
+ reportNote:'Example files are shown below.',
+},
+sl:{
+ privacy:'Datoteke se analizirajo samo v tem brskalniku. Nič se ne naloži ali shrani.',
+ drop:'Sem spustite nastavitvene datoteke ali mapo projekta',
+ files:'Izberi datoteke', folder:'Izberi mapo',
+ paste:'Ali prilepite vsebino datoteke', filename:'Ime datoteke', content:'Vsebina datoteke', analyze:'Analiziraj prilepljeno vsebino',
+ risky:'Preizkusi tvegan primer', clean:'Preizkusi urejen primer', clear:'Počisti',
+ results:'Rezultati', download:'Prenesi poročilo (JSON)', example:'Vsebina primera (izmišljena in nenevarna)',
+ high:'Visoka', medium:'Srednja', low:'Nizka', line:'Vrstica',
+ none:'Ta pravila niso našla težav. To ne dokazuje, da so datoteke varne.',
+ scanned:'Pregledane datoteke', found:'Ugotovitve', skipped:'Preskočene datoteke (nepodprte, prevelike ali nad omejitvijo)',
+ tooMany:'Prikazanih je največ prvih 200 ugotovitev na datoteko.',
+ empty:'Najprej dodajte datoteko ali prilepite vsebino.',
+ limit:'Omejitve: 1 MB na datoteko, 100 datotek na pregled. Poročilo vsebuje poti datotek in vrste ugotovitev, ne pa vsebine datotek.',
+ reportNote:'Datoteke primera so prikazane spodaj.',
+},
+de:{
+ privacy:'Ihre Dateien werden nur in diesem Browser analysiert. Nichts wird hochgeladen oder gespeichert.',
+ drop:'Konfigurationsdateien oder einen Projektordner hier ablegen',
+ files:'Dateien auswählen', folder:'Ordner auswählen',
+ paste:'Oder den Inhalt einer Datei einfügen', filename:'Dateiname', content:'Dateiinhalt', analyze:'Eingefügten Inhalt analysieren',
+ risky:'Riskantes Beispiel testen', clean:'Sicheres Beispiel testen', clear:'Löschen',
+ results:'Ergebnisse', download:'Bericht herunterladen (JSON)', example:'Beispielinhalt (fiktiv und harmlos)',
+ high:'Hoch', medium:'Mittel', low:'Niedrig', line:'Zeile',
+ none:'Diese Regeln haben keine Probleme gefunden. Das beweist nicht, dass die Dateien sicher sind.',
+ scanned:'Geprüfte Dateien', found:'Befunde', skipped:'Übersprungene Dateien (nicht unterstützt, zu groß oder über dem Limit)',
+ tooMany:'Es werden höchstens die ersten 200 Befunde pro Datei angezeigt.',
+ empty:'Fügen Sie zuerst eine Datei oder einen Inhalt hinzu.',
+ limit:'Grenzen: 1 MB pro Datei, 100 Dateien pro Prüfung. Der Bericht enthält Dateipfade und Arten der Befunde, aber keine Dateiinhalte.',
+ reportNote:'Die Beispieldateien werden unten angezeigt.',
+}
+};
+const t=all[lang];
+---
+<div id="scanner" data-lang={lang} data-text={JSON.stringify(t)}>
+ <div class="panel">
+  <p class="notice">{t.privacy}</p>
+  <div class="drop" id="scan-drop">
+   <p>{t.drop}</p>
+   <div class="actions">
+    <button type="button" class="btn btn--primary" id="scan-files-btn">{t.files}</button>
+    <button type="button" class="btn btn--secondary" id="scan-folder-btn">{t.folder}</button>
+   </div>
+   <input type="file" id="scan-files" multiple />
+   <input type="file" id="scan-folder" webkitdirectory multiple />
+  </div>
+  <details>
+   <summary>{t.paste}</summary>
+   <label class="field">{t.filename}<input type="text" id="scan-name" value=".claude/settings.json" list="scan-names" spellcheck="false" /></label>
+   <datalist id="scan-names">
+    <option value=".claude/settings.json"></option><option value=".vscode/tasks.json"></option>
+    <option value=".cursor/mcp.json"></option><option value=".cursor/rules/project.mdc"></option>
+    <option value=".mcp.json"></option><option value="package.json"></option>
+    <option value=".devcontainer/devcontainer.json"></option><option value="CLAUDE.md"></option><option value="AGENTS.md"></option>
+   </datalist>
+   <label class="field">{t.content}<textarea id="scan-content" spellcheck="false" autocomplete="off" style="font-family:monospace"></textarea></label>
+   <button type="button" class="btn btn--primary" id="scan-paste">{t.analyze}</button>
+  </details>
+  <div class="actions">
+   <button type="button" class="btn btn--secondary" id="scan-risky">{t.risky}</button>
+   <button type="button" class="btn btn--secondary" id="scan-clean">{t.clean}</button>
+   <button type="button" class="btn btn--secondary" id="scan-clear">{t.clear}</button>
+  </div>
+  <p class="muted small" style="margin-top:1rem;margin-bottom:0">{t.limit}</p>
+ </div>
+ <div id="scan-output" hidden>
+  <div class="panel">
+   <h3>{t.results}</h3>
+   <p id="scan-status" aria-live="polite"></p>
+   <div id="scan-findings"></div>
+   <button type="button" class="btn btn--secondary" id="scan-download">{t.download}</button>
+  </div>
+  <div class="panel" id="scan-examples" hidden><h3>{t.example}</h3><div id="scan-example-list"></div></div>
+ </div>
+ <p id="scan-message" role="status"></p>
+</div>
+
+<script>
+import { scanFile, isSupported, normalizePath, type InputFile, type Finding, type RuleId } from '../tools/scanner';
+import { riskySample, cleanSample } from '../tools/samples';
+
+const rules: Record<RuleId, [string,string][]> = {
+ autorun:[
+  ['Automatic execution','Check that this command is expected. Require manual approval for commands that run when a project opens or is installed.'],
+  ['Samodejni zagon','Preverite, ali je ta ukaz pričakovan. Za ukaze, ki se zaženejo ob odprtju ali namestitvi projekta, zahtevajte ročno potrditev.'],
+  ['Automatische Ausführung','Prüfen Sie, ob dieser Befehl erwartet wird. Verlangen Sie eine manuelle Bestätigung für Befehle, die beim Öffnen oder Installieren eines Projekts ausgeführt werden.'],
+ ],
+ download:[
+  ['Download and execute','The entry downloads content and executes it directly. Review the downloaded content separately and use a verified, pinned version.'],
+  ['Prenos in zagon','Vnos prenese vsebino in jo neposredno izvede. Preneseno vsebino preglejte ločeno ter uporabite preverjeno in določeno različico.'],
+  ['Herunterladen und ausführen','Der Eintrag lädt Inhalte herunter und führt sie direkt aus. Prüfen Sie die heruntergeladenen Inhalte separat und verwenden Sie eine geprüfte, festgelegte Version.'],
+ ],
+ obfuscation:[
+  ['Possibly obfuscated content','Encoded or dynamically evaluated content can hide commands. Determine what it contains before trusting it.'],
+  ['Morda zakrita vsebina','Kodirana ali dinamično izvedena vsebina lahko skriva ukaze. Preden ji zaupate, ugotovite, kaj vsebuje.'],
+  ['Möglicherweise verschleierter Inhalt','Kodierte oder dynamisch ausgeführte Inhalte können Befehle verbergen. Klären Sie den Inhalt, bevor Sie ihm vertrauen.'],
+ ],
+ mcp:[
+  ['MCP server needs review','This MCP server is not on the list of common known servers. Verify its publisher and the access it receives.'],
+  ['MCP strežnik potrebuje pregled','Tega MCP strežnika ni na seznamu pogostih znanih strežnikov. Preverite izdajatelja in dostop, ki ga prejme.'],
+  ['MCP-Server muss geprüft werden','Dieser MCP-Server steht nicht auf der Liste bekannter Server. Prüfen Sie den Herausgeber und die gewährten Zugriffe.'],
+ ],
+ permissions:[
+  ['Broad permissions','Reduce permissions to what is needed and keep confirmation enabled for sensitive actions.'],
+  ['Preširoke pravice','Pravice omejite na nujno potrebne in za občutljiva dejanja ohranite potrjevanje.'],
+  ['Weitreichende Berechtigungen','Beschränken Sie die Berechtigungen auf das Nötige und lassen Sie die Bestätigung für sensible Aktionen aktiviert.'],
+ ],
+ unicode:[
+  ['Hidden Unicode character','Invisible or direction-changing characters can hide or alter instructions. Some are legitimate in other writing systems; check this location.'],
+  ['Skriti znak Unicode','Nevidni znaki ali znaki za spremembo smeri besedila lahko skrijejo ali spremenijo navodila. V nekaterih pisavah so dovoljeni; preverite to mesto.'],
+  ['Verstecktes Unicode-Zeichen','Unsichtbare oder die Schreibrichtung ändernde Zeichen können Anweisungen verbergen oder verändern. In manchen Schriftsystemen sind sie legitim; prüfen Sie diese Stelle.'],
+ ],
+ secret:[
+  ['Possible secret','A credential may be stored directly in this file. The value is not shown here. Use environment or secret references and replace the credential if it has been exposed.'],
+  ['Možna skrivnost','V tej datoteki so lahko neposredno shranjeni dostopni podatki. Vrednost tukaj ni prikazana. Uporabite sklice na okoljske spremenljivke ali skrivnosti in zamenjajte poverilnico, če je bila razkrita.'],
+  ['Mögliches Geheimnis','In dieser Datei könnten Zugangsdaten direkt gespeichert sein. Der Wert wird hier nicht angezeigt. Verwenden Sie Verweise auf Umgebungsvariablen oder Geheimnisse und ersetzen Sie offengelegte Zugangsdaten.'],
+ ],
+ transport:[
+  ['Unencrypted MCP connection','Use HTTPS for remote MCP servers.'],
+  ['Nešifrirana povezava MCP','Za oddaljene MCP strežnike uporabite HTTPS.'],
+  ['Unverschlüsselte MCP-Verbindung','Verwenden Sie HTTPS für entfernte MCP-Server.'],
+ ],
+ unpinned:[
+  ['Unpinned MCP package','The package version is not fixed, so a future installation may run different code. Pin a reviewed version.'],
+  ['MCP paket brez določene različice','Različica paketa ni določena, zato lahko prihodnja namestitev zažene drugačno kodo. Določite pregledano različico.'],
+  ['MCP-Paket ohne feste Version','Die Paketversion ist nicht festgelegt, daher kann eine künftige Installation anderen Code ausführen. Legen Sie eine geprüfte Version fest.'],
+ ],
+ instruction:[
+  ['Instruction to review','This agent instruction asks the agent to run a command or bypass restrictions. Confirm that it belongs in the project.'],
+  ['Navodilo za pregled','To navodilo od agenta zahteva zagon ukaza ali obhod omejitev. Preverite, ali spada v projekt.'],
+  ['Anweisung prüfen','Diese Anweisung fordert den Agenten auf, einen Befehl auszuführen oder Einschränkungen zu umgehen. Prüfen Sie, ob sie zum Projekt gehört.'],
+ ],
+ parse:[
+  ['Could not parse configuration','The file is not a valid JSON or JSONC object. Only line-based checks were applied.'],
+  ['Nastavitev ni bilo mogoče razčleniti','Datoteka ni veljaven objekt JSON ali JSONC. Uporabljena so bila samo preverjanja po vrsticah.'],
+  ['Konfiguration konnte nicht gelesen werden','Die Datei ist kein gültiges JSON- oder JSONC-Objekt. Es wurden nur zeilenbasierte Prüfungen durchgeführt.'],
+ ],
+ indicator:[
+  ['Known AI Hulud indicator','This matches a published indicator of the AI Hulud campaign. Do not open or run the project; follow an incident response procedure.'],
+  ['Znan znak kampanje AI Hulud','To se ujema z objavljenim znakom kampanje AI Hulud. Projekta ne odpirajte in ne zaganjajte; sledite postopku za odziv na incident.'],
+  ['Bekannter Indikator für AI Hulud','Dies entspricht einem veröffentlichten Indikator der Kampagne AI Hulud. Öffnen oder starten Sie das Projekt nicht; befolgen Sie einen Incident-Response-Prozess.'],
+ ],
+};
+
+const root=document.getElementById('scanner')!;
+const lang=(root.dataset.lang||'en') as 'en'|'sl'|'de';
+const li={en:0,sl:1,de:2}[lang];
+const t=JSON.parse(root.dataset.text!);
+const $=<T extends HTMLElement=HTMLElement>(id:string)=>document.getElementById(id) as T;
+const MAX_SIZE=1024*1024, MAX_FILES=100;
+let findings:Finding[]=[];
+let scanned:string[]=[];
+let generation=0;
+
+function el(tag:string,text?:string,cls?:string){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ if(cls)e.className=cls;
+ return e;
+}
+function visible(s:string){
+ return s.replace(/[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]/gu,c=>'[U+'+c.codePointAt(0)!.toString(16).toUpperCase().padStart(4,'0')+']')
+ .replace(/[\u{E0000}-\u{E007F}]/gu,c=>'[U+'+c.codePointAt(0)!.toString(16).toUpperCase()+']');
+}
+function reset(){
+ generation++;
+ findings=[];scanned=[];
+ $('scan-output').hidden=true;
+ $('scan-findings').replaceChildren();
+ $('scan-example-list').replaceChildren();
+ $('scan-message').textContent='';
+ $('scan-status').textContent='';
+ $<HTMLInputElement>('scan-files').value='';
+ $<HTMLInputElement>('scan-folder').value='';
+ $<HTMLTextAreaElement>('scan-content').value='';
+}
+function render(input:InputFile[],skipped=0,example=false){
+ scanned=input.map(f=>visible(f.path));
+ findings=input.flatMap(scanFile).map(f=>({...f,file:visible(f.file)}));
+ const rank={high:0,medium:1,low:2};
+ findings.sort((a,b)=>rank[a.severity]-rank[b.severity]);
+ const out=$('scan-findings');out.replaceChildren();
+ $('scan-status').textContent=t.scanned+': '+input.length+' · '+t.found+': '+findings.length+(skipped?' · '+t.skipped+': '+skipped:'');
+ if(!findings.length)out.append(el('p',t.none));
+ for(const f of findings){
+  const box=el('div',undefined,'finding '+f.severity);
+  const head=el('div',undefined,'finding-head');
+  head.append(el('h3',rules[f.rule][li][0]),el('span',t[f.severity],'sev '+f.severity));
+  const loc=el('p');loc.append(el('code',f.file),document.createTextNode(' · '+t.line+' '+f.line));
+  if(f.context)loc.append(document.createTextNode(' · '),el('code',f.context));
+  box.append(head,loc,el('p',rules[f.rule][li][1],'muted'));
+  out.append(box);
+ }
+ const ex=$('scan-example-list');ex.replaceChildren();
+ if(example)for(const f of input){
+  const d=el('details');d.append(el('summary',f.path),el('pre',visible(f.content)));ex.append(d);
+ }
+ $('scan-examples').hidden=!example;
+ $('scan-output').hidden=false;
+ $('scan-message').textContent='';
+ $('scan-output').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+type Candidate={path:string;file:File};
+async function process(files:Candidate[],initialSkipped=0,manual=false,token=generation){
+ if(token!==generation)return;
+ const input:InputFile[]=[];let skipped=initialSkipped;
+ for(const c of files){
+  if(input.length>=MAX_FILES||c.file.size>MAX_SIZE||(!manual&&!isSupported(c.path))){skipped++;continue;}
+  try{input.push({path:normalizePath(c.path),content:await c.file.text()});}catch{skipped++;}
+  if(token!==generation)return;
+ }
+ if(!input.length){
+  $('scan-output').hidden=true;
+  $('scan-message').textContent=t.empty+(skipped?' '+t.skipped+': '+skipped:'');
+  return;
+ }
+ render(input,skipped);
+}
+function begin(){
+ // Starting new input discards previous results.
+ reset();
+ return generation;
+}
+$('scan-files-btn').addEventListener('click',()=>$('scan-files').click());
+$('scan-folder-btn').addEventListener('click',()=>$('scan-folder').click());
+$<HTMLInputElement>('scan-files').addEventListener('change',e=>{
+ const list=Array.from((e.target as HTMLInputElement).files||[]);
+ const token=begin();
+ // Individually selected files are checked even if the user has renamed them.
+ void process(list.map(file=>({path:file.name,file})),0,true,token);
+});
+$<HTMLInputElement>('scan-folder').addEventListener('change',e=>{
+ const list=Array.from((e.target as HTMLInputElement).files||[]);
+ const token=begin();
+ const selected=list.filter(f=>isSupported(f.webkitRelativePath||f.name));
+ void process(selected.map(file=>({path:file.webkitRelativePath||file.name,file})),0,false,token);
+});
+$('scan-paste').addEventListener('click',()=>{
+ const content=$<HTMLTextAreaElement>('scan-content').value;
+ const path=$<HTMLInputElement>('scan-name').value.trim()||'pasted config';
+ if(!content.trim()){$('scan-message').textContent=t.empty;return;}
+ if(new Blob([content]).size>MAX_SIZE){$('scan-message').textContent=t.limit;return;}
+ begin();render([{path,content}]);
+});
+$('scan-risky').addEventListener('click',()=>{begin();render(riskySample,0,true);});
+$('scan-clean').addEventListener('click',()=>{begin();render(cleanSample,0,true);});
+$('scan-clear').addEventListener('click',reset);
+
+const drop=$('scan-drop');
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});
+drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));
+drop.addEventListener('drop',async e=>{
+ e.preventDefault();drop.classList.remove('drag');
+ const token=begin();
+ const transfer=e.dataTransfer;if(!transfer)return;
+ const entries=Array.from(transfer.items||[]).filter(i=>i.kind==='file').map(i=>i.webkitGetAsEntry?.()||null);
+ const plain=Array.from(transfer.files||[]);
+ if(!entries.length||entries.some(x=>!x)){
+  await process(plain.map(file=>({path:file.name,file})),0,false,token);return;
+ }
+ const found:Candidate[]=[];
+ let visited=0,skipped=0;
+ const pending:FileSystemEntry[]=entries as FileSystemEntry[];
+ while(pending.length){
+  if(token!==generation)return;
+  const entry=pending.pop()!;
+  if(++visited>10000||found.length>=MAX_FILES){skipped++;break;}
+  try{
+   if(entry.isFile){
+    if(!isSupported(entry.fullPath))continue;
+    const file=await new Promise<File>((resolve,reject)=>(entry as FileSystemFileEntry).file(resolve,reject));
+    found.push({path:entry.fullPath.replace(/^\//,''),file});
+   }else if(entry.isDirectory){
+    if(['node_modules','.git','dist','.venv','venv'].includes(entry.name))continue;
+    const reader=(entry as FileSystemDirectoryEntry).createReader();
+    while(true){
+     const batch=await new Promise<FileSystemEntry[]>((resolve,reject)=>reader.readEntries(resolve,reject));
+     if(!batch.length)break;
+     pending.push(...batch);
+     if(pending.length>10000||token!==generation)break;
+    }
+   }
+  }catch{skipped++;}
+ }
+ await process(found,skipped,false,token);
+});
+
+$('scan-download').addEventListener('click',()=>{
+ const blob=new Blob([JSON.stringify({tool:'CRRZ Agent Config Scan',files:scanned,findings},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='agent-config-scan-report.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+</script>

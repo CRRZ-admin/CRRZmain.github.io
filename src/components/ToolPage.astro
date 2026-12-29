@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConfigScanner from './ConfigScanner.astro';
+import ShadowSurvey from './ShadowSurvey.astro';
+import ToolContact from './ToolContact.astro';
+import '../styles/tools.css';
+import { SITE, LANGS, homePath, servicePath } from '../data/offerings';
+import { toolContent, toolPath, type ToolId, type ToolLang } from '../data/tools';
+
+interface Props {lang:ToolLang; tool:ToolId;}
+const {lang,tool}=Astro.props;
+const t=toolContent[tool][lang];
+const path=toolPath(lang,tool);
+const url=SITE+path;
+const alternates=Object.fromEntries(LANGS.map(l=>[l,toolPath(l,tool)]));
+const other:ToolId=tool==='shadow-ai'?'agent-config-scan':'shadow-ai';
+const labels={
+ en:{home:'Home',faq:'Frequently asked questions',related:'Related services',agent:'AI agent security testing',audit:'Codebase risk and security audit',sample:'Sample report',noscript:'This interactive tool requires JavaScript. You can contact us at info@crrz.org.'},
+ sl:{home:'Domov',faq:'Pogosta vprašanja',related:'Povezane storitve',agent:'Varnostno testiranje AI-agentov',audit:'Revizija tveganj in varnosti kode',sample:'Vzorčno poročilo',noscript:'To interaktivno orodje potrebuje JavaScript. Pišete nam lahko na info@crrz.org.'},
+ de:{home:'Startseite',faq:'Häufig gestellte Fragen',related:'Verwandte Leistungen',agent:'Sicherheitstests für KI-Agenten',audit:'Audit von Risiken und Sicherheit des Codes',sample:'Musterbericht',noscript:'Dieses interaktive Tool benötigt JavaScript. Sie können uns unter info@crrz.org kontaktieren.'}
+}[lang];
+
+const jsonLd=[
+ {
+  "@type":"WebApplication","@id":url+"#app","name":t.name+" by CRRZ","url":url,
+  "description":t.description,"applicationCategory":"SecurityApplication","operatingSystem":"Any",
+  "inLanguage":lang,"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},
+  "provider":{"@id":SITE+"/#organization"}
+ },
+ {
+  "@type":"Service","@id":url+"#service","name":t.name,"description":t.description,"url":url,
+  "inLanguage":lang,"provider":{"@id":SITE+"/#organization"},"areaServed":"Europe"
+ },
+ {
+  "@type":"FAQPage","@id":url+"#faq","inLanguage":lang,
+  "mainEntity":t.faq.map(f=>({"@type":"Question","name":f.q,"acceptedAnswer":{"@type":"Answer","text":f.a}}))
+ },
+ {
+  "@type":"BreadcrumbList","itemListElement":[
+   {"@type":"ListItem","position":1,"name":labels.home,"item":SITE+homePath(lang)},
+   {"@type":"ListItem","position":2,"name":t.name,"item":url}
+  ]
+ }
+];
+---
+<BaseLayout lang={lang} title={t.title} description={t.description} path={path} alternates={alternates} jsonLd={jsonLd} disableAnalytics={true}>
+ <div class="tool">
+  <header class="tool-hero">
+   <div class="container wrap">
+    <a class="tool-kicker" href={homePath(lang)}>CRRZ</a><span class="muted"> / {t.name}</span>
+    <h1>{t.h1}</h1>
+    <p class="lead">{t.lead}</p>
+    <div class="actions"><a class="btn btn--primary" href="#tool">{t.primary}</a></div>
+   </div>
+  </header>
+  <div class="container wrap">
+   <section class="tool-section" id="tool" aria-label={t.primary}>
+    <noscript><p>{labels.noscript}</p></noscript>
+    {tool==='shadow-ai'?<ShadowSurvey lang={lang}/>:<ConfigScanner lang={lang}/>}
+   </section>
+   {t.sections.map(s=>(
+    <section class="tool-section">
+     <h2>{s.title}</h2>
+     {s.body?.map(p=><p>{p}</p>)}
+     {s.items&&<ul>{s.items.map(i=><li>{i}</li>)}</ul>}
+     {s.link&&<p class="small"><a href={s.link.href} rel="noopener noreferrer" target="_blank">{s.link.label}</a></p>}
+    </section>
+   ))}
+   <section class="tool-section">
+    <h2>{labels.faq}</h2>
+    {t.faq.map(f=><details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+   </section>
+   <ToolContact lang={lang} tool={tool}/>
+   <section class="tool-section">
+    <h2>{labels.related}</h2>
+    <ul>
+     <li><a href={servicePath(lang,'ai-agent-security')}>{labels.agent}</a></li>
+     {tool==='agent-config-scan'&&<li><a href={servicePath(lang,'codebase-audit')}>{labels.audit}</a></li>}
+     <li><a href={toolPath(lang,other)}>{toolContent[other][lang].name}</a></li>
+    </ul>
+   </section>
+  </div>
+ </div>
+</BaseLayout>

@@ -1,0 +1,394 @@
+[
+  {
+    "id": "frequency",
+    "multi": false,
+    "q": [
+      "How often do you use AI tools at work?",
+      "Kako pogosto pri delu uporabljate AI orodja?",
+      "Wie oft nutzen Sie KI-Tools bei der Arbeit?"
+    ],
+    "o": [
+      [
+        "daily",
+        "Daily",
+        "Vsak dan",
+        "Täglich"
+      ],
+      [
+        "weekly",
+        "Weekly",
+        "Vsak teden",
+        "Wöchentlich"
+      ],
+      [
+        "rarely",
+        "Occasionally",
+        "Občasno",
+        "Gelegentlich"
+      ],
+      [
+        "never",
+        "Never",
+        "Nikoli",
+        "Nie"
+      ]
+    ]
+  },
+  {
+    "id": "tools",
+    "multi": true,
+    "q": [
+      "Which AI tools do you use for work?",
+      "Katera AI orodja uporabljate pri delu?",
+      "Welche KI-Tools nutzen Sie für die Arbeit?"
+    ],
+    "o": [
+      [
+        "chatgpt",
+        "ChatGPT",
+        "ChatGPT",
+        "ChatGPT"
+      ],
+      [
+        "copilot",
+        "Microsoft Copilot",
+        "Microsoft Copilot",
+        "Microsoft Copilot"
+      ],
+      [
+        "gemini",
+        "Gemini",
+        "Gemini",
+        "Gemini"
+      ],
+      [
+        "claude",
+        "Claude",
+        "Claude",
+        "Claude"
+      ],
+      [
+        "translation",
+        "DeepL or other translation AI",
+        "DeepL ali drug AI za prevajanje",
+        "DeepL oder andere Übersetzungs-KI"
+      ],
+      [
+        "perplexity",
+        "Perplexity",
+        "Perplexity",
+        "Perplexity"
+      ],
+      [
+        "coding",
+        "AI coding assistants",
+        "AI pomočniki za programiranje",
+        "KI-Programmierassistenten"
+      ],
+      [
+        "meetings",
+        "AI meeting assistants",
+        "AI pomočniki za sestanke",
+        "KI-Assistenten für Meetings"
+      ],
+      [
+        "other",
+        "Other tools",
+        "Druga orodja",
+        "Andere Tools"
+      ],
+      [
+        "none",
+        "None",
+        "Nobenih",
+        "Keine"
+      ]
+    ]
+  },
+  {
+    "id": "account",
+    "multi": false,
+    "q": [
+      "Which account do you use for these tools?",
+      "S kakšnim računom uporabljate ta orodja?",
+      "Welches Konto verwenden Sie für diese Tools?"
+    ],
+    "o": [
+      [
+        "work",
+        "Company account",
+        "Službeni račun",
+        "Firmenkonto"
+      ],
+      [
+        "personal",
+        "Personal account",
+        "Zasebni račun",
+        "Privates Konto"
+      ],
+      [
+        "both",
+        "Both",
+        "Oba",
+        "Beide"
+      ],
+      [
+        "unsure",
+        "I don't know",
+        "Ne vem",
+        "Weiß ich nicht"
+      ]
+    ]
+  },
+  {
+    "id": "device",
+    "multi": true,
+    "q": [
+      "On which devices do you use them?",
+      "Na katerih napravah jih uporabljate?",
+      "Auf welchen Geräten nutzen Sie sie?"
+    ],
+    "o": [
+      [
+        "work",
+        "Company device",
+        "Službena naprava",
+        "Firmengerät"
+      ],
+      [
+        "pc",
+        "Personal computer",
+        "Zasebni računalnik",
+        "Privater Computer"
+      ],
+      [
+        "phone",
+        "Personal phone",
+        "Zasebni telefon",
+        "Privates Telefon"
+      ]
+    ]
+  },
+  {
+    "id": "tasks",
+    "multi": true,
+    "q": [
+      "What do you use AI for?",
+      "Za kaj uporabljate AI?",
+      "Wofür nutzen Sie KI?"
+    ],
+    "o": [
+      [
+        "writing",
+        "Writing and email",
+        "Pisanje in e-pošta",
+        "Schreiben und E-Mail"
+      ],
+      [
+        "summary",
+        "Summaries and research",
+        "Povzetki in raziskovanje",
+        "Zusammenfassungen und Recherche"
+      ],
+      [
+        "translation",
+        "Translation",
+        "Prevajanje",
+        "Übersetzung"
+      ],
+      [
+        "data",
+        "Spreadsheets and analysis",
+        "Tabele in analize",
+        "Tabellen und Analysen"
+      ],
+      [
+        "code",
+        "Programming",
+        "Programiranje",
+        "Programmierung"
+      ],
+      [
+        "customers",
+        "Customer communication",
+        "Komunikacija s strankami",
+        "Kundenkommunikation"
+      ]
+    ]
+  },
+  {
+    "id": "data",
+    "multi": true,
+    "q": [
+      "What kinds of information do you enter into AI tools?",
+      "Kakšne podatke vnašate v AI orodja?",
+      "Welche Arten von Informationen geben Sie in KI-Tools ein?"
+    ],
+    "o": [
+      [
+        "public",
+        "Public information",
+        "Javne informacije",
+        "Öffentliche Informationen"
+      ],
+      [
+        "internal",
+        "Internal company documents",
+        "Interni dokumenti podjetja",
+        "Interne Unternehmensdokumente"
+      ],
+      [
+        "personal",
+        "Personal data of customers or employees",
+        "Osebni podatki strank ali zaposlenih",
+        "Personenbezogene Daten von Kunden oder Mitarbeitenden"
+      ],
+      [
+        "financial",
+        "Financial or contractual information",
+        "Finančni podatki ali pogodbe",
+        "Finanzdaten oder Verträge"
+      ],
+      [
+        "source",
+        "Source code",
+        "Izvorna koda",
+        "Quellcode"
+      ],
+      [
+        "none",
+        "No company information",
+        "Nič podatkov podjetja",
+        "Keine Unternehmensdaten"
+      ]
+    ]
+  },
+  {
+    "id": "integrations",
+    "multi": false,
+    "q": [
+      "Have you connected an AI tool to work email, files or calendar, or allowed it to act for you?",
+      "Ali ste AI orodje povezali s službeno e-pošto, datotekami ali koledarjem oziroma mu dovolili, da deluje namesto vas?",
+      "Haben Sie ein KI-Tool mit Ihrer Arbeits-E-Mail, Ihren Dateien oder Ihrem Kalender verbunden oder es in Ihrem Namen handeln lassen?"
+    ],
+    "o": [
+      [
+        "yes",
+        "Yes",
+        "Da",
+        "Ja"
+      ],
+      [
+        "no",
+        "No",
+        "Ne",
+        "Nein"
+      ],
+      [
+        "unsure",
+        "I don't know",
+        "Ne vem",
+        "Weiß ich nicht"
+      ]
+    ]
+  },
+  {
+    "id": "policy",
+    "multi": false,
+    "q": [
+      "Do you know your company's rules for using AI?",
+      "Ali poznate pravila podjetja za uporabo AI?",
+      "Kennen Sie die Regeln Ihres Unternehmens für die Nutzung von KI?"
+    ],
+    "o": [
+      [
+        "yes",
+        "Yes",
+        "Da",
+        "Ja"
+      ],
+      [
+        "partly",
+        "Partly",
+        "Delno",
+        "Teilweise"
+      ],
+      [
+        "no",
+        "No",
+        "Ne",
+        "Nein"
+      ],
+      [
+        "norules",
+        "There are no rules",
+        "Pravil ni",
+        "Es gibt keine Regeln"
+      ]
+    ]
+  },
+  {
+    "id": "training",
+    "multi": false,
+    "q": [
+      "Have you received training on safe use of AI?",
+      "Ali ste prejeli usposabljanje za varno uporabo AI?",
+      "Wurden Sie in der sicheren Nutzung von KI geschult?"
+    ],
+    "o": [
+      [
+        "yes",
+        "Yes",
+        "Da",
+        "Ja"
+      ],
+      [
+        "no",
+        "No",
+        "Ne",
+        "Nein"
+      ]
+    ]
+  },
+  {
+    "id": "help",
+    "multi": true,
+    "q": [
+      "What would help you use approved AI tools?",
+      "Kaj bi vam pomagalo pri uporabi odobrenih AI orodij?",
+      "Was würde Ihnen helfen, freigegebene KI-Tools zu nutzen?"
+    ],
+    "o": [
+      [
+        "rules",
+        "Clear rules",
+        "Jasna pravila",
+        "Klare Regeln"
+      ],
+      [
+        "tool",
+        "A better approved tool",
+        "Boljše odobreno orodje",
+        "Ein besseres freigegebenes Tool"
+      ],
+      [
+        "access",
+        "Access to company documents",
+        "Dostop do dokumentov podjetja",
+        "Zugriff auf Unternehmensdokumente"
+      ],
+      [
+        "training",
+        "Training",
+        "Usposabljanje",
+        "Schulung"
+      ],
+      [
+        "nothing",
+        "Nothing additional",
+        "Nič dodatnega",
+        "Nichts Zusätzliches"
+      ]
+    ]
+  }
+]
