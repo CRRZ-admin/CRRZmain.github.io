@@ -1,130 +1,304 @@
 ---
-import Icon from './Icons.astro';
 import type { Lang } from '../data/translations';
-import { translations } from '../data/translations';
-import { projects } from '../data/projects';
 import { servicePath, ui } from '../data/offerings';
+import { toolPath } from '../data/tools';
 
 interface Props {
   lang: Lang;
 }
 
 const { lang } = Astro.props;
-const t = translations[lang];
-const demoLabel: Record<Lang, string> = { en: 'Try live demo', sl: 'Preizkusite demo', de: 'Live-Demo ausprobieren' };
+const u = ui[lang];
+
+const headerCopy = {
+  en: {
+    eyebrow: '02 · Proof in working software',
+    title: 'Live demos & free tools',
+    subtitle: 'Try the systems directly—no sign-up, no sales deck required.',
+    openDemo: 'Open live demo ↗',
+    openTool: 'Open free tool →',
+  },
+  sl: {
+    eyebrow: '02 · Dokaz v delujoči programski opremi',
+    title: 'Živi demi in brezplačna orodja',
+    subtitle: 'Preizkusite sisteme neposredno—brez prijave in brez prodajnih prezentacij.',
+    openDemo: 'Odprite demo ↗',
+    openTool: 'Odprite orodje →',
+  },
+  de: {
+    eyebrow: '02 · Nachweis durch laufende Systeme',
+    title: 'Live-Demos & kostenlose Tools',
+    subtitle: 'Testen Sie die Systeme direkt im Browser—ohne Anmeldung und ohne Verkaufspräsentation.',
+    openDemo: 'Live-Demo öffnen ↗',
+    openTool: 'Tool öffnen →',
+  },
+}[lang];
+
+const items = [
+  {
+    id: 'agent-security',
+    url: 'https://agentsecurity.crrz.org',
+    urlLabel: 'agentsecurity.crrz.org',
+    external: true,
+    image: '/images/demos/agentsecurity.webp',
+    serviceSlug: 'ai-agent-security',
+    badge: { en: 'Live demo · 6/10 → 0/10', sl: 'Živi demo · 6/10 → 0/10', de: 'Live-Demo · 6/10 → 0/10' }[lang],
+    title: 'Agent Security',
+    description: {
+      en: 'Recorded prompt-injection attacks against our local test email agent. Switch the defence off and on to see what leaks and what gets blocked.',
+      sl: 'Posneti prompt-injection napadi na naš lokalni testni e-poštni agent. Preklopite obrambo in primerjajte, kaj uide in kaj se ustavi.',
+      de: 'Aufgezeichnete Prompt-Injection-Angriffe auf unseren lokalen Test-E-Mail-Agenten. Schalten Sie die Abwehr um und vergleichen Sie die Ausgabe.',
+    }[lang],
+    tags: ['AI Agents', 'Prompt Injection', 'LLM Security'],
+  },
+  {
+    id: 'order-capture',
+    url: 'https://orders.crrz.org',
+    urlLabel: 'orders.crrz.org',
+    external: true,
+    image: '/images/demos/orders.webp',
+    serviceSlug: 'order-automation',
+    badge: { en: 'Live demo · Cloud Run', sl: 'Živi demo · Cloud Run', de: 'Live-Demo · Cloud Run' }[lang],
+    title: { en: 'Automated Order Capture', sl: 'Avtomatiziran zajem naročil', de: 'Automatisierte Auftragserfassung' }[lang],
+    description: {
+      en: 'Paste an order email or upload a PDF or Excel file. Extracts article numbers, quantities, prices and references into an import-ready table.',
+      sl: 'Prilepite naročilno e-pošto ali naložite PDF oz. Excel. Izlušči šifre artiklov, količine, cene in sklice v tabelo za uvoz.',
+      de: 'E-Mail einfügen oder PDF/Excel hochladen. Extrahiert Artikelnummern, Mengen, Preise und Referenzen in eine importfertige Tabelle.',
+    }[lang],
+    tags: ['Python', 'Google Cloud Run', 'Document ML'],
+  },
+  {
+    id: 'shadow-ai',
+    url: toolPath(lang, 'shadow-ai'),
+    urlLabel: 'crrz.org' + toolPath(lang, 'shadow-ai'),
+    external: false,
+    image: '/images/demos/shadow-ai.webp',
+    serviceSlug: null,
+    badge: { en: 'Free tool · Anonymous', sl: 'Brezplačno orodje · Anonimno', de: 'Kostenloses Tool · Anonym' }[lang],
+    title: { en: 'Shadow AI Check', sl: 'Shadow AI Rentgen', de: 'Shadow-AI-Check' }[lang],
+    description: {
+      en: 'Create an anonymous AI usage survey for your team. Management sees only aggregate results once at least 10 people respond.',
+      sl: 'Ustvarite anonimno anketo o rabi AI v ekipi. Vodstvo vidi le zbirno poročilo, ko odgovori vsaj 10 ljudi.',
+      de: 'Erstellen Sie eine anonyme KI-Nutzungsumfrage für Ihr Team. Das Management sieht erst ab 10 Antworten aggregierte Ergebnisse.',
+    }[lang],
+    tags: ['Governance', 'EU Cloud', 'Zero PII'],
+  },
+  {
+    id: 'agent-config-scan',
+    url: toolPath(lang, 'agent-config-scan'),
+    urlLabel: 'crrz.org' + toolPath(lang, 'agent-config-scan'),
+    external: false,
+    image: '/images/demos/agent-config-scan.webp',
+    serviceSlug: 'ai-agent-security',
+    badge: { en: 'Free tool · Runs in browser', sl: 'Brezplačno · Teče v brskalniku', de: 'Kostenlos · Läuft im Browser' }[lang],
+    title: 'Agent Config Scan',
+    description: {
+      en: 'Drop MCP, Cursor, Claude or VS Code config files to flag risky commands, open tokens and unsafe hooks—nothing leaves your browser.',
+      sl: 'Naložite MCP, Cursor, Claude ali VS Code nastavitve in odkrijte tvegane ukaze ali žetone—nič se ne pošlje na strežnik.',
+      de: 'Prüft MCP-, Cursor-, Claude- und VS-Code-Konfigurationen auf riskante Befehle und offene Tokens—nichts verlässt Ihren Browser.',
+    }[lang],
+    tags: ['MCP', 'Client-side', 'Static Scan'],
+  },
+];
 ---
 
-<section class="projects section--alt" id="projects">
+<section class="projects section--dark" id="projects">
   <div class="container">
     <div class="section-header">
-      <h2>{t.projects.title}</h2>
-      <p>{t.projects.subtitle}</p>
+      <p class="section-eyebrow">{headerCopy.eyebrow}</p>
+      <h2>{headerCopy.title}</h2>
+      <p>{headerCopy.subtitle}</p>
     </div>
 
-    <div class="projects__grid">
-      {projects.map((project) => {
-        const content = project[lang];
-        return (
-          <article class="project-card card">
-            <h3 class="project-card__title">{content.title}</h3>
-            <p class="project-card__description">{content.description}</p>
-            
-            <div class="project-card__tags">
-              {content.tags.map((tag) => (
-                <span class="project-card__tag">{tag}</span>
-              ))}
+    <div class="showcase__grid">
+      {items.map((item) => (
+        <article class="showcase-card">
+          <a
+            href={item.url}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
+            class="showcase-card__media"
+            aria-label={item.title}
+          >
+            <div class="browser-bar" aria-hidden="true">
+              <span class="browser-dots"><span></span><span></span><span></span></span>
+              <span class="browser-url">{item.urlLabel}</span>
             </div>
-            
-            <div class="project-card__actions">
-            {project.serviceSlug && (
-              <a href={servicePath(lang, project.serviceSlug)} class="btn btn--primary project-card__link">
-                {ui[lang].learnMore}
-              </a>
-            )}
-            {project.demoUrl && (
-              <a 
-                href={project.demoUrl} 
-                class="btn btn--secondary project-card__link"
-                target="_blank"
-                rel="noopener noreferrer"
+            <img
+              src={item.image}
+              alt=""
+              width="880"
+              height="550"
+              fetchpriority="low"
+              decoding="async"
+              class="showcase-card__img"
+            />
+          </a>
+
+          <div class="showcase-card__body">
+            <div class="showcase-card__top">
+              <span class="showcase-card__badge">{item.badge}</span>
+            </div>
+            <h3 class="showcase-card__title">{item.title}</h3>
+            <p class="showcase-card__desc">{item.description}</p>
+
+            <div class="showcase-card__tags">
+              {item.tags.map((tag) => <span class="showcase-card__tag">{tag}</span>)}
+            </div>
+
+            <div class="showcase-card__actions">
+              <a
+                href={item.url}
+                target={item.external ? '_blank' : undefined}
+                rel={item.external ? 'noopener noreferrer' : undefined}
+                class="btn btn--primary btn--sm"
               >
-                {demoLabel[lang]}
-                <Icon name="external" />
+                {item.external ? headerCopy.openDemo : headerCopy.openTool}
               </a>
-            )}
+              {item.serviceSlug && (
+                <a href={servicePath(lang, item.serviceSlug)} class="btn btn--dark-ghost btn--sm">
+                  {u.learnMore}
+                </a>
+              )}
             </div>
-          </article>
-        );
-      })}
+          </div>
+        </article>
+      ))}
     </div>
   </div>
 </section>
 
 <style>
-  .projects__grid {
+  .showcase__grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-xl);
   }
 
-  @media (max-width: 768px) {
-    .projects__grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .project-card {
+  .showcase-card {
+    background: var(--color-bg-dark-elevated);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    height: 100%;
+    transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
   }
 
-  .project-card__title {
-    font-size: var(--font-size-2xl);
-    margin-bottom: var(--space-md);
+  .showcase-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(251, 146, 60, 0.45);
+    box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.45);
   }
 
-  .project-card__description {
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-lg);
-    line-height: var(--line-height-loose);
-    flex-grow: 1;
+  .showcase-card__media {
+    display: block;
+    background: #0b1120;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+    text-decoration: none;
   }
 
-  .project-card__tags {
+  .browser-bar {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-lg);
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.9rem;
+    background: #0f172a;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.14);
   }
 
-  .project-card__tag {
+  .browser-dots {
+    display: inline-flex;
+    gap: 0.3rem;
+  }
+
+  .browser-dots span {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: #475569;
+  }
+
+  .browser-url {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #94a3b8;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .showcase-card__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .showcase-card__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .showcase-card__top {
+    margin-bottom: 0.65rem;
+  }
+
+  .showcase-card__badge {
     display: inline-block;
-    padding: var(--space-xs) var(--space-sm);
-    background: var(--color-bg-alt);
-    border-radius: var(--radius-sm);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: #99f6e4;
+    background: rgba(13, 148, 136, 0.16);
+    border: 1px solid rgba(45, 212, 191, 0.32);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-pill);
+  }
+
+  .showcase-card__title {
+    font-size: var(--font-size-xl);
+    margin-bottom: 0.5rem;
+    color: #ffffff;
+  }
+
+  .showcase-card__desc {
+    color: #cbd5e1;
     font-size: var(--font-size-sm);
-    color: var(--color-text-muted);
+    line-height: 1.6;
+    flex: 1;
+    margin-bottom: 1rem;
   }
 
-  .project-card__link {
-    width: fit-content;
-    margin-top: auto;
-  }
-
-  .project-card__link .icon {
-    width: 1em;
-    height: 1em;
-  }
-
-  .project-card__actions {
+  .showcase-card__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
-    margin-top: auto;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
   }
 
-  .project-card__actions .project-card__link {
-    margin-top: 0;
+  .showcase-card__tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 0.2rem 0.55rem;
+    border-radius: var(--radius-sm);
+  }
+
+  .showcase-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  @media (max-width: 900px) {
+    .showcase__grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

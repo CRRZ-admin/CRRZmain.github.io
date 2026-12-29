@@ -1,4 +1,5 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -107,8 +108,10 @@ const structuredData = {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  
+
   <title>{pageTitle}</title>
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-700-latin.woff2" crossorigin />
+  <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-400-latin.woff2" crossorigin />
   {currentPath === homePath(lang) && (
     <>
       <link rel="preload" as="image" type="image/webp" href="/images/hero-network-desktop.b288846183.webp" media="(min-width: 769px)" fetchpriority="low" />
@@ -120,21 +123,22 @@ const structuredData = {
   {noindex ? (
     <meta name="robots" content="noindex, follow" />
   ) : (
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <>
+      <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+      <link rel="canonical" href={canonicalUrl.href} />
+      {LANGS.map((l) => (
+        <link rel="alternate" hreflang={l} href={altUrls[l]} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={altUrls.en} />
+      {markdownPath && (
+        <link rel="alternate" type="text/markdown" href={new URL(markdownPath, Astro.site ?? SITE).href} />
+      )}
+    </>
   )}
-  
-  <!-- Canonical and hreflang -->
-  {!noindex && <link rel="canonical" href={canonicalUrl} />}
-  {!noindex && LANGS.map((l) => (
-    <link rel="alternate" hreflang={l} href={altUrls[l]} />
-  ))}
-  {!noindex && <link rel="alternate" hreflang="x-default" href={altUrls.en} />}
-  {markdownPath && <link rel="alternate" type="text/markdown" href={markdownPath} />}
-  <link rel="sitemap" href="/sitemap-index.xml" />
-  
+
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content={canonicalUrl} />
+  <meta property="og:url" content={canonicalUrl.href} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={pageDescription} />
   <meta property="og:image" content={ogImageUrl} />
@@ -145,24 +149,23 @@ const structuredData = {
     <meta property="og:locale:alternate" content={ogLocales[l]} />
   ))}
   <meta property="og:site_name" content="CRRZ d.o.o." />
-  
+
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content={canonicalUrl} />
   <meta name="twitter:title" content={pageTitle} />
   <meta name="twitter:description" content={pageDescription} />
   <meta name="twitter:image" content={ogImageUrl} />
-  
+
   <!-- Favicon -->
   <link rel="icon" href="/favicon.ico" sizes="32x32" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#c2410c" />
-  
+
   <!-- JSON-LD -->
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
-  
+
   {hasGoatCounter && !disableAnalytics && (
     <script
       data-goatcounter={`https://${GOATCOUNTER_CODE}.goatcounter.com/count`}
@@ -175,13 +178,13 @@ const structuredData = {
   <a href="#main" class="skip-link">
     {u.skip}
   </a>
-  
+
   <Header lang={lang} altPaths={altPaths} isHome={currentPath === homePath(lang)} />
-  
+
   <main id="main">
     <slot />
   </main>
-  
+
   <Footer lang={lang} altPaths={altPaths} />
 </body>
 </html>

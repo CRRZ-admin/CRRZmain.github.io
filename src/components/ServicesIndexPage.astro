@@ -4,7 +4,10 @@ import type { Lang } from '../data/translations';
 import { toolContent, toolIds, toolPath } from '../data/tools';
 import { LANGS, SITE, offerings, ui, homePath, servicesIndexPath, servicePath } from '../data/offerings';
 
-interface Props { lang: Lang }
+interface Props {
+  lang: Lang;
+}
+
 const { lang } = Astro.props;
 const u = ui[lang];
 const path = servicesIndexPath(lang);
@@ -13,60 +16,169 @@ const url = `${SITE}${path}`;
 
 const jsonLd: Record<string, unknown>[] = [
   {
-    "@type": "ItemList",
-    "@id": `${url}#list`,
-    "itemListElement": offerings.map((o, i) => ({
-      "@type": "ListItem",
-      "position": i + 1,
-      "name": o.text[lang].name,
-      "url": `${SITE}${servicePath(lang, o.slug)}`,
-    })),
+    "@type": "CollectionPage",
+    "@id": `${url}#collection`,
+    "url": url,
+    "name": u.indexTitle,
+    "description": u.indexMetaDescription,
+    "inLanguage": lang,
+    "mainEntity": {
+      "@type": "ItemList",
+      "itemListElement": offerings.map((o, idx) => ({
+        "@type": "ListItem",
+        "position": idx + 1,
+        "name": o.text[lang].name,
+        "url": `${SITE}${servicePath(lang, o.slug)}`,
+      })),
+    },
   },
   {
     "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": u.home, "item": `${SITE}${homePath(lang)}` },
       { "@type": "ListItem", "position": 2, "name": u.services, "item": url },
     ],
   },
 ];
+
+const copy = {
+  en: {
+    eyebrow: 'Focused services',
+    toolsEyebrow: 'Self-serve tools',
+    toolsHeading: 'Free tools you can try right now',
+    openTool: 'Open tool →',
+    ctaTitle: 'Need help scoping your system?',
+    ctaText: 'Send a short note with your situation and goals. You will get a direct reply from the engineer doing the work.',
+  },
+  sl: {
+    eyebrow: 'Usmerjene storitve',
+    toolsEyebrow: 'Samopostrežna orodja',
+    toolsHeading: 'Brezplačna orodja, ki jih lahko preizkusite takoj',
+    openTool: 'Odprite orodje →',
+    ctaTitle: 'Potrebujete pomoč pri opredelitvi projekta?',
+    ctaText: 'Pošljite kratek opis vaše situacije in ciljev. Odgovorili vam bomo neposredno.',
+  },
+  de: {
+    eyebrow: 'Fokussierte Leistungen',
+    toolsEyebrow: 'Self-Service-Tools',
+    toolsHeading: 'Kostenlose Tools zum direkten Ausprobieren',
+    openTool: 'Tool öffnen →',
+    ctaTitle: 'Sie möchten ein konkretes System prüfen oder automatisieren?',
+    ctaText: 'Schicken Sie eine kurze Beschreibung Ihrer Ausgangslage. Sie erhalten direkt Antwort vom zuständigen Ingenieur.',
+  },
+}[lang];
+
+const demoImages: Record<string, string> = {
+  'shadow-ai': '/images/demos/shadow-ai.webp',
+  'agent-config-scan': '/images/demos/agent-config-scan.webp',
+};
 ---
 
-<BaseLayout lang={lang} title={u.indexMetaTitle} description={u.indexDescription} path={path} alternates={alternates} jsonLd={jsonLd}>
+<BaseLayout
+  lang={lang}
+  title={u.indexMetaTitle}
+  description={u.indexMetaDescription}
+  path={path}
+  alternates={alternates}
+  jsonLd={jsonLd}
+>
   <section class="services-index">
-    <div class="container container--narrow">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <ol>
-          <li><a href={homePath(lang)}>{u.home}</a></li>
-          <li aria-current="page">{u.services}</li>
-        </ol>
-      </nav>
-      <h1>{u.indexTitle}</h1>
-      <p class="services-index__intro">{u.indexIntro}</p>
+    <div class="container">
+      <div class="services-index__hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href={homePath(lang)}>{u.home}</a></li>
+            <li aria-current="page">{u.services}</li>
+          </ol>
+        </nav>
+        <p class="section-eyebrow">{copy.eyebrow}</p>
+        <h1>{u.indexTitle}</h1>
+        <p class="services-index__intro">{u.indexIntro}</p>
+      </div>
+
       <div class="services-index__grid">
-        {offerings.map((o) => (
+        {offerings.map((o, idx) => (
           <article class="card services-index__card">
+            <span class="services-index__num">0{idx + 1}</span>
             <h2><a href={servicePath(lang, o.slug)}>{o.text[lang].name}</a></h2>
-            <p>{o.text[lang].tagline}</p>
-            <a href={servicePath(lang, o.slug)} class="btn btn--secondary">{u.learnMore}</a>
+            <p class="services-index__tagline">{o.text[lang].tagline}</p>
+            <p class="services-index__desc">{o.text[lang].intro}</p>
+            <div class="services-index__actions">
+              <a href={servicePath(lang, o.slug)} class="btn btn--primary btn--sm">{u.learnMore} →</a>
+              {o.demoUrl && o.text[lang].demo && (
+                <a href={o.demoUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+                  {o.text[lang].demo.label} ↗
+                </a>
+              )}
+            </div>
           </article>
         ))}
       </div>
-      <div class="services-index__tools" style="margin-top: 2rem">
-        <h2 style="font-size: 1.5rem; margin-bottom: 1rem">{ { en: 'Free tools', sl: 'Brezplačna orodja', de: 'Kostenlose Tools' }[lang] }</h2>
-        <ul style="padding-left: 1.25rem">
-          {toolIds.map((id) => <li style="margin-bottom: .5rem"><a href={toolPath(lang, id)}>{toolContent[id][lang].name}</a> – {toolContent[id][lang].h1}</li>)}
-        </ul>
+    </div>
+  </section>
+
+  <section class="services-tools section--dark">
+    <div class="container">
+      <div class="section-header section-header--left">
+        <p class="section-eyebrow">{copy.toolsEyebrow}</p>
+        <h2>{copy.toolsHeading}</h2>
       </div>
-      <p class="services-index__contact"><a href="mailto:info@crrz.org">{u.contactCta}</a></p>
+      <div class="services-tools__grid">
+        {toolIds.map((id) => (
+          <article class="services-tools__card">
+            <a href={toolPath(lang, id)} class="services-tools__media" aria-label={toolContent[id][lang].name}>
+              <img src={demoImages[id]} alt="" width="880" height="550" fetchpriority="low" decoding="async" />
+            </a>
+            <div class="services-tools__body">
+              <h3><a href={toolPath(lang, id)}>{toolContent[id][lang].name}</a></h3>
+              <p>{toolContent[id][lang].h1}</p>
+              <a href={toolPath(lang, id)} class="btn btn--primary btn--sm">{copy.openTool}</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="services-cta section--alt">
+    <div class="container container--narrow text-center">
+      <h2>{copy.ctaTitle}</h2>
+      <p class="text-muted">{copy.ctaText}</p>
+      <a href="mailto:info@crrz.org" class="btn btn--primary">{u.contactCta}</a>
     </div>
   </section>
 </BaseLayout>
 
 <style>
   .services-index {
+    position: relative;
+    isolation: isolate;
     padding-top: calc(var(--header-height) + var(--space-3xl));
     padding-bottom: var(--space-3xl);
+  }
+
+  .services-index::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 430px;
+    z-index: -1;
+    pointer-events: none;
+    background-color: #f8fafc;
+    background-image:
+      linear-gradient(90deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .75) 60%, rgba(255, 255, 255, .45) 100%),
+      url('/images/hero-network-desktop.b288846183.webp');
+    background-size: cover;
+    background-position: center right;
+    background-repeat: no-repeat;
+    mask-image: linear-gradient(to bottom, #000 58%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent);
+  }
+
+  .services-index__hero {
+    max-width: 760px;
+    margin-bottom: var(--space-2xl);
   }
 
   .breadcrumb ol {
@@ -88,48 +200,121 @@ const jsonLd: Record<string, unknown>[] = [
   .services-index__intro {
     color: var(--color-text-muted);
     font-size: var(--font-size-lg);
-    margin-bottom: var(--space-2xl);
+    margin-top: 0.75rem;
+    margin-bottom: 0;
   }
 
   .services-index__grid {
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: var(--space-lg);
   }
 
-  .services-index__card h2 {
-    font-size: var(--font-size-2xl);
-    margin-bottom: var(--space-sm);
+  .services-index__card {
+    display: flex;
+    flex-direction: column;
+    border-top: 3px solid var(--color-primary);
   }
 
-  .services-index__card p {
+  .services-index__num {
+    display: inline-block;
+    width: fit-content;
+    font-family: var(--font-mono);
+    font-size: var(--font-size-xs);
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+    border: 1px solid var(--color-primary-border);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-sm);
+    margin-bottom: 0.85rem;
+  }
+
+  .services-index__card h2 {
+    font-size: var(--font-size-xl);
+    margin-bottom: 0.5rem;
+  }
+
+  .services-index__card h2 a {
+    color: var(--color-text);
+  }
+
+  .services-index__tagline {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+
+  .services-index__desc {
+    font-size: var(--font-size-sm);
     color: var(--color-text-muted);
+    flex: 1;
     margin-bottom: var(--space-lg);
   }
 
-  .services-index__contact {
-    margin-top: var(--space-2xl);
-  }
-  .services-index {
-    position: relative;
-    isolation: isolate;
+  .services-index__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
   }
 
-  .services-index::before {
-    content: '';
-    position: absolute;
-    inset: 0 0 auto;
-    height: 420px;
-    z-index: -1;
-    pointer-events: none;
-    background-color: #f8fafc;
-    background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .75) 60%, rgba(255, 255, 255, .45) 100%),
-      url('/images/hero-network-desktop.b288846183.webp');
-    background-size: cover;
-    background-position: center right;
-    background-repeat: no-repeat;
-    mask-image: linear-gradient(to bottom, #000 55%, transparent);
-    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  .services-tools__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-xl);
+  }
+
+  .services-tools__card {
+    background: var(--color-bg-dark-elevated);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .services-tools__media img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .services-tools__body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+  }
+
+  .services-tools__body h3 a {
+    color: #ffffff;
+  }
+
+  .services-tools__body p {
+    color: #cbd5e1;
+    font-size: var(--font-size-sm);
+    margin: 0 0 0.5rem;
+    flex: 1;
+  }
+
+  .services-cta h2 {
+    margin-bottom: 0.75rem;
+  }
+
+  .services-cta p {
+    margin-bottom: var(--space-lg);
+    font-size: var(--font-size-lg);
+  }
+
+  @media (max-width: 960px) {
+    .services-index__grid,
+    .services-tools__grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 768px) {
