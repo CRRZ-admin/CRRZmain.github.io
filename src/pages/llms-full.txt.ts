@@ -1,3 +1,4 @@
+import { toolContent, toolIds, toolPath } from '../data/tools';
 import type { APIRoute } from 'astro';
 import { LANGS, SITE, EMAIL, LINKEDIN, offerings, offeringMarkdown, homePath, servicesIndexPath, langNames } from '../data/offerings';
 import { translations } from '../data/translations';
@@ -37,6 +38,17 @@ export const GET: APIRoute = () => {
     out.push(`# ${langNames[lang]} – services overview: ${SITE}${servicesIndexPath(lang)}`, '');
     for (const o of offerings) {
       out.push(offeringMarkdown(o, lang), '');
+    }
+    for (const id of toolIds) {
+      const c = toolContent[id][lang];
+      out.push('# ' + c.name + ': ' + SITE + toolPath(lang, id), '', c.h1, '', c.lead, '');
+      for (const sec of c.sections) {
+        out.push('## ' + sec.title, '', ...(sec.body || []).flatMap((p) => [p, '']));
+        if (sec.items) out.push(...sec.items.map((i) => '- ' + i), '');
+        if (sec.link) out.push(sec.link.label + ': ' + sec.link.href, '');
+      }
+      out.push('## ' + { en: 'Frequently asked questions', sl: 'Pogosta vprašanja', de: 'Häufig gestellte Fragen' }[lang], '');
+      for (const f of c.faq) out.push('### ' + f.q, '', f.a, '');
     }
   }
   return new Response(out.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

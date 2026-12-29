@@ -32,6 +32,17 @@ Other services on the home page: discovery and data audit, data analysis, machin
 - Agent Security: https://agentsecurity.crrz.org - recorded attacks on CRRZ's own test email agent, shown with the defence off and on. In that test, 6 of 10 attacks succeeded without the defence and 0 of 10 with it.
 - Automated Order Capture: https://orders.crrz.org - paste an email or upload an .eml, PDF or Excel file and see the extracted order lines.
 
+## Free tools
+
+- Shadow AI Check: anonymous survey showing which AI tools employees use at work. Management sees only aggregated results, with at least ten responses. Data is hosted in the EU. CRRZ also offers a review and preparation of rules for safe AI use.
+  - English: https://crrz.org/shadow-ai/
+  - Slovenian: https://crrz.org/sl/shadow-ai/
+  - German: https://crrz.org/de/shadow-ai/
+- Agent Config Scan: read-only static check of AI coding agent and editor configuration files, running entirely in the browser without uploading files.
+  - English: https://crrz.org/agent-config-scan/
+  - Slovenian: https://crrz.org/sl/agent-config-scan/
+  - German: https://crrz.org/de/agent-config-scan/
+
 ## Machine-readable
 
 - Full site content as plain text: https://crrz.org/llms-full.txt

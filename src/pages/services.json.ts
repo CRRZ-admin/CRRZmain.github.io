@@ -1,5 +1,6 @@
+import { toolContent, toolIds, toolPath } from '../data/tools';
 import type { APIRoute } from 'astro';
-import { LANGS, SITE, EMAIL, LINKEDIN, offerings, servicePath, servicesIndexPath, localePath, langNames } from '../data/offerings';
+import { type ServiceSlug, LANGS, SITE, EMAIL, LINKEDIN, offerings, servicePath, servicesIndexPath, localePath, langNames } from '../data/offerings';
 
 export const GET: APIRoute = () => {
   const data = {
@@ -21,6 +22,17 @@ export const GET: APIRoute = () => {
       markdown: Object.fromEntries(LANGS.map((l) => [l, `${SITE}${localePath(l, '/services/')}${o.slug}.md`])),
       languages: LANGS,
       ...(o.demoUrl ? { demo: o.demoUrl } : {}),
+      contact: { email: EMAIL },
+    })),
+    tools: toolIds.map((id) => ({
+      id,
+      name: Object.fromEntries(LANGS.map((l) => [l, toolContent[id][l].name])),
+      description: Object.fromEntries(LANGS.map((l) => [l, toolContent[id][l].description])),
+      url: SITE + toolPath('en', id),
+      urls: Object.fromEntries(LANGS.map((l) => [l, SITE + toolPath(l, id)])),
+      languages: LANGS,
+      free: true,
+      relatedServices: (id === 'shadow-ai' ? ['ai-agent-security'] : ['ai-agent-security', 'codebase-audit']).map((slug) => SITE + servicePath('en', slug as ServiceSlug)),
       contact: { email: EMAIL },
     })),
     contact: { email: EMAIL, linkedin: LINKEDIN },

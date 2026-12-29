@@ -1,0 +1,109 @@
+[
+  {
+    "id": "frequency",
+    "multi": false,
+    "options": [
+      "daily",
+      "weekly",
+      "rarely",
+      "never"
+    ]
+  },
+  {
+    "id": "tools",
+    "multi": true,
+    "options": [
+      "chatgpt",
+      "copilot",
+      "gemini",
+      "claude",
+      "translation",
+      "perplexity",
+      "coding",
+      "meetings",
+      "other",
+      "none"
+    ]
+  },
+  {
+    "id": "account",
+    "multi": false,
+    "options": [
+      "work",
+      "personal",
+      "both",
+      "unsure"
+    ]
+  },
+  {
+    "id": "device",
+    "multi": true,
+    "options": [
+      "work",
+      "pc",
+      "phone"
+    ]
+  },
+  {
+    "id": "tasks",
+    "multi": true,
+    "options": [
+      "writing",
+      "summary",
+      "translation",
+      "data",
+      "code",
+      "customers"
+    ]
+  },
+  {
+    "id": "data",
+    "multi": true,
+    "options": [
+      "public",
+      "internal",
+      "personal",
+      "financial",
+      "source",
+      "none"
+    ]
+  },
+  {
+    "id": "integrations",
+    "multi": false,
+    "options": [
+      "yes",
+      "no",
+      "unsure"
+    ]
+  },
+  {
+    "id": "policy",
+    "multi": false,
+    "options": [
+      "yes",
+      "partly",
+      "no",
+      "norules"
+    ]
+  },
+  {
+    "id": "training",
+    "multi": false,
+    "options": [
+      "yes",
+      "no"
+    ]
+  },
+  {
+    "id": "help",
+    "multi": true,
+    "options": [
+      "rules",
+      "tool",
+      "access",
+      "training",
+      "nothing"
+    ]
+  }
+]
