@@ -17,6 +17,14 @@ export interface Service {
     timeline: string;
     requirements: string[];
   };
+  de: {
+    title: string;
+    problem: string;
+    deliverables: string[];
+    process: string;
+    timeline: string;
+    requirements: string[];
+  };
 }
 
 export const services: Service[] = [
@@ -57,6 +65,23 @@ export const services: Service[] = [
         'Kontaktna oseba',
       ],
     },
+    de: {
+      "title": "Discovery & Daten-Audit",
+      "problem": "Sie haben Daten und eine Idee, aber es ist unklar, ob die Daten diese tragen oder wo Sie anfangen sollen.",
+      "deliverables": [
+        "Prüfung der verfügbaren Datenquellen, ihrer Qualität und Lücken",
+        "Einschätzung der Machbarkeit für Analyse, Automatisierung oder ML",
+        "Empfohlener Ansatz und priorisierte nächste Schritte",
+        "Kurze schriftliche Zusammenfassung"
+      ],
+      "process": "Auftaktgespräch → Zugang zu Daten/Beispielen → Prüfung → Vorstellung der Ergebnisse.",
+      "timeline": "1–2 Wochen",
+      "requirements": [
+        "Beispieldaten oder Lesezugriff",
+        "Beschreibung der Geschäftsfrage",
+        "Eine Ansprechperson"
+      ]
+    },
   },
   {
     id: 'analysis',
@@ -94,6 +119,23 @@ export const services: Service[] = [
         'Vprašanja, na katera je treba odgovoriti',
         'Želeni format izpisa (poročilo, Tableau, Grafana, Power BI)',
       ],
+    },
+    de: {
+      "title": "Datenanalyse & Erkenntnisse",
+      "problem": "Daten sind vorhanden, aber Muster und Antworten lassen sich schwer herausarbeiten; Entscheidungen stützen sich nicht auf Daten.",
+      "deliverables": [
+        "Bereinigter und aufbereiteter Datensatz",
+        "Analyse, die die vereinbarten Fragen beantwortet",
+        "Visualisierungen / Dashboard oder Bericht",
+        "Interpretation und Empfehlungen"
+      ],
+      "process": "Fragen festlegen → Daten aufbereiten → analysieren → Entwurf besprechen → Abschlussbericht/Dashboard.",
+      "timeline": "2–4 Wochen",
+      "requirements": [
+        "Datenexporte oder Zugriff",
+        "Die zu beantwortenden Fragen",
+        "Gewünschtes Ausgabeformat (Bericht, Tableau, Grafana, Power BI)"
+      ]
     },
   },
   {
@@ -133,6 +175,23 @@ export const services: Service[] = [
         'Opredelitev, kaj pomeni "dobro"',
       ],
     },
+    de: {
+      "title": "Machine-Learning-Modell / PoC",
+      "problem": "Sie möchten wissen, ob ML in Ihrem Unternehmen etwas vorhersagen, klassifizieren oder optimieren kann, bevor Sie sich für eine vollständige Umsetzung entscheiden.",
+      "deliverables": [
+        "Aufbereitete Trainings- und Evaluationsdaten",
+        "Baseline- und Kandidatenmodelle",
+        "Bewertung anhand vereinbarter Metriken",
+        "PoC-Ergebnisse, Grenzen und Empfehlung, ob es weitergehen soll"
+      ],
+      "process": "Ziel und Erfolgskriterium festlegen → Datenaufbereitung → Modellierung → Evaluation → Ergebnisbesprechung.",
+      "timeline": "3–6 Wochen",
+      "requirements": [
+        "Historische Daten mit dem Zielergebnis",
+        "Fachlicher Kontext",
+        "Definition, was „gut“ bedeutet"
+      ]
+    },
   },
   {
     id: 'pipeline',
@@ -170,6 +229,23 @@ export const services: Service[] = [
         'Dostop do virov/sistemov',
         'Kam naj gredo izpisi',
       ],
+    },
+    de: {
+      "title": "Datenpipeline & Prozessautomatisierung",
+      "problem": "Manuelle, wiederkehrende Datenarbeit (Exporte, Bereinigung, Reporting) kostet Zeit und verursacht Fehler.",
+      "deliverables": [
+        "Automatisiertes Einlesen, Bereinigen und Transformieren von Daten",
+        "Zeitgesteuerte oder ausgelöste Läufe",
+        "Protokollierung und einfache Fehlerbehandlung",
+        "Dokumentation"
+      ],
+      "process": "Aktuellen manuellen Prozess erfassen → Pipeline entwerfen → umsetzen → mit echten Daten testen → Übergabe.",
+      "timeline": "2–5 Wochen",
+      "requirements": [
+        "Beschreibung des aktuellen Prozesses",
+        "Zugang zu Quellen/Systemen",
+        "Wohin die Ergebnisse gehen sollen"
+      ]
     },
   },
   {
@@ -209,6 +285,23 @@ export const services: Service[] = [
         'Orodja v uporabi',
       ],
     },
+    de: {
+      "title": "Arbeits- & Prozessoptimierung",
+      "problem": "Teams verlieren Zeit mit langsamen, manuellen oder fehleranfälligen Abläufen (Übergaben, Freigaben, Reporting, Dateneingabe), und es ist unklar, wo sich KI oder Automatisierung tatsächlich lohnen würde.",
+      "deliverables": [
+        "Abbildung des aktuellen Ablaufs mit Engpässen und Zeit-/Fehlerquellen",
+        "Priorisierte Liste von Verbesserungen (Automatisierung, KI-Assistenten, Werkzeuge, Prozessänderungen)",
+        "Umsetzung der vereinbarten schnellen Verbesserungen",
+        "Vorher-nachher-Vergleich anhand vereinbarter Kennzahlen"
+      ],
+      "process": "Interviews und Prozessaufnahme → Engpassanalyse → Verbesserungsplan → schnelle Verbesserungen umsetzen → messen → Übergabe.",
+      "timeline": "2–4 Wochen",
+      "requirements": [
+        "Zugang zu den Personen, die die Arbeit erledigen",
+        "Beschreibungen oder Aufzeichnungen der aktuellen Abläufe",
+        "Eingesetzte Werkzeuge"
+      ]
+    },
   },
   {
     id: 'deployment',
@@ -247,6 +340,23 @@ export const services: Service[] = [
         'Operativne zahteve',
       ],
     },
+    de: {
+      "title": "Produktivsetzung & Cloud",
+      "problem": "Ein Modell, eine Analyse oder eine Pipeline funktioniert lokal, ist aber in der Produktion nicht verfügbar, zuverlässig oder wartbar.",
+      "deliverables": [
+        "Bereitstellung des Modells/der Pipeline in einer Cloud-Umgebung",
+        "API, Batch-Job oder zeitgesteuerter Dienst, je nach Bedarf",
+        "Sichere Konfiguration und Speicherung",
+        "Dokumentation der Bereitstellung"
+      ],
+      "process": "Bestehende Lösung prüfen → Architektur wählen → bereitstellen → testen → Übergabe.",
+      "timeline": "2–4 Wochen",
+      "requirements": [
+        "Cloud-Konto/Zugang (AWS, Google Cloud) oder Entscheidung über den Anbieter",
+        "Vorhandener Code/vorhandenes Modell",
+        "Betriebliche Anforderungen"
+      ]
+    },
   },
   {
     id: 'support',
@@ -282,6 +392,22 @@ export const services: Service[] = [
         'Dostop do postavljenih sistemov',
         'Kontaktna oseba',
       ],
+    },
+    de: {
+      "title": "Laufende Betreuung",
+      "problem": "Modelle, Pipelines und Daten verändern sich mit der Zeit und brauchen Überwachung und Wartung.",
+      "deliverables": [
+        "Überwachung von Pipelines/Modellen",
+        "Fehlerbehebungen und Aktualisierungen",
+        "Regelmäßige Prüfung der Ergebnisse / Neutraining bei Bedarf",
+        "Kleine Verbesserungen"
+      ],
+      "process": "Vereinbarter Umfang → regelmäßige Abstimmungen → monatliche Zusammenfassung.",
+      "timeline": "Monatlicher Retainer",
+      "requirements": [
+        "Zugang zu den bereitgestellten Systemen",
+        "Eine Ansprechperson"
+      ]
     },
   },
   {
@@ -320,6 +446,23 @@ export const services: Service[] = [
         'Strategija ali raziskovalni cilji',
         'Omejitve (trgi, frekvenca, pravila tveganja)',
       ],
+    },
+    de: {
+      "title": "Trading & quantitative Werkzeuge",
+      "problem": "Trader und kleine Fonds brauchen verlässliche Marktdaten, eine Möglichkeit, Strategieideen sauber zu testen, und Automatisierung rund um Recherche und Ausführung, haben aber nicht die Entwicklungszeit, das selbst zu bauen.",
+      "deliverables": [
+        "Pipelines für Markt- und Brokerdaten (historisch + live), bereinigt und gespeichert",
+        "Backtesting- und Recherchewerkzeuge für Strategieideen",
+        "Analyse- und Monitoring-Dashboards für Strategien und Positionen",
+        "Anbindung an Broker-APIs und Automatisierung, auf Wunsch"
+      ],
+      "process": "Instrumente, Datenquellen und Forschungsfrage festlegen → Datenpipeline → Backtesting-/Analysewerkzeuge → Review → optional Automatisierung und Monitoring.",
+      "timeline": "3–6 Wochen",
+      "requirements": [
+        "Datenquellen / Brokerkonten",
+        "Strategie- oder Rechercheziele",
+        "Rahmenbedingungen (Märkte, Frequenz, Risikoregeln)"
+      ]
     },
   },
 ];

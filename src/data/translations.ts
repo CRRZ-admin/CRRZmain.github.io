@@ -172,6 +172,92 @@ export const translations = {
       privacy: 'Ko uporabite naš kontaktni obrazec, obdelujemo vaše ime, e-pošto in sporočilo, da odgovorimo na vaše povpraševanje.',
     },
   },
+  de: {
+    lang: 'de',
+    langName: 'Deutsch',
+    langAlt: 'EN',
+    langAltUrl: '/',
+
+    meta: {
+      title: 'CRRZ d.o.o. – Machine Learning & Datenlösungen',
+      description: 'Von unübersichtlichen Daten und manueller Arbeit zu Systemen, die selbstständig laufen. ML-Modelle, Datenpipelines und Automatisierung, die in Produktion gehen.',
+    },
+
+    nav: {
+      services: 'Leistungen',
+      process: 'Ablauf',
+      projects: 'Projekte',
+      about: 'Über uns',
+      contact: 'Kontakt',
+    },
+
+    hero: {
+      headline: 'Von unübersichtlichen Daten und manueller Arbeit zu Systemen, die selbstständig laufen.',
+      subline: 'Verlieren Sie keine Zeit mehr mit wiederkehrenden Aufgaben und unzuverlässigen Daten. Sie erhalten ML-Modelle, automatisierte Pipelines und Datensysteme, die tatsächlich in Produktion gehen.',
+      ctaPrimary: 'Sprechen wir über Ihr Projekt',
+      ctaSecondary: 'Leistungen ansehen',
+    },
+
+    services: {
+      title: 'Leistungen',
+      subtitle: 'Was Sie von der Zusammenarbeit mit uns erwarten können',
+    },
+
+    process: {
+      title: 'So arbeiten wir',
+      subtitle: 'Was Sie erwartet, wenn Sie uns kontaktieren',
+      steps: [
+        {
+          title: 'Erstgespräch',
+          description: 'Sie schildern Ihre Situation, Ziele und Rahmenbedingungen. Unverbindlich.',
+        },
+        {
+          title: 'Umfang & Angebot',
+          description: 'Sie erhalten eine klare Beschreibung des Umfangs mit Ergebnissen und Zeitplan.',
+        },
+        {
+          title: 'Umsetzung mit Abstimmungen',
+          description: 'Während der Umsetzung halten wir Sie mit regelmäßigen Updates auf dem Laufenden.',
+        },
+        {
+          title: 'Übergabe & Dokumentation',
+          description: 'Sie erhalten alles dokumentiert und an Ihr Team übergeben.',
+        },
+        {
+          title: 'Optionale Betreuung',
+          description: 'Mit laufender Wartung bleibt das System zuverlässig in Betrieb.',
+        },
+      ],
+    },
+
+    projects: {
+      title: 'Projekte',
+      subtitle: 'Konkrete Ergebnisse aus unserer Arbeit',
+    },
+
+    about: {
+      title: 'Über uns',
+      paragraph1: 'CRRZ ist ein kleines Ingenieurbüro. Wir helfen Unternehmen, Rohdaten in funktionierende Systeme zu verwandeln: ML-Modelle, die vorhersagen und klassifizieren, Pipelines, die nach Zeitplan laufen, und Automatisierung, die manuelle Arbeit überflüssig macht.',
+      paragraph2: 'Sie sprechen direkt mit den Ingenieuren, die die Arbeit machen. Keine Zwischenebenen, keine Übergaben, keine Überraschungen.',
+    },
+
+    contact: {
+      title: 'Kontakt',
+      subtitle: 'Sollen Ihre Daten für Sie arbeiten?',
+      email: 'E-Mail',
+      formName: 'Ihr Name',
+      formEmail: 'Ihre E-Mail-Adresse',
+      formMessage: 'Nachricht',
+      formSubmit: 'Nachricht senden',
+      formFallback: 'Oder schreiben Sie uns direkt:',
+      linkedin: 'LinkedIn',
+    },
+
+    footer: {
+      copyright: '© {year} CRRZ d.o.o. Alle Rechte vorbehalten.',
+      privacy: 'Wenn Sie unser Kontaktformular nutzen, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um auf Ihre Anfrage zu antworten.',
+    },
+  },
 } as const;
 
 export type Lang = keyof typeof translations;

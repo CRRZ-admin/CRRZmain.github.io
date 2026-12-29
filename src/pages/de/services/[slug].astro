@@ -1,0 +1,13 @@
+---
+import OfferingPage from '../../../components/OfferingPage.astro';
+import { offerings, type Offering } from '../../../data/offerings';
+
+export function getStaticPaths() {
+  return offerings.map((offering) => ({ params: { slug: offering.slug }, props: { offering } }));
+}
+
+interface Props { offering: Offering }
+const { offering } = Astro.props;
+---
+
+<OfferingPage lang="de" offering={offering} />
