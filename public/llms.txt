@@ -1,0 +1,18 @@
+# CRRZ d.o.o.
+
+> CRRZ d.o.o. is a Slovenian company that builds machine learning, data and automation systems that reach production.
+
+## Pages
+
+- English: https://crrz.org/
+- Slovenian: https://crrz.org/sl/
+
+## Demo projects
+
+- Automated Order Capture: https://orders.crrz.org - extracts order data from emails, PDFs and spreadsheets.
+- Agent Security: https://agentsecurity.crrz.org - security testing of AI agents, with recorded attacks shown with the defence off and on.
+
+## Contact
+
+- Email: info@crrz.org
+- LinkedIn: https://www.linkedin.com/company/crrz
