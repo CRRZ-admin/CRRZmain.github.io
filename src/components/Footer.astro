@@ -1,13 +1,17 @@
 ---
 import type { Lang } from '../data/translations';
 import { translations } from '../data/translations';
+import { LANGS, homePath, langNames, ui, offerings, servicePath, servicesIndexPath } from '../data/offerings';
 
 interface Props {
   lang: Lang;
+  altPaths?: Record<Lang, string>;
 }
 
 const { lang } = Astro.props;
 const t = translations[lang];
+const u = ui[lang];
+const altPaths = Astro.props.altPaths ?? (Object.fromEntries(LANGS.map((l) => [l, homePath(l)])) as Record<Lang, string>);
 const year = new Date().getFullYear();
 ---
 
@@ -15,18 +19,32 @@ const year = new Date().getFullYear();
   <div class="container">
     <div class="footer__content">
       <div class="footer__main">
-        <a href={lang === 'en' ? '/' : '/sl/'} class="footer__logo">CRRZ d.o.o.</a>
+        <a href={homePath(lang)} class="footer__logo">CRRZ d.o.o.</a>
         <p class="footer__privacy">{t.footer.privacy}</p>
+        <p class="footer__contact"><a href="mailto:info@crrz.org">info@crrz.org</a></p>
       </div>
+
+      <nav class="footer__services" aria-label={u.services}>
+        <a href={servicesIndexPath(lang)} class="footer__heading">{u.services}</a>
+        <ul>
+          {offerings.map((o) => (
+            <li><a href={servicePath(lang, o.slug)}>{o.text[lang].name}</a></li>
+          ))}
+        </ul>
+      </nav>
       
       <div class="footer__links">
-        <a 
-          href={t.langAltUrl} 
-          class="footer__lang"
-          aria-label={`Switch to ${lang === 'en' ? 'Slovenščina' : 'English'}`}
-        >
-          {t.langAlt === 'SI' ? 'Slovenščina' : 'English'}
-        </a>
+        {LANGS.filter((l) => l !== lang).map((l) => (
+          <a 
+            href={altPaths[l]} 
+            class="footer__lang"
+            lang={l}
+            hreflang={l}
+            aria-label={`${u.switchTo} ${langNames[l]}`}
+          >
+            {langNames[l]}
+          </a>
+        ))}
       </div>
     </div>
     
@@ -35,7 +53,6 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
-
 <style>
   .footer {
     background: var(--color-bg-dark);
@@ -110,5 +127,35 @@ const year = new Date().getFullYear();
     .footer__links {
       width: 100%;
     }
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+
+  .footer__services ul {
+    list-style: none;
+    margin: var(--space-sm) 0 0;
+    padding: 0;
+  }
+
+  .footer__services li {
+    margin-bottom: var(--space-xs);
+  }
+
+  .footer__services a,
+  .footer__contact a {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .footer__heading {
+    font-weight: var(--font-weight-bold);
+  }
+
+  .footer__services a:hover,
+  .footer__contact a:hover {
+    color: var(--color-primary-light);
   }
 </style>

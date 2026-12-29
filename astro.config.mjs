@@ -13,8 +13,10 @@ export default defineConfig({
         locales: {
           en: 'en',
           sl: 'sl',
+          de: 'de',
         },
       },
+      filter: (page) => !page.includes('/404'),
     }),
   ],
   build: {

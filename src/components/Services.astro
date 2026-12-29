@@ -11,15 +11,15 @@ interface Props {
 const { lang } = Astro.props;
 const t = translations[lang];
 
-const scopeHints: Record<string, { en: string; sl: string }> = {
-  discovery: { en: 'Know where to start', sl: 'Veste, kje začeti' },
-  analysis: { en: 'Get answers from your data', sl: 'Dobite odgovore iz podatkov' },
-  'ml-poc': { en: 'Test before you commit', sl: 'Preizkusite pred zavezavo' },
-  pipeline: { en: 'Stop doing it by hand', sl: 'Nehajte delati ročno' },
-  optimization: { en: 'Find where time is lost', sl: 'Najdite, kje se izgublja čas' },
-  deployment: { en: 'Make it reliable and live', sl: 'Naredite zanesljivo in živo' },
-  support: { en: 'Keep it running smoothly', sl: 'Ohranjajte gladko delovanje' },
-  trading: { en: 'Research and trade smarter', sl: 'Raziskujte in trgujte pametneje' },
+const scopeHints: Record<string, Record<Lang, string>> = {
+  discovery: { en: 'Know where to start', sl: 'Veste, kje začeti', de: 'Wissen, wo Sie anfangen' },
+  analysis: { en: 'Get answers from your data', sl: 'Dobite odgovore iz podatkov', de: 'Antworten aus Ihren Daten erhalten' },
+  'ml-poc': { en: 'Test before you commit', sl: 'Preizkusite pred zavezavo', de: 'Testen, bevor Sie sich festlegen' },
+  pipeline: { en: 'Stop doing it by hand', sl: 'Nehajte delati ročno', de: 'Nicht mehr von Hand erledigen' },
+  optimization: { en: 'Find where time is lost', sl: 'Najdite, kje se izgublja čas', de: 'Finden, wo Zeit verloren geht' },
+  deployment: { en: 'Make it reliable and live', sl: 'Naredite zanesljivo in živo', de: 'Zuverlässig und live machen' },
+  support: { en: 'Keep it running smoothly', sl: 'Ohranjajte gladko delovanje', de: 'Reibungslos am Laufen halten' },
+  trading: { en: 'Research and trade smarter', sl: 'Raziskujte in trgujte pametneje', de: 'Smarter recherchieren und handeln' },
 };
 ---
 
@@ -55,7 +55,7 @@ const scopeHints: Record<string, { en: string; sl: string }> = {
               <p class="service-card__problem">{content.problem}</p>
               
               <div class="service-card__details">
-                <h4>{lang === 'en' ? 'What you get' : 'Kaj dobite'}</h4>
+                <h4>{{ en: 'What you get', sl: 'Kaj dobite', de: 'Was Sie erhalten' }[lang]}</h4>
                 <ul class="service-card__list">
                   {content.deliverables.map((item) => (
                     <li>
@@ -65,15 +65,15 @@ const scopeHints: Record<string, { en: string; sl: string }> = {
                   ))}
                 </ul>
                 
-                <h4>{lang === 'en' ? 'Process' : 'Proces'}</h4>
+                <h4>{{ en: 'Process', sl: 'Proces', de: 'Ablauf' }[lang]}</h4>
                 <p class="service-card__process">{content.process}</p>
                 
-                <h4>{lang === 'en' ? 'Timeline' : 'Časovnica'}</h4>
+                <h4>{{ en: 'Timeline', sl: 'Časovnica', de: 'Zeitrahmen' }[lang]}</h4>
                 <p class={`service-card__timeline ${content.timeline.includes('TODO') ? 'service-card__timeline--placeholder' : ''}`}>
                   {content.timeline}
                 </p>
                 
-                <h4>{lang === 'en' ? 'What we need from you' : 'Kaj potrebujemo od vas'}</h4>
+                <h4>{{ en: 'What we need from you', sl: 'Kaj potrebujemo od vas', de: 'Was wir von Ihnen brauchen' }[lang]}</h4>
                 <ul class="service-card__list">
                   {content.requirements.map((item) => (
                     <li>
@@ -96,6 +96,8 @@ const scopeHints: Record<string, { en: string; sl: string }> = {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: var(--space-lg);
+    /* Keep each card at its own height so opening one does not stretch its neighbour. */
+    align-items: start;
   }
 
   @media (max-width: 1024px) {

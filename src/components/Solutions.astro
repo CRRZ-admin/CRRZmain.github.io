@@ -1,0 +1,67 @@
+---
+import type { Lang } from '../data/translations';
+import { offerings, ui, servicePath, servicesIndexPath } from '../data/offerings';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const u = ui[lang];
+---
+
+<section class="solutions" id="solutions">
+  <div class="container">
+    <div class="section-header">
+      <h2>{u.solutionsTitle}</h2>
+      <p>{u.solutionsSubtitle}</p>
+    </div>
+    <div class="solutions__grid">
+      {offerings.map((o) => (
+        <article class="card solutions__card">
+          <h3><a href={servicePath(lang, o.slug)}>{o.text[lang].name}</a></h3>
+          <p>{o.text[lang].tagline}</p>
+          <a href={servicePath(lang, o.slug)} class="solutions__more">{u.learnMore} →</a>
+        </article>
+      ))}
+    </div>
+    <p class="solutions__all"><a href={servicesIndexPath(lang)}>{u.services} →</a></p>
+  </div>
+</section>
+
+<style>
+  .solutions__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-lg);
+    align-items: start;
+  }
+
+  @media (max-width: 900px) {
+    .solutions__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .solutions__card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .solutions__card h3 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--space-sm);
+  }
+
+  .solutions__card p {
+    color: var(--color-text-muted);
+    flex-grow: 1;
+  }
+
+  .solutions__more {
+    font-weight: var(--font-weight-semibold);
+  }
+
+  .solutions__all {
+    margin-top: var(--space-lg);
+    text-align: center;
+  }
+</style>

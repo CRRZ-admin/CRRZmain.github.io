@@ -1,16 +1,43 @@
 # CRRZ d.o.o.
 
-> CRRZ d.o.o. is a Slovenian company that builds machine learning, data and automation systems that reach production.
+> CRRZ d.o.o. is a small engineering company in Slovenia that builds machine learning, data and automation systems that reach production. It offers security testing of AI agents and chatbots, automated order capture from emails and documents, and codebase risk and security audits.
 
-## Pages
+The site is available in English (https://crrz.org/), Slovenian (https://crrz.org/sl/) and German (https://crrz.org/de/).
 
-- English: https://crrz.org/
-- Slovenian: https://crrz.org/sl/
+## Services
+
+- AI Agent Security Testing: security testing of AI agents and chatbots against prompt injection, data leakage and unauthorised actions, in a test environment and with written permission.
+  - English: https://crrz.org/services/ai-agent-security/ (Markdown: https://crrz.org/services/ai-agent-security.md)
+  - Slovenian: https://crrz.org/sl/services/ai-agent-security/ (Markdown: https://crrz.org/sl/services/ai-agent-security.md)
+  - German: https://crrz.org/de/services/ai-agent-security/ (Markdown: https://crrz.org/de/services/ai-agent-security.md)
+- Automated Order Capture: extracts order lines from customer emails, PDFs and spreadsheets and prepares them for import.
+  - English: https://crrz.org/services/order-automation/ (Markdown: https://crrz.org/services/order-automation.md)
+  - Slovenian: https://crrz.org/sl/services/order-automation/ (Markdown: https://crrz.org/sl/services/order-automation.md)
+  - German: https://crrz.org/de/services/order-automation/ (Markdown: https://crrz.org/de/services/order-automation.md)
+- AI-Era Codebase Risk & Security Audit: a repository review for teams that write code with AI tools, covering AI-assisted changes, test gaps, dependencies and secrets.
+  - English: https://crrz.org/services/codebase-audit/ (Markdown: https://crrz.org/services/codebase-audit.md)
+  - Slovenian: https://crrz.org/sl/services/codebase-audit/ (Markdown: https://crrz.org/sl/services/codebase-audit.md)
+  - German: https://crrz.org/de/services/codebase-audit/ (Markdown: https://crrz.org/de/services/codebase-audit.md)
+
+Other services on the home page: discovery and data audit, data analysis, machine learning models / PoC, data pipelines and process automation, work and process optimization, production deployment and cloud, ongoing support, trading and quantitative tooling.
+
+## Services overview
+
+- English: https://crrz.org/services/
+- Slovenian: https://crrz.org/sl/services/
+- German: https://crrz.org/de/services/
 
 ## Demo projects
 
-- Automated Order Capture: https://orders.crrz.org - extracts order data from emails, PDFs and spreadsheets.
-- Agent Security: https://agentsecurity.crrz.org - security testing of AI agents, with recorded attacks shown with the defence off and on.
+- Agent Security: https://agentsecurity.crrz.org - recorded attacks on CRRZ's own test email agent, shown with the defence off and on. In that test, 6 of 10 attacks succeeded without the defence and 0 of 10 with it.
+- Automated Order Capture: https://orders.crrz.org - paste an email or upload an .eml, PDF or Excel file and see the extracted order lines.
+
+## Machine-readable
+
+- Full site content as plain text: https://crrz.org/llms-full.txt
+- Service list as JSON: https://crrz.org/services.json
+- Sitemap: https://crrz.org/sitemap-index.xml
+- Security contact: https://crrz.org/.well-known/security.txt
 
 ## Contact
 

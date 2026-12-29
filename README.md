@@ -49,11 +49,24 @@ public/
 
 ## Internationalization
 
-The site is bilingual (English and Slovenian):
+The site is available in English, Slovenian and German:
 - `/` - English version (`lang="en"`)
 - `/sl/` - Slovenian version (`lang="sl"`)
+- `/de/` - German version (`lang="de"`)
 
-Both pages include proper `hreflang` attributes for SEO.
+Every page includes `hreflang` alternates (en, sl, de, x-default).
+
+## Service pages
+
+- `/services/`, `/sl/services/`, `/de/services/` - overview
+- `/services/ai-agent-security/`, `/services/order-automation/`, `/services/codebase-audit/` (same slugs under `/sl/` and `/de/`)
+- Markdown versions: `/services/<slug>.md` (also under `/sl/` and `/de/`)
+
+Content lives in `src/data/offerings.ts`.
+
+## Files for search engines and AI agents
+
+- `/llms.txt`, `/llms-full.txt`, `/services.json`, `/robots.txt`, `/sitemap-index.xml`, `/.well-known/security.txt`
 
 ## Deployment
 
