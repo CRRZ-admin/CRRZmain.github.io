@@ -60,3 +60,23 @@
  .tool .bar-row { grid-template-columns:minmax(0,1fr) 4rem; gap:.25rem .75rem; }
  .tool .bar { grid-column:1 / -1; grid-row:2; }
 }
+
+/* Faded decorative background, shared with the home page */
+.tool-hero {
+  background-color: #f8fafc;
+  background-image:
+    linear-gradient(90deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, .75) 60%, rgba(255, 255, 255, .45) 100%),
+    url('/images/hero-network-desktop.b288846183.webp');
+  background-size: cover;
+  background-position: center right;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+  .tool-hero {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, .7)),
+      url('/images/hero-network-mobile.5d17cf6f9b.webp');
+    background-position: center;
+  }
+}
