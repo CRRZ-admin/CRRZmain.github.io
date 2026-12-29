@@ -16,23 +16,17 @@ const u = ui[lang];
 const home = homePath(lang);
 const altPaths = Astro.props.altPaths ?? (Object.fromEntries(LANGS.map((l) => [l, homePath(l)])) as Record<Lang, string>);
 const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
-
-const navLabels = {
-  en: { solutions: 'Solutions', demos: 'Demos & Tools' },
-  sl: { solutions: 'Rešitve', demos: 'Demi in orodja' },
-  de: { solutions: 'Lösungen', demos: 'Demos & Tools' },
-}[lang];
 ---
 
 <header class="header" id="header">
   <div class="container header__container">
     <a href={home} class="header__logo" aria-label="CRRZ Home">
-      <img src="/images/logo.jpg" alt="" width="36" height="36" class="header__logo-img" />
+      <img src="/images/logo.jpg" alt="" width="40" height="40" class="header__logo-img" />
       <span class="header__logo-text">CRRZ</span>
     </a>
 
-    <button
-      class="header__toggle"
+    <button 
+      class="header__toggle" 
       id="nav-toggle"
       aria-label="Toggle navigation menu"
       aria-expanded="false"
@@ -44,16 +38,15 @@ const navLabels = {
 
     <nav class="header__nav" id="nav-menu" aria-label="Main navigation">
       <ul class="header__nav-list">
-        <li><a href={anchor('solutions')} class="header__nav-link">{navLabels.solutions}</a></li>
-        <li><a href={anchor('projects')} class="header__nav-link">{navLabels.demos}</a></li>
         <li><a href={anchor('process')} class="header__nav-link">{t.nav.process}</a></li>
         <li><a href={anchor('services')} class="header__nav-link">{t.nav.services}</a></li>
+        <li><a href={anchor('projects')} class="header__nav-link">{t.nav.projects}</a></li>
         <li><a href={anchor('about')} class="header__nav-link">{t.nav.about}</a></li>
-        <li><a href={anchor('contact')} class="btn btn--primary btn--sm header__cta">{t.nav.contact}</a></li>
+        <li><a href={anchor('contact')} class="header__nav-link">{t.nav.contact}</a></li>
         <li class="header__lang-switch">
           {LANGS.filter((l) => l !== lang).map((l) => (
-            <a
-              href={altPaths[l]}
+            <a 
+              href={altPaths[l]} 
               class="header__lang-link"
               lang={l}
               hreflang={l}
@@ -67,7 +60,6 @@ const navLabels = {
     </nav>
   </div>
 </header>
-
 <style>
   .header {
     position: fixed;
@@ -75,9 +67,7 @@ const navLabels = {
     left: 0;
     right: 0;
     z-index: 100;
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--color-bg);
     border-bottom: 1px solid var(--color-border);
     height: var(--header-height);
   }
@@ -87,127 +77,121 @@ const navLabels = {
     align-items: center;
     justify-content: space-between;
     height: 100%;
-    gap: var(--space-md);
   }
 
   .header__logo {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.625rem;
+    gap: var(--space-sm);
     color: var(--color-text);
-    font-family: var(--font-display);
     font-weight: var(--font-weight-bold);
     font-size: var(--font-size-xl);
-    letter-spacing: -0.02em;
     text-decoration: none;
   }
 
   .header__logo:hover {
-    color: var(--color-primary-dark);
+    color: var(--color-primary);
     text-decoration: none;
   }
 
   .header__logo-img {
     border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border);
+    object-fit: cover;
   }
 
   .header__toggle {
     display: none;
-    background: transparent;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-sm);
-    padding: 0.45rem;
+    background: none;
+    border: none;
+    padding: var(--space-sm);
     cursor: pointer;
     color: var(--color-text);
   }
 
-  .header__toggle-icon--close {
+  :global(.header__toggle-icon--close) {
     display: none;
   }
 
-  .header__toggle[aria-expanded="true"] .header__toggle-icon--open {
+  .header__toggle[aria-expanded="true"] :global(.header__toggle-icon--open) {
     display: none;
   }
 
-  .header__toggle[aria-expanded="true"] .header__toggle-icon--close {
+  .header__toggle[aria-expanded="true"] :global(.header__toggle-icon--close) {
     display: block;
   }
 
   .header__nav-list {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: var(--space-lg);
     list-style: none;
   }
 
   .header__nav-link {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-sm);
+    color: var(--color-text);
     font-weight: var(--font-weight-medium);
-    text-decoration: none;
-    transition: color var(--transition-fast);
+    padding: var(--space-xs) 0;
+    position: relative;
+  }
+
+  .header__nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--color-primary);
+    transition: width var(--transition-fast);
   }
 
   .header__nav-link:hover {
-    color: var(--color-text);
+    color: var(--color-primary);
     text-decoration: none;
   }
 
-  .header__cta {
-    box-shadow: none;
+  .header__nav-link:hover::after {
+    width: 100%;
   }
 
   .header__lang-switch {
     display: flex;
-    align-items: center;
-    gap: 0.35rem;
-    padding-left: 0.75rem;
+    gap: var(--space-xs);
+    margin-left: var(--space-md);
+    padding-left: var(--space-lg);
     border-left: 1px solid var(--color-border);
   }
 
   .header__lang-link {
     display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2rem;
-    height: 1.85rem;
-    padding: 0 0.45rem;
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-muted);
+    padding: var(--space-xs) var(--space-sm);
     background: var(--color-bg-alt);
-    border: 1px solid var(--color-border);
     border-radius: var(--radius-sm);
-    text-decoration: none;
-    transition: all var(--transition-fast);
+    font-weight: var(--font-weight-semibold);
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
   }
 
   .header__lang-link:hover {
-    color: var(--color-primary-dark);
-    border-color: var(--color-primary-border);
-    background: var(--color-primary-soft);
+    background: var(--color-primary);
+    color: var(--color-text-on-primary);
     text-decoration: none;
   }
 
-  @media (max-width: 960px) {
+  @media (max-width: 768px) {
     .header__toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: block;
     }
 
     .header__nav {
-      position: fixed;
+      position: absolute;
       top: var(--header-height);
       left: 0;
       right: 0;
-      background: #ffffff;
+      background: var(--color-bg);
       border-bottom: 1px solid var(--color-border);
-      padding: var(--space-lg);
-      box-shadow: var(--shadow-lg);
       display: none;
+      padding: var(--space-lg);
     }
 
     .header__nav.is-open {
@@ -217,26 +201,20 @@ const navLabels = {
     .header__nav-list {
       flex-direction: column;
       align-items: stretch;
-      gap: 0.75rem;
+      gap: 0;
     }
 
     .header__nav-link {
       display: block;
-      padding: 0.5rem 0;
-      font-size: var(--font-size-base);
-      color: var(--color-text);
-    }
-
-    .header__cta {
-      width: 100%;
-      margin-top: 0.25rem;
+      padding: var(--space-md) 0;
+      border-bottom: 1px solid var(--color-border);
     }
 
     .header__lang-switch {
+      margin-left: 0;
       padding-left: 0;
-      padding-top: 0.75rem;
+      padding-top: var(--space-md);
       border-left: none;
-      border-top: 1px solid var(--color-border);
     }
   }
 </style>
@@ -244,14 +222,23 @@ const navLabels = {
 <script>
   const toggle = document.getElementById('nav-toggle');
   const nav = document.getElementById('nav-menu');
+
   if (toggle && nav) {
     toggle.addEventListener('click', () => {
-      const open = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!open));
-      nav.classList.toggle('is-open', !open);
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!isOpen));
+      nav.classList.toggle('is-open');
     });
-    nav.querySelectorAll('a').forEach((a) => {
-      a.addEventListener('click', () => {
+
+    document.addEventListener('click', (e) => {
+      if (!nav.contains(e.target as Node) && !toggle.contains(e.target as Node)) {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('is-open');
+      }
+    });
+
+    document.querySelectorAll('.header__nav-link').forEach(link => {
+      link.addEventListener('click', () => {
         toggle.setAttribute('aria-expanded', 'false');
         nav.classList.remove('is-open');
       });

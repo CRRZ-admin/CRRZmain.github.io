@@ -12,309 +12,164 @@ const t = translations[lang];
 
 const FORMSPREE_ID = import.meta.env.PUBLIC_FORMSPREE_ID || '';
 const hasFormspree = FORMSPREE_ID && FORMSPREE_ID !== 'PLACEHOLDER';
-
-const copy = {
-  en: {
-    eyebrow: '06 · Contact',
-    copyBtn: 'Copy email',
-    copied: 'Copied',
-    nextTitle: 'What happens next',
-    nextPoints: [
-      'Direct reply from the engineer handling the work.',
-      'Short intro call to clarify goals, data and constraints—no obligation.',
-      'Clear written scope before any commitment.',
-    ],
-    composerTitle: 'Draft a quick project note',
-    composerNote: 'Opens your email client pre-addressed to info@crrz.org—nothing is stored on this page.',
-    topicLabel: 'Topic',
-    topics: ['AI Agent Security Testing', 'Automated Order Capture', 'Codebase Risk & Security Audit', 'ML / Data Pipeline / Other'],
-    companyLabel: 'Company (optional)',
-    openMail: 'Open in email client',
-  },
-  sl: {
-    eyebrow: '06 · Kontakt',
-    copyBtn: 'Kopiraj e-pošto',
-    copied: 'Kopirano',
-    nextTitle: 'Kaj sledi',
-    nextPoints: [
-      'Neposreden odgovor inženirja, ki bo delal na projektu.',
-      'Kratek uvodni pogovor o ciljih in omejitvah—brez obveznosti.',
-      'Jasen pisni obseg dela pred kakršnokoli zavezo.',
-    ],
-    composerTitle: 'Kratek opis projekta',
-    composerNote: 'Odpre vaš e-poštni odjemalec z naslovom info@crrz.org—na strani se nič ne shranjuje.',
-    topicLabel: 'Tema',
-    topics: ['Varnostno testiranje AI-agentov', 'Avtomatiziran zajem naročil', 'Pregled tveganj in varnosti kode', 'ML / Podatkovni tokovi / Drugo'],
-    companyLabel: 'Podjetje (neobvezno)',
-    openMail: 'Odpri v e-pošti',
-  },
-  de: {
-    eyebrow: '06 · Kontakt',
-    copyBtn: 'E-Mail kopieren',
-    copied: 'Kopiert',
-    nextTitle: 'Wie es weitergeht',
-    nextPoints: [
-      'Direkte Antwort von dem Ingenieur, der die Arbeit umsetzt.',
-      'Kurzes Kennenlerngespräch zu Zielen und Rahmenbedingungen—unverbindlich.',
-      'Klarer schriftlicher Leistungsumfang vor jeder Zusage.',
-    ],
-    composerTitle: 'Kurze Projektanfrage erstellen',
-    composerNote: 'Öffnet Ihr E-Mail-Programm an info@crrz.org—auf dieser Seite werden keine Daten gespeichert.',
-    topicLabel: 'Thema',
-    topics: ['KI-Agenten-Sicherheitstests', 'Automatisierte Auftragserfassung', 'Codebase-Risiko- & Sicherheitsaudit', 'ML / Daten-Pipeline / Sonstiges'],
-    companyLabel: 'Unternehmen (optional)',
-    openMail: 'Im E-Mail-Programm öffnen',
-  },
-}[lang];
 ---
 
 <section class="contact section--alt" id="contact">
-  <div class="container">
-    <div class="contact__grid">
-      <div class="contact__left">
-        <p class="section-eyebrow">{copy.eyebrow}</p>
-        <h2>{t.contact.title}</h2>
-        <p class="contact__subtitle">{t.contact.subtitle}</p>
+  <div class="container container--narrow">
+    <div class="section-header">
+      <h2>{t.contact.title}</h2>
+      <p>{t.contact.subtitle}</p>
+    </div>
 
-        <div class="contact__cards">
-          <div class="contact__email-box">
-            <a href="mailto:info@crrz.org" class="contact__email-link">
-              <Icon name="mail" />
-              <span>info@crrz.org</span>
-            </a>
-            <button type="button" class="btn btn--secondary btn--sm" id="copy-email-btn" data-copied={copy.copied} data-label={copy.copyBtn}>
-              {copy.copyBtn}
-            </button>
+    <div class="contact__content">
+      <div class="contact__info">
+        <a href="mailto:info@crrz.org" class="contact__link">
+          <Icon name="mail" />
+          <span>info@crrz.org</span>
+        </a>
+        <a 
+          href="https://www.linkedin.com/company/crrz" 
+          class="contact__link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Icon name="linkedin" />
+          <span>{t.contact.linkedin}</span>
+        </a>
+      </div>
+
+      {hasFormspree ? (
+        <form 
+          action={`https://formspree.io/f/${FORMSPREE_ID}`}
+          method="POST"
+          class="contact__form"
+        >
+          <input type="text" name="_gotcha" style="display:none" />
+          
+          <div class="form-group">
+            <label for="name" class="form-label">{t.contact.formName}</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              class="form-input" 
+              required 
+              autocomplete="name"
+            />
           </div>
-          <a
-            href="https://www.linkedin.com/company/crrz"
-            class="contact__link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Icon name="linkedin" />
-            <span>{t.contact.linkedin}</span>
+          
+          <div class="form-group">
+            <label for="email" class="form-label">{t.contact.formEmail}</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              class="form-input" 
+              required 
+              autocomplete="email"
+            />
+          </div>
+          
+          <div class="form-group">
+            <label for="message" class="form-label">{t.contact.formMessage}</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              class="form-textarea" 
+              required
+            ></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn--primary">
+            {t.contact.formSubmit}
+          </button>
+        </form>
+      ) : (
+        <div class="contact__fallback">
+          <p>{t.contact.formFallback}</p>
+          <a href="mailto:info@crrz.org" class="btn btn--primary">
+            <Icon name="mail" />
+            info@crrz.org
           </a>
         </div>
-
-        <div class="contact__next">
-          <h3>{copy.nextTitle}</h3>
-          <ul>
-            {copy.nextPoints.map((pt) => <li>{pt}</li>)}
-          </ul>
-        </div>
-      </div>
-
-      <div class="contact__right card">
-        {hasFormspree ? (
-          <form action={`https://formspree.io/f/${FORMSPREE_ID}`} method="POST" class="contact__form">
-            <input type="text" name="_gotcha" style="display:none" />
-            <div class="form-group">
-              <label for="name" class="form-label">{t.contact.formName}</label>
-              <input type="text" id="name" name="name" class="form-input" required autocomplete="name" />
-            </div>
-            <div class="form-group">
-              <label for="email" class="form-label">{t.contact.formEmail}</label>
-              <input type="email" id="email" name="email" class="form-input" required autocomplete="email" />
-            </div>
-            <div class="form-group">
-              <label for="message" class="form-label">{t.contact.formMessage}</label>
-              <textarea id="message" name="message" class="form-textarea" required></textarea>
-            </div>
-            <button type="submit" class="btn btn--primary contact__submit">{t.contact.formSubmit}</button>
-          </form>
-        ) : (
-          <form id="mailto-composer" class="contact__form">
-            <h3 class="contact__form-title">{copy.composerTitle}</h3>
-            <p class="contact__form-note">{copy.composerNote}</p>
-            <div class="form-group">
-              <label for="brief-topic" class="form-label">{copy.topicLabel}</label>
-              <select id="brief-topic" name="topic" class="form-select">
-                {copy.topics.map((tp) => <option value={tp}>{tp}</option>)}
-              </select>
-            </div>
-            <div class="contact__row">
-              <div class="form-group">
-                <label for="brief-name" class="form-label">{t.contact.formName}</label>
-                <input type="text" id="brief-name" name="name" class="form-input" autocomplete="name" />
-              </div>
-              <div class="form-group">
-                <label for="brief-company" class="form-label">{copy.companyLabel}</label>
-                <input type="text" id="brief-company" name="company" class="form-input" autocomplete="organization" />
-              </div>
-            </div>
-            <div class="form-group">
-              <label for="brief-message" class="form-label">{t.contact.formMessage}</label>
-              <textarea id="brief-message" name="message" class="form-textarea" required></textarea>
-            </div>
-            <button type="submit" class="btn btn--primary contact__submit">
-              <Icon name="mail" />
-              {copy.openMail}
-            </button>
-          </form>
-        )}
-      </div>
+      )}
     </div>
   </div>
 </section>
 
 <style>
-  .contact__grid {
+  .contact__content {
     display: grid;
-    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
-    align-items: start;
+    gap: var(--space-2xl);
   }
 
-  .contact__left h2 {
-    margin-bottom: 0.75rem;
-  }
-
-  .contact__subtitle {
-    color: var(--color-text-muted);
-    font-size: var(--font-size-lg);
-    margin-bottom: var(--space-xl);
-  }
-
-  .contact__cards {
-    display: grid;
-    gap: 0.75rem;
-    margin-bottom: var(--space-xl);
-  }
-
-  .contact__email-box,
-  .contact__link {
+  .contact__info {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-sm);
-    padding: 0.9rem 1.15rem;
-    background: #ffffff;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-xs);
+    justify-content: center;
+    gap: var(--space-xl);
+    flex-wrap: wrap;
   }
 
-  .contact__email-link {
+  .contact__link {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    font-weight: var(--font-weight-semibold);
+    gap: var(--space-sm);
     color: var(--color-text);
+    font-weight: var(--font-weight-medium);
+    padding: var(--space-md) var(--space-lg);
+    background: var(--color-bg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: all var(--transition-fast);
   }
 
-  .contact__email-link .icon,
+  .contact__link:hover {
+    color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+    text-decoration: none;
+  }
+
   .contact__link .icon {
     color: var(--color-primary);
   }
 
-  .contact__link {
-    justify-content: flex-start;
-    color: var(--color-text);
-    font-weight: var(--font-weight-medium);
+  .contact__form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: var(--color-bg);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
   }
 
-  .contact__link:hover {
-    border-color: var(--color-primary-border);
-    color: var(--color-primary-dark);
-    text-decoration: none;
+  .contact__form .btn {
+    width: 100%;
   }
 
-  .contact__next h3 {
-    font-family: var(--font-mono);
-    font-size: var(--font-size-xs);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--color-text-muted);
-    margin-bottom: 0.75rem;
+  .contact__fallback {
+    text-align: center;
+    padding: var(--space-xl);
+    background: var(--color-bg);
+    border-radius: var(--radius-lg);
+    max-width: 400px;
+    margin: 0 auto;
   }
 
-  .contact__next ul {
-    list-style: none;
-    display: grid;
-    gap: 0.55rem;
-  }
-
-  .contact__next li {
-    position: relative;
-    padding-left: 1.25rem;
-    font-size: var(--font-size-sm);
-    color: var(--color-text-muted);
-  }
-
-  .contact__next li::before {
-    content: '→';
-    position: absolute;
-    left: 0;
-    color: var(--color-primary);
-    font-weight: 700;
-  }
-
-  .contact__form-title {
-    font-size: var(--font-size-xl);
-    margin-bottom: 0.35rem;
-  }
-
-  .contact__form-note {
-    font-size: var(--font-size-sm);
+  .contact__fallback p {
     color: var(--color-text-muted);
     margin-bottom: var(--space-lg);
   }
 
-  .contact__row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-md);
-  }
-
-  .contact__submit {
-    width: 100%;
-  }
-
-  @media (max-width: 900px) {
-    .contact__grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 560px) {
-    .contact__row {
-      grid-template-columns: 1fr;
+  @media (max-width: 768px) {
+    .contact__info {
+      flex-direction: column;
+      align-items: center;
     }
 
-    .contact__email-box {
-      flex-wrap: wrap;
+    .contact__link {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
     }
   }
 </style>
-
-<script>
-  const copyBtn = document.getElementById('copy-email-btn');
-  copyBtn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText('info@crrz.org');
-      const done = copyBtn.dataset.copied || 'Copied';
-      const orig = copyBtn.dataset.label || 'Copy email';
-      copyBtn.textContent = done;
-      setTimeout(() => { copyBtn.textContent = orig; }, 1800);
-    } catch {}
-  });
-
-  const composer = document.getElementById('mailto-composer') as HTMLFormElement | null;
-  composer?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const f = new FormData(composer);
-    const topic = String(f.get('topic') || 'CRRZ Enquiry');
-    const name = String(f.get('name') || '').trim();
-    const company = String(f.get('company') || '').trim();
-    const message = String(f.get('message') || '').trim();
-    const lines = [
-      message,
-      '',
-      name ? `Name: ${name}` : '',
-      company ? `Company: ${company}` : '',
-    ].filter(Boolean).join('\n');
-    const href = `mailto:info@crrz.org?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(lines)}`;
-    window.location.href = href;
-  });
-</script>

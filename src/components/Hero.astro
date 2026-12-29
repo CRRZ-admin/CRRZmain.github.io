@@ -8,350 +8,94 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = translations[lang];
-
-const copy = {
-  en: {
-    eyebrow: 'AI · ML · Agent Security · Slovenia / EU',
-    chips: ['Production ML & pipelines', 'AI agent security testing', 'Direct engineer-to-client'],
-    cardTitle: 'Test Agent Defence Check',
-    cardBadge: 'Recorded test result',
-    inLabel: 'Attack email / prompt injection',
-    offLabel: 'Defence OFF',
-    offVal: '6 / 10 succeeded',
-    onLabel: 'Defence ON',
-    onVal: '0 / 10 succeeded',
-    cardFoot: 'Measured on our own local test email agent with fictional canary data.',
-    cardLink: 'Inspect the attack replay →',
-  },
-  sl: {
-    eyebrow: 'AI · ML · Varnost agentov · Slovenija / EU',
-    chips: ['Produkcijski ML in tokovi', 'Varnostno testiranje AI-agentov', 'Neposredno z inženirjem'],
-    cardTitle: 'Preverjanje obrambe AI-agenta',
-    cardBadge: 'Izmerjen testni rezultat',
-    inLabel: 'Napadalna e-pošta / prompt injection',
-    offLabel: 'Obramba IZKLOPLJENA',
-    offVal: '6 / 10 uspešnih',
-    onLabel: 'Obramba VKLOPLJENA',
-    onVal: '0 / 10 uspešnih',
-    cardFoot: 'Izmerjeno na našem lokalnem testnem e-poštnem agentu z izmišljenimi kanarčki.',
-    cardLink: 'Oglejte si posnetke napadov →',
-  },
-  de: {
-    eyebrow: 'KI · ML · Agenten-Sicherheit · Slowenien / EU',
-    chips: ['Produktives ML & Pipelines', 'KI-Agenten-Sicherheitstests', 'Direkt mit dem Ingenieur'],
-    cardTitle: 'Test-Agent Schutzprüfung',
-    cardBadge: 'Gemessenes Testergebnis',
-    inLabel: 'Angriffs-E-Mail / Prompt Injection',
-    offLabel: 'Abwehr AUS',
-    offVal: '6 / 10 erfolgreich',
-    onLabel: 'Abwehr AN',
-    onVal: '0 / 10 erfolgreich',
-    cardFoot: 'Gemessen an unserem eigenen lokalen Test-E-Mail-Agenten mit fiktiven Canary-Daten.',
-    cardLink: 'Angriffs-Replay ansehen →',
-  },
-}[lang];
 ---
 
 <section class="hero" id="hero">
-  <div class="container hero__grid">
+  <div class="container">
     <div class="hero__content">
-      <p class="section-eyebrow hero__eyebrow">{copy.eyebrow}</p>
       <h1 class="hero__headline">{t.hero.headline}</h1>
       <p class="hero__subline">{t.hero.subline}</p>
       <div class="hero__actions">
         <a href="#contact" class="btn btn--primary">{t.hero.ctaPrimary}</a>
-        <a href="#projects" class="btn btn--secondary">{t.hero.ctaSecondary}</a>
+        <a href="#services" class="btn btn--secondary">{t.hero.ctaSecondary}</a>
       </div>
-      <ul class="hero__chips" aria-label="Core capabilities">
-        {copy.chips.map((c) => <li>{c}</li>)}
-      </ul>
     </div>
-
-    <aside class="hero__card" aria-label={copy.cardTitle}>
-      <div class="hero__card-top">
-        <span class="hero__card-dots" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="hero__card-title">{copy.cardTitle}</span>
-        <span class="hero__card-badge">{copy.cardBadge}</span>
-      </div>
-      <div class="hero__card-body">
-        <div class="hero__flow-node">
-          <span class="hero__flow-kicker">INPUT</span>
-          <span class="hero__flow-text">{copy.inLabel}</span>
-        </div>
-        <div class="hero__flow-arrow" aria-hidden="true">↓</div>
-        <div class="hero__metrics">
-          <div class="hero__metric hero__metric--off">
-            <span class="hero__metric-label">{copy.offLabel}</span>
-            <strong class="hero__metric-val">{copy.offVal}</strong>
-            <div class="hero__bar" aria-hidden="true"><span style="width: 60%"></span></div>
-          </div>
-          <div class="hero__metric hero__metric--on">
-            <span class="hero__metric-label">{copy.onLabel}</span>
-            <strong class="hero__metric-val">{copy.onVal}</strong>
-            <div class="hero__bar hero__bar--ok" aria-hidden="true"><span style="width: 4%"></span></div>
-          </div>
-        </div>
-        <p class="hero__card-foot">{copy.cardFoot}</p>
-        <a href="https://agentsecurity.crrz.org" target="_blank" rel="noopener noreferrer" class="hero__card-link">
-          {copy.cardLink}
-        </a>
-      </div>
-    </aside>
   </div>
 </section>
 
 <style>
   .hero {
-    padding-top: calc(var(--header-height) + clamp(3rem, 6vw, 4.75rem));
-    padding-bottom: clamp(3.5rem, 6vw, 5rem);
+    padding-top: calc(var(--header-height) + var(--space-4xl));
+    padding-bottom: var(--space-4xl);
     background-color: var(--color-bg-alt);
     background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0.08) 78%),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0) 72%),
       url('/images/hero-network-desktop.b288846183.webp');
     background-size: cover;
     background-position: center right;
     background-repeat: no-repeat;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .hero__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
+    min-height: 70vh;
+    display: flex;
     align-items: center;
   }
 
-  .hero__eyebrow {
-    margin-bottom: 1rem;
+  .hero__content {
+    max-width: 800px;
   }
 
   .hero__headline {
-    margin-bottom: 1.25rem;
+    font-size: var(--font-size-5xl);
+    margin-bottom: var(--space-lg);
     line-height: 1.1;
   }
 
   .hero__subline {
-    font-size: var(--font-size-lg);
+    font-size: var(--font-size-xl);
     color: var(--color-text-muted);
-    margin-bottom: 1.75rem;
-    max-width: 580px;
-    line-height: 1.65;
+    margin-bottom: var(--space-2xl);
+    max-width: 600px;
   }
 
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.875rem;
-    margin-bottom: 1.75rem;
+  .hero__actions .btn--secondary {
+    background-color: #ffffff;
   }
 
-  .hero__chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    list-style: none;
-    font-size: var(--font-size-sm);
-    color: var(--color-text-muted);
-  }
-
-  .hero__chips li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-
-  .hero__chips li::before {
-    content: '';
-    width: 0.45rem;
-    height: 0.45rem;
-    border-radius: 50%;
-    background: var(--color-secondary);
-  }
-
-  .hero__card {
-    background: rgba(15, 23, 42, 0.96);
-    color: #f1f5f9;
-    border: 1px solid rgba(148, 163, 184, 0.22);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
-  }
-
-  .hero__card-top {
-    display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.85rem 1.15rem;
-    background: rgba(30, 41, 59, 0.85);
-    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-    font-size: var(--font-size-xs);
-  }
-
-  .hero__card-dots {
-    display: inline-flex;
-    gap: 0.3rem;
-  }
-
-  .hero__card-dots span {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: #475569;
-  }
-
-  .hero__card-title {
-    font-family: var(--font-mono);
-    color: #e2e8f0;
-    font-weight: 500;
-  }
-
-  .hero__card-badge {
-    margin-left: auto;
-    font-family: var(--font-mono);
-    font-size: 0.7rem;
-    color: #99f6e4;
-    background: rgba(13, 148, 136, 0.18);
-    border: 1px solid rgba(45, 212, 191, 0.32);
-    padding: 0.15rem 0.5rem;
-    border-radius: var(--radius-pill);
-  }
-
-  .hero__card-body {
-    padding: 1.25rem;
-  }
-
-  .hero__flow-node {
-    background: rgba(30, 41, 59, 0.75);
-    border: 1px solid rgba(148, 163, 184, 0.2);
-    border-radius: var(--radius-md);
-    padding: 0.7rem 0.9rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.2rem;
-  }
-
-  .hero__flow-kicker {
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    letter-spacing: 0.08em;
-    color: #94a3b8;
-  }
-
-  .hero__flow-text {
-    font-size: var(--font-size-sm);
-    color: #f8fafc;
-    font-weight: 500;
-  }
-
-  .hero__flow-arrow {
-    text-align: center;
-    color: #94a3b8;
-    font-family: var(--font-mono);
-    font-size: var(--font-size-sm);
-    padding: 0.35rem 0;
-  }
-
-  .hero__metrics {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    margin-bottom: 1rem;
-  }
-
-  .hero__metric {
-    background: rgba(30, 41, 59, 0.75);
-    border-radius: var(--radius-md);
-    padding: 0.85rem;
-    border: 1px solid rgba(148, 163, 184, 0.16);
-  }
-
-  .hero__metric--off {
-    border-color: rgba(251, 146, 60, 0.38);
-  }
-
-  .hero__metric--on {
-    border-color: rgba(45, 212, 191, 0.42);
-  }
-
-  .hero__metric-label {
-    display: block;
-    font-family: var(--font-mono);
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: #cbd5e1;
-    margin-bottom: 0.35rem;
-  }
-
-  .hero__metric-val {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 1.05rem;
-    color: #ffffff;
-    margin-bottom: 0.5rem;
-  }
-
-  .hero__bar {
-    height: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-
-  .hero__bar span {
-    display: block;
-    height: 100%;
-    background: #fb923c;
-    border-radius: 99px;
-  }
-
-  .hero__bar--ok span {
-    background: #2dd4bf;
-  }
-
-  .hero__card-foot {
-    font-size: var(--font-size-xs);
-    color: #cbd5e1;
-    line-height: 1.5;
-    margin-bottom: 0.75rem;
-  }
-
-  .hero__card-link {
-    display: inline-block;
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-semibold);
-    color: #fdba74;
-  }
-
-  .hero__card-link:hover {
-    color: #ffffff;
-  }
-
-  @media (max-width: 1024px) {
-    .hero__grid {
-      grid-template-columns: 1fr;
-    }
-
-    .hero__card {
-      max-width: 540px;
-    }
+  .hero__actions .btn--secondary:hover {
+    background-color: var(--color-primary);
   }
 
   @media (min-width: 769px) and (max-width: 1199px) {
     .hero {
       background-image:
-        linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.75) 65%, rgba(255, 255, 255, 0.45) 100%),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.72) 65%, rgba(255, 255, 255, 0.45) 100%),
         url('/images/hero-network-desktop.b288846183.webp');
       background-position: center;
     }
   }
 
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
   @media (max-width: 768px) {
     .hero {
+      min-height: auto;
+      padding-top: calc(var(--header-height) + var(--space-2xl));
+      padding-bottom: var(--space-2xl);
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
+        linear-gradient(rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.2)),
         url('/images/hero-network-mobile.5d17cf6f9b.webp');
       background-position: center;
+    }
+
+    .hero__headline {
+      font-size: var(--font-size-3xl);
+    }
+
+    .hero__subline {
+      font-size: var(--font-size-lg);
     }
 
     .hero__actions {
@@ -360,10 +104,6 @@ const copy = {
 
     .hero__actions .btn {
       width: 100%;
-    }
-
-    .hero__metrics {
-      grid-template-columns: 1fr;
     }
   }
 </style>
