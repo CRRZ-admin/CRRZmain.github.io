@@ -64,4 +64,38 @@ const u = ui[lang];
     margin-top: var(--space-lg);
     text-align: center;
   }
+
+  .solutions {
+    background: #f8fafc;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .solutions__grid { align-items: stretch; }
+
+  .solutions__card {
+    box-shadow: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .solutions__card h3 a {
+    color: var(--color-text);
+  }
+
+  .solutions__card h3 {
+    text-wrap: balance;
+  }
+
+  @media (hover: hover) {
+    .solutions__card:hover {
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-md);
+    }
+    .solutions__card:hover h3 a {
+      color: var(--color-primary-dark);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+
 </style>

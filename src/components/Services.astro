@@ -23,7 +23,7 @@ const scopeHints: Record<string, Record<Lang, string>> = {
 };
 ---
 
-<section class="services section--alt" id="services">
+<section class="services" id="services">
   <div class="container">
     <div class="section-header">
       <h2>{t.services.title}</h2>
@@ -235,6 +235,33 @@ const scopeHints: Record<string, Record<Lang, string>> = {
     color: var(--color-text-muted);
     font-style: italic;
   }
+
+  .services .service-card {
+    box-shadow: none;
+    background: #fff;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  .service-card__summary {
+    border-radius: var(--radius-sm);
+  }
+
+  .service-card[open] {
+    border-color: #fdba74;
+    background: #fffdfb;
+  }
+
+  .service-card[open] .service-card__toggle { color: var(--color-primary-dark); }
+
+  .service-card__problem { font-style: normal; }
+
+  @media (hover: hover) {
+    .services .service-card:hover {
+      border-color: #f0b89d;
+      box-shadow: var(--shadow-sm);
+    }
+  }
+
 </style>
 
 <script>
