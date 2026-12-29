@@ -5,6 +5,26 @@ import { offerings, ui, servicePath, servicesIndexPath } from '../data/offerings
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const u = ui[lang];
+const previews: Record<string, { src: string; srcset: string; width: number; height: number }> = {
+  "ai-agent-security": {
+    "src": "/images/home-focus-agent-720.2aad0a19.webp",
+    "srcset": "/images/home-focus-agent-360.cbc22cba.webp 360w, /images/home-focus-agent-720.2aad0a19.webp 720w",
+    "width": 720,
+    "height": 450
+  },
+  "order-automation": {
+    "src": "/images/home-focus-orders-720.f35a80c4.webp",
+    "srcset": "/images/home-focus-orders-360.33d8aaed.webp 360w, /images/home-focus-orders-720.f35a80c4.webp 720w",
+    "width": 720,
+    "height": 450
+  },
+  "codebase-audit": {
+    "src": "/images/home-focus-audit-720.dd14b36f.webp",
+    "srcset": "/images/home-focus-audit-360.e2adab4b.webp 360w, /images/home-focus-audit-720.dd14b36f.webp 720w",
+    "width": 720,
+    "height": 450
+  }
+};
 ---
 
 <section class="solutions" id="solutions">
@@ -16,6 +36,19 @@ const u = ui[lang];
     <div class="solutions__grid">
       {offerings.map((o) => (
         <article class="card solutions__card">
+          {previews[o.slug] && (
+            <img
+              class="solutions__preview"
+              src={previews[o.slug].src}
+              srcset={previews[o.slug].srcset}
+              sizes="(max-width: 900px) calc(100vw - 48px), (max-width: 1200px) 33vw, 368px"
+              alt=""
+              width={previews[o.slug].width}
+              height={previews[o.slug].height}
+              loading="lazy"
+              decoding="async"
+            />
+          )}
           <h3><a href={servicePath(lang, o.slug)}>{o.text[lang].name}</a></h3>
           <p>{o.text[lang].tagline}</p>
           <a href={servicePath(lang, o.slug)} class="solutions__more">{u.learnMore} →</a>
@@ -98,4 +131,25 @@ const u = ui[lang];
     }
   }
 
+  .solutions .solutions__card {
+    padding: 0 var(--space-lg) var(--space-lg);
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .solutions__preview {
+    display: block;
+    width: calc(100% + 2 * var(--space-lg));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    margin: 0 calc(-1 * var(--space-lg)) var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .solutions .solutions__card p {
+    margin-bottom: var(--space-lg);
+  }
 </style>
