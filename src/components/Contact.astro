@@ -84,15 +84,7 @@ const hasFormspree = FORMSPREE_ID && FORMSPREE_ID !== 'PLACEHOLDER';
             {t.contact.formSubmit}
           </button>
         </form>
-      ) : (
-        <div class="contact__fallback">
-          <p>{t.contact.formFallback}</p>
-          <a href="mailto:info@crrz.org" class="btn btn--primary">
-            <Icon name="mail" />
-            info@crrz.org
-          </a>
-        </div>
-      )}
+      ) : null}
     </div>
   </div>
 </section>
@@ -144,20 +136,6 @@ const hasFormspree = FORMSPREE_ID && FORMSPREE_ID !== 'PLACEHOLDER';
 
   .contact__form .btn {
     width: 100%;
-  }
-
-  .contact__fallback {
-    text-align: center;
-    padding: var(--space-xl);
-    background: var(--color-bg);
-    border-radius: var(--radius-lg);
-    max-width: 400px;
-    margin: 0 auto;
-  }
-
-  .contact__fallback p {
-    color: var(--color-text-muted);
-    margin-bottom: var(--space-lg);
   }
 
   @media (max-width: 768px) {

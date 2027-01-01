@@ -14,20 +14,20 @@ const t=Object.fromEntries(Object.entries(shadowText).map(([k,v])=>[k,v[li]]));
  </div>
 
  <div id="shadow-demo" role="tabpanel" class="panel">
-  <h3>{t.demoTitle}</h3>
+  <h2 class="tool-panel-title">{t.demoTitle}</h2>
   <p class="notice">{t.demoNotice}</p>
   <form id="demo-form"></form>
  </div>
 
  <div id="shadow-sample" role="tabpanel" class="panel" hidden>
-  <h3>{t.sampleTitle}</h3>
+  <h2 class="tool-panel-title">{t.sampleTitle}</h2>
   <p class="notice">{t.sampleNotice}</p>
   <div id="sample-report"></div>
  </div>
 
  <div id="shadow-team" role="tabpanel" class="panel" hidden>
   <div id="team-create">
-   <h3>{t.createTitle}</h3>
+   <h2 class="tool-panel-title">{t.createTitle}</h2>
    <p>{t.createInfo}</p>
    <form id="create-form">
     <label class="check"><input type="checkbox" id="create-confirm" required /><span>{t.createConfirm}</span></label>

@@ -14,11 +14,11 @@ const t = translations[lang];
 const scopeHints: Record<string, Record<Lang, string>> = {
   discovery: { en: 'Know where to start', sl: 'Veste, kje začeti', de: 'Wissen, wo Sie anfangen' },
   analysis: { en: 'Get answers from your data', sl: 'Dobite odgovore iz podatkov', de: 'Antworten aus Ihren Daten erhalten' },
-  'ml-poc': { en: 'Test before you commit', sl: 'Preizkusite pred zavezavo', de: 'Testen, bevor Sie sich festlegen' },
+  'ml-poc': { en: 'Test before you commit', sl: 'Preizkusite, preden se odločite', de: 'Testen, bevor Sie sich festlegen' },
   pipeline: { en: 'Stop doing it by hand', sl: 'Nehajte delati ročno', de: 'Nicht mehr von Hand erledigen' },
   optimization: { en: 'Find where time is lost', sl: 'Najdite, kje se izgublja čas', de: 'Finden, wo Zeit verloren geht' },
-  deployment: { en: 'Make it reliable and live', sl: 'Naredite zanesljivo in živo', de: 'Zuverlässig und live machen' },
-  support: { en: 'Keep it running smoothly', sl: 'Ohranjajte gladko delovanje', de: 'Reibungslos am Laufen halten' },
+  deployment: { en: 'Make it reliable and live', sl: 'Zanesljivo v produkcijo', de: 'Zuverlässig in den Produktivbetrieb bringen' },
+  support: { en: 'Keep it running smoothly', sl: 'Poskrbite za nemoteno delovanje', de: 'Reibungslos am Laufen halten' },
   trading: { en: 'Research and trade smarter', sl: 'Raziskujte in trgujte pametneje', de: 'Smarter recherchieren und handeln' },
 };
 ---
@@ -102,12 +102,15 @@ const scopeHints: Record<string, Record<Lang, string>> = {
 
   @media (max-width: 1024px) {
     .services__grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   .service-card {
     display: block;
+    min-width: 0;
+    hyphens: auto;
+    overflow-wrap: break-word;
   }
 
   .service-card__summary {
@@ -153,7 +156,9 @@ const scopeHints: Record<string, Record<Lang, string>> = {
     margin: 0;
   }
 
+  /* Rotate the wrapper: the icon SVG comes from Icons.astro and is not matched by this component's scoped CSS. */
   .service-card__toggle {
+    transform: rotate(90deg);
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -164,14 +169,12 @@ const scopeHints: Record<string, Record<Lang, string>> = {
     transition: transform var(--transition-fast), color var(--transition-fast);
   }
 
-  .service-card__toggle-icon {
+  .service-card__toggle :global(.service-card__toggle-icon) {
     width: 1.25em;
     height: 1.25em;
-    transform: rotate(90deg);
-    transition: transform var(--transition-fast);
   }
 
-  .service-card[open] .service-card__toggle-icon {
+  .service-card[open] .service-card__toggle {
     transform: rotate(-90deg);
   }
 

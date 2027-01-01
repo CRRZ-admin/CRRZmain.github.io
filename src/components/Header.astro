@@ -20,7 +20,7 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
 
 <header class="header" id="header">
   <div class="container header__container">
-    <a href={home} class="header__logo" aria-label="CRRZ Home">
+    <a href={home} class="header__logo" aria-label={u.homeLabel}>
       <img src="/images/logo.jpg" alt="" width="40" height="40" class="header__logo-img" />
       <span class="header__logo-text">CRRZ</span>
     </a>
@@ -28,7 +28,7 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
     <button 
       class="header__toggle" 
       id="nav-toggle"
-      aria-label="Toggle navigation menu"
+      aria-label={u.menuToggle}
       aria-expanded="false"
       aria-controls="nav-menu"
     >
@@ -36,7 +36,7 @@ const anchor = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
       <Icon name="close" class="header__toggle-icon header__toggle-icon--close" />
     </button>
 
-    <nav class="header__nav" id="nav-menu" aria-label="Main navigation">
+    <nav class="header__nav" id="nav-menu" aria-label={u.mainNav}>
       <ul class="header__nav-list">
         <li><a href={anchor('process')} class="header__nav-link">{t.nav.process}</a></li>
         <li><a href={anchor('services')} class="header__nav-link">{t.nav.services}</a></li>

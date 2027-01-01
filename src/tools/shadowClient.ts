@@ -222,7 +222,7 @@ async function route(created=false){
    const [,id,token]=admin;
    const data=await api('/api/surveys/admin',{id,action:'view'},token);
    content.replaceChildren();
-   content.append(el('h3',t('manageTitle')));
+   content.append(el('h2',t('manageTitle'),'tool-panel-title'));
    if(created)content.append(el('p',t('saveWarning'),'notice'));
    linkField(content,t('participantLink'),linkFor('#survey='+id));
    linkField(content,t('adminLink'),linkFor('#admin='+id+'.'+token));
@@ -255,7 +255,7 @@ async function route(created=false){
    const id=survey[1];
    const status=await api('/api/surveys/status',{id});
    content.replaceChildren();
-   content.append(el('h3',t('participateTitle')),el('p',t('participateInfo'),'notice'));
+   content.append(el('h2',t('participateTitle'),'tool-panel-title'),el('p',t('participateInfo'),'notice'));
    if(status.closed){content.append(el('p',t('closed')));}
    else{
     let done=false;
@@ -266,7 +266,7 @@ async function route(created=false){
      buildForm(form,t('submit'),async answers=>{
       await api('/api/surveys/respond',{id,answers});
       try{sessionStorage.setItem('crrz-survey-'+id,'1');}catch{}
-      content.replaceChildren(el('h3',t('thanks')),el('p',t('thanksInfo')));
+      content.replaceChildren(el('h2',t('thanks'),'tool-panel-title'),el('p',t('thanksInfo')));
       root.scrollIntoView({block:'start'});
      });
     }

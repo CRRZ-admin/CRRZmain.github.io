@@ -216,6 +216,8 @@ section {
   text-decoration: none;
   border: 2px solid transparent;
   border-radius: var(--radius-md);
+  font-family: inherit;
+  line-height: var(--line-height-base);
   cursor: pointer;
   transition: all var(--transition-fast);
 }
