@@ -514,6 +514,10 @@ export interface UiText {
   backHome: string;
   solutionsTitle: string;
   solutionsSubtitle: string;
+  homeLabel: string;
+  menuToggle: string;
+  mainNav: string;
+  breadcrumb: string;
 }
 
 export const ui: Record<Lang, UiText> = {
@@ -529,6 +533,7 @@ export const ui: Record<Lang, UiText> = {
     markdown: 'This page as Markdown', skip: 'Skip to main content', switchTo: 'Switch to',
     notFoundTitle: 'Page not found', notFoundText: 'The page you are looking for does not exist or has moved.', backHome: 'Back to the home page',
     solutionsTitle: 'Focused services', solutionsSubtitle: 'Detailed pages for the services we currently offer with a public demo or a defined review.',
+    homeLabel: 'CRRZ home', menuToggle: 'Toggle navigation menu', mainNav: 'Main navigation', breadcrumb: 'Breadcrumb',
   },
   sl: {
     services: 'Storitve', home: 'Domov', forWhom: 'Komu je namenjeno', problem: 'Problem', approach: 'Kaj naredimo',
@@ -542,6 +547,7 @@ export const ui: Record<Lang, UiText> = {
     markdown: 'Ta stran v obliki Markdown', skip: 'Preskoči na glavno vsebino', switchTo: 'Preklopi na',
     notFoundTitle: 'Strani ni mogoče najti', notFoundText: 'Stran, ki jo iščete, ne obstaja ali je bila premaknjena.', backHome: 'Nazaj na domačo stran',
     solutionsTitle: 'Osredotočene storitve', solutionsSubtitle: 'Podrobne strani za storitve, ki jih trenutno ponujamo z javnim demom ali opredeljenim pregledom.',
+    homeLabel: 'CRRZ – domov', menuToggle: 'Odpri ali zapri navigacijski meni', mainNav: 'Glavna navigacija', breadcrumb: 'Drobtinice',
   },
   de: {
     services: 'Leistungen', home: 'Startseite', forWhom: 'Für wen es gedacht ist', problem: 'Das Problem', approach: 'Was wir tun',
@@ -555,6 +561,7 @@ export const ui: Record<Lang, UiText> = {
     markdown: 'Diese Seite als Markdown', skip: 'Zum Hauptinhalt springen', switchTo: 'Wechseln zu',
     notFoundTitle: 'Seite nicht gefunden', notFoundText: 'Die gesuchte Seite existiert nicht oder wurde verschoben.', backHome: 'Zurück zur Startseite',
     solutionsTitle: 'Fokussierte Leistungen', solutionsSubtitle: 'Ausführliche Seiten zu den Leistungen, die wir derzeit mit einer öffentlichen Demo oder einer definierten Prüfung anbieten.',
+    homeLabel: 'CRRZ – Startseite', menuToggle: 'Navigationsmenü öffnen oder schließen', mainNav: 'Hauptnavigation', breadcrumb: 'Brotkrümelnavigation',
   },
 };
 

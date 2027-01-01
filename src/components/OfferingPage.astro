@@ -71,7 +71,7 @@ const jsonLd: Record<string, unknown>[] = [
   <article class="offering">
     <header class="offering__hero">
       <div class="container container--narrow">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
+        <nav class="breadcrumb" aria-label={u.breadcrumb}>
           <ol>
             <li><a href={homePath(lang)}>{u.home}</a></li>
             <li><a href={servicesIndexPath(lang)}>{u.services}</a></li>
@@ -320,6 +320,12 @@ const jsonLd: Record<string, unknown>[] = [
     color: var(--color-text-muted);
   }
 
+  /* The section rule above resets horizontal padding, so restore the card padding here. */
+  .offering__body section.offering__demo,
+  .offering__body section.offering__contact {
+    padding: var(--space-xl);
+  }
+
   .offering__demo,
   .offering__contact {
     margin: var(--space-2xl) 0;
@@ -339,6 +345,27 @@ const jsonLd: Record<string, unknown>[] = [
   .offering__faq-item summary {
     cursor: pointer;
     list-style: none;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+  }
+
+  /* Visible open/close indicator (chevron), shared with the tool pages. */
+  .offering__faq-item summary::after {
+    content: '';
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-right: 0.2rem;
+    border-right: 2px solid var(--color-text-muted);
+    border-bottom: 2px solid var(--color-text-muted);
+    transform: translateY(-0.15rem) rotate(45deg);
+    transition: transform var(--transition-fast);
+  }
+
+  .offering__faq-item[open] summary::after {
+    transform: translateY(0.1rem) rotate(-135deg);
   }
 
   .offering__faq-item summary::-webkit-details-marker {
@@ -367,6 +394,11 @@ const jsonLd: Record<string, unknown>[] = [
   @media (max-width: 768px) {
     .offering__hero h1 {
       font-size: var(--font-size-3xl);
+    }
+
+    .offering__body section.offering__demo,
+    .offering__body section.offering__contact {
+      padding: var(--space-lg);
     }
   }
 /* Faded decorative background, shared with the home page */

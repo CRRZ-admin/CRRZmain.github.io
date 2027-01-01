@@ -35,7 +35,7 @@ const jsonLd: Record<string, unknown>[] = [
 <BaseLayout lang={lang} title={u.indexMetaTitle} description={u.indexDescription} path={path} alternates={alternates} jsonLd={jsonLd}>
   <section class="services-index">
     <div class="container container--narrow">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
+      <nav class="breadcrumb" aria-label={u.breadcrumb}>
         <ol>
           <li><a href={homePath(lang)}>{u.home}</a></li>
           <li aria-current="page">{u.services}</li>
@@ -52,10 +52,10 @@ const jsonLd: Record<string, unknown>[] = [
           </article>
         ))}
       </div>
-      <div class="services-index__tools" style="margin-top: 2rem">
-        <h2 style="font-size: 1.5rem; margin-bottom: 1rem">{ { en: 'Free tools', sl: 'Brezplačna orodja', de: 'Kostenlose Tools' }[lang] }</h2>
-        <ul style="padding-left: 1.25rem">
-          {toolIds.map((id) => <li style="margin-bottom: .5rem"><a href={toolPath(lang, id)}>{toolContent[id][lang].name}</a> – {toolContent[id][lang].h1}</li>)}
+      <div class="services-index__tools">
+        <h2>{ { en: 'Free tools', sl: 'Brezplačna orodja', de: 'Kostenlose Tools' }[lang] }</h2>
+        <ul>
+          {toolIds.map((id) => <li><a href={toolPath(lang, id)}>{toolContent[id][lang].name}</a> – {toolContent[id][lang].h1}</li>)}
         </ul>
       </div>
       <p class="services-index__contact"><a href="mailto:info@crrz.org">{u.contactCta}</a></p>
@@ -104,6 +104,24 @@ const jsonLd: Record<string, unknown>[] = [
   .services-index__card p {
     color: var(--color-text-muted);
     margin-bottom: var(--space-lg);
+  }
+
+  .services-index__tools {
+    margin-top: var(--space-xl);
+  }
+
+  .services-index__tools h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-md);
+  }
+
+  .services-index__tools ul {
+    padding-left: var(--space-lg);
+    margin: 0;
+  }
+
+  .services-index__tools li {
+    margin-bottom: var(--space-sm);
   }
 
   .services-index__contact {

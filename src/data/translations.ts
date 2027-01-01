@@ -65,12 +65,12 @@ export const translations = {
     about: {
       title: 'About',
       paragraph1: 'CRRZ is a compact freelance engineering firm. We help companies turn raw data into working systems: ML models that predict and classify, pipelines that run on schedule, and automation that removes manual work.',
-      paragraph2: 'You talk directly to the engineers doing the work. No layers, no handoffs, no surprises.',
+      paragraph2: 'You talk directly to the person doing the work, from the first call to the handover.',
     },
 
     contact: {
       title: 'Contact',
-      subtitle: 'Ready to get your data working for you?',
+      subtitle: 'Tell us what you would like to build or improve.',
       email: 'Email',
       formName: 'Your name',
       formEmail: 'Your email',
@@ -82,7 +82,7 @@ export const translations = {
 
     footer: {
       copyright: '© {year} CRRZ d.o.o. All rights reserved.',
-      privacy: 'When you use our contact form, we process your name, email and message to respond to your inquiry.',
+      privacy: 'If you contact us, we use the details you send only to reply to your inquiry.',
     },
   },
 
@@ -139,7 +139,7 @@ export const translations = {
         },
         {
           title: 'Opcijska podpora',
-          description: 'Ohranite sistem v gladkem delovanju s stalnim vzdrževanjem.',
+          description: 'Za nemoteno delovanje sistema skrbimo z rednim vzdrževanjem.',
         },
       ],
     },
@@ -152,12 +152,12 @@ export const translations = {
     about: {
       title: 'O nas',
       paragraph1: 'CRRZ je kompaktno samostojno inženirsko podjetje. Podjetjem pomagamo spremeniti surove podatke v delujoče sisteme: ML modele, ki napovedujejo in klasificirajo, cevovode, ki se izvajajo po urniku, in avtomatizacijo, ki odpravlja ročno delo.',
-      paragraph2: 'Govorite neposredno z inženirji, ki delajo na projektu. Brez posrednikov, brez predaj, brez presenečenj.',
+      paragraph2: 'Z osebo, ki opravlja delo, govorite neposredno, od prvega pogovora do predaje.',
     },
 
     contact: {
       title: 'Kontakt',
-      subtitle: 'Ste pripravljeni, da vaši podatki začnejo delati za vas?',
+      subtitle: 'Opišite nam, kaj bi radi zgradili ali izboljšali.',
       email: 'E-pošta',
       formName: 'Vaše ime',
       formEmail: 'Vaš e-naslov',
@@ -169,7 +169,7 @@ export const translations = {
 
     footer: {
       copyright: '© {year} CRRZ d.o.o. Vse pravice pridržane.',
-      privacy: 'Ko uporabite naš kontaktni obrazec, obdelujemo vaše ime, e-pošto in sporočilo, da odgovorimo na vaše povpraševanje.',
+      privacy: 'Če nam pišete, podatke, ki nam jih pošljete, uporabimo samo za odgovor na vaše povpraševanje.',
     },
   },
   de: {
@@ -238,12 +238,12 @@ export const translations = {
     about: {
       title: 'Über uns',
       paragraph1: 'CRRZ ist ein kleines Ingenieurbüro. Wir helfen Unternehmen, Rohdaten in funktionierende Systeme zu verwandeln: ML-Modelle, die vorhersagen und klassifizieren, Pipelines, die nach Zeitplan laufen, und Automatisierung, die manuelle Arbeit überflüssig macht.',
-      paragraph2: 'Sie sprechen direkt mit den Ingenieuren, die die Arbeit machen. Keine Zwischenebenen, keine Übergaben, keine Überraschungen.',
+      paragraph2: 'Sie sprechen direkt mit der Person, die die Arbeit macht, vom ersten Gespräch bis zur Übergabe.',
     },
 
     contact: {
       title: 'Kontakt',
-      subtitle: 'Sollen Ihre Daten für Sie arbeiten?',
+      subtitle: 'Schreiben Sie uns, was Sie aufbauen oder verbessern möchten.',
       email: 'E-Mail',
       formName: 'Ihr Name',
       formEmail: 'Ihre E-Mail-Adresse',
@@ -255,7 +255,7 @@ export const translations = {
 
     footer: {
       copyright: '© {year} CRRZ d.o.o. Alle Rechte vorbehalten.',
-      privacy: 'Wenn Sie unser Kontaktformular nutzen, verarbeiten wir Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht, um auf Ihre Anfrage zu antworten.',
+      privacy: 'Wenn Sie uns kontaktieren, verwenden wir Ihre Angaben nur, um auf Ihre Anfrage zu antworten.',
     },
   },
 } as const;

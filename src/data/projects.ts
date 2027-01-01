@@ -27,17 +27,17 @@ export const projects: Project[] = [
     demoUrl: 'https://orders.crrz.org',
     en: {
       title: 'Automated Order Capture',
-      description: 'An intelligent system that extracts order data from emails and documents, eliminating manual data entry. Customers send orders in any format; the system automatically identifies article numbers, quantities, and prices, and prepares them for import. Deployed on Google Cloud Run.',
+      description: 'Extracts order data from emails and documents, so nobody has to type orders in by hand. Customers send orders in any format; the system automatically identifies article numbers, quantities, and prices, and prepares them for import. Deployed on Google Cloud Run.',
       tags: ['Python', 'Google Cloud Run', 'ML', 'Document Processing'],
     },
     sl: {
       title: 'Avtomatizirano zajemanje naročil',
-      description: 'Inteligenten sistem, ki izvleče podatke naročil iz e-pošte in dokumentov, kar odpravlja ročni vnos podatkov. Stranke pošljejo naročila v poljubni obliki; sistem samodejno prepozna številke artiklov, količine in cene ter jih pripravi za uvoz. Postavljen na Google Cloud Run.',
+      description: 'Iz e-pošte in dokumentov izlušči podatke naročil, zato jih ni treba vnašati ročno. Stranke pošljejo naročila v poljubni obliki; sistem samodejno prepozna številke artiklov, količine in cene ter jih pripravi za uvoz. Deluje na Google Cloud Run.',
       tags: ['Python', 'Google Cloud Run', 'ML', 'Obdelava dokumentov'],
     },
     de: {
       title: 'Automatisierte Auftragserfassung',
-      description: 'Ein intelligentes System, das Auftragsdaten aus E-Mails und Dokumenten ausliest und die manuelle Dateneingabe überflüssig macht. Kunden senden Aufträge in beliebigen Formaten; das System erkennt automatisch Artikelnummern, Mengen und Preise und bereitet sie für den Import vor. Bereitgestellt auf Google Cloud Run.',
+      description: 'Liest Auftragsdaten aus E-Mails und Dokumenten aus, sodass niemand Bestellungen von Hand eingeben muss. Kunden senden Aufträge in beliebigen Formaten; das System erkennt automatisch Artikelnummern, Mengen und Preise und bereitet sie für den Import vor. Bereitgestellt auf Google Cloud Run.',
       tags: ['Python', 'Google Cloud Run', 'ML', 'Dokumentenverarbeitung'],
     },
   },
