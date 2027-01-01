@@ -1,5 +1,6 @@
 ---
 import Icon from './Icons.astro';
+import DefenceToggle from './DefenceToggle.astro';
 import type { Lang } from '../data/translations';
 import { translations } from '../data/translations';
 import { projects } from '../data/projects';
@@ -11,6 +12,10 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = translations[lang];
+const previews: Record<string, { src: string; host: string }> = {
+  'order-capture': { src: '/images/home-orders.a567abc1.webp', host: 'orders.crrz.org' },
+  'agent-security': { src: '/images/home-agentsecurity.2c3ca0e6.webp', host: 'agentsecurity.crrz.org' },
+};
 const demoLabel: Record<Lang, string> = { en: 'Try live demo', sl: 'Preizkusite demo', de: 'Live-Demo ausprobieren' };
 ---
 
@@ -24,8 +29,18 @@ const demoLabel: Record<Lang, string> = { en: 'Try live demo', sl: 'Preizkusite 
     <div class="projects__grid">
       {projects.map((project) => {
         const content = project[lang];
+        const preview = previews[project.id];
         return (
           <article class="project-card card">
+            {preview && (
+              <a href={project.demoUrl} class="project-card__preview" target="_blank" rel="noopener noreferrer" aria-hidden="true" tabindex="-1">
+                <span class="project-card__bar">
+                  <span class="project-card__dots"><i></i><i></i><i></i></span>
+                  <span>{preview.host}</span>
+                </span>
+                <img src={preview.src} alt="" width="880" height="550" loading="lazy" decoding="async" />
+              </a>
+            )}
             <h3 class="project-card__title">{content.title}</h3>
             <p class="project-card__description">{content.description}</p>
             
@@ -57,6 +72,7 @@ const demoLabel: Record<Lang, string> = { en: 'Try live demo', sl: 'Preizkusite 
         );
       })}
     </div>
+    <DefenceToggle lang={lang} />
   </div>
 </section>
 
@@ -127,4 +143,75 @@ const demoLabel: Record<Lang, string> = { en: 'Try live demo', sl: 'Preizkusite 
   .project-card__actions .project-card__link {
     margin-top: 0;
   }
+
+  .projects {
+    background: #f1f5f9;
+  }
+
+  .project-card {
+    padding: 0 var(--space-xl) var(--space-xl);
+    overflow: hidden;
+    box-shadow: none;
+  }
+
+  .project-card__preview {
+    display: block;
+    margin: 0 calc(-1 * var(--space-xl)) var(--space-lg);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+    background: #fff;
+    text-decoration: none;
+  }
+
+  .project-card__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    height: 34px;
+    padding: 0 var(--space-md);
+    background: #fafafa;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-text-muted);
+    font-size: 0.75rem;
+  }
+
+  .project-card__dots {
+    display: flex;
+    gap: 5px;
+  }
+
+  .project-card__dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #cbd5e1;
+  }
+
+  .project-card__preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 300ms ease;
+  }
+
+  .project-card__title { font-size: var(--font-size-xl); margin-bottom: var(--space-sm); }
+  .project-card__description { line-height: var(--line-height-base); }
+
+  .project-card__tag {
+    background: #f1f5f9;
+  }
+
+  @media (hover: hover) {
+    .project-card:hover { border-color: #cbd5e1; }
+    .project-card__preview:hover img { transform: scale(1.015); }
+  }
+
+  @media (max-width: 768px) {
+    .project-card { padding: 0 var(--space-lg) var(--space-lg); }
+    .project-card__preview { margin-left: calc(-1 * var(--space-lg)); margin-right: calc(-1 * var(--space-lg)); }
+  }
+
 </style>

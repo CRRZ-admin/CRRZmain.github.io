@@ -11,7 +11,7 @@ const t = translations[lang];
 ---
 
 <section class="about" id="about">
-  <div class="container container--narrow">
+  <div class="container about__layout">
     <div class="section-header">
       <h2>{t.about.title}</h2>
     </div>
@@ -33,4 +33,41 @@ const t = translations[lang];
   .about__content p:last-child {
     margin-bottom: 0;
   }
+
+  .about {
+    background: #f5f1ea;
+    border-bottom: 1px solid #e8e1d6;
+  }
+
+  .about__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+    gap: var(--space-3xl);
+    align-items: start;
+  }
+
+  .about .section-header {
+    text-align: left;
+    margin-bottom: 0;
+  }
+
+  .about__content { text-align: left; max-width: 680px; }
+
+  .about__content p {
+    color: var(--color-text);
+    line-height: var(--line-height-base);
+  }
+
+  .about__content p:last-child {
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+  }
+
+  @media (max-width: 768px) {
+    .about__layout { grid-template-columns: 1fr; gap: 0; }
+    .about .section-header { text-align: center; margin-bottom: var(--space-lg); }
+    .about__content { text-align: center; }
+    .about__content p:last-child { font-size: var(--font-size-lg); }
+  }
+
 </style>
